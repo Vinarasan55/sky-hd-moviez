@@ -275,6 +275,7 @@
 
     .links-list { display: flex; flex-direction: column; gap: 9px; }
     .dl-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -287,13 +288,21 @@
       font-weight: 600;
       border: 1px solid var(--border);
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
     }
+    .dl-btn:active { background: #2c313a; }
     .dl-btn.verify {
       background: var(--accent);
       color: #0b0e11;
       border-color: var(--accent);
       justify-content: center;
       font-weight: 800;
+    }
+    .dl-btn.howto {
+      justify-content: center;
+      background: #23272e;
+      color: var(--white);
     }
     .dl-btn.share {
       background: transparent;
@@ -352,20 +361,18 @@
   </div>
 
   <script>
-    // Put your single daily verify shortlink here
-    // Its destination URL must be: https://<username>.github.io/<repo>/?verified=true
+    // Unga daily verify vplink.in shortlink-a inga podunga
     const VERIFY_SHORTLINK = "https://vplink.in/s8sun4";
 
     let allMovies = [];
     let settings = { verifyEnabled: true };
     let currentTab = "Home";
 
-    // Get today's date in India Time (YYYY-MM-DD) — resets every midnight 12:00 AM IST
+    // IST Date (YYYY-MM-DD) — resets every midnight 12:00 AM IST
     function getTodayIST() {
       return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
     }
 
-    // Save verification date when user returns from shortlink
     if (location.search.includes("verified=true")) {
       localStorage.setItem("sky_verified_date", getTodayIST());
       history.replaceState({}, "", location.pathname);
@@ -479,15 +486,17 @@
 
       const verified = isVerified();
       const entries = Object.entries(m.links || {});
+      const howtoLink = settings.howto || "https://wro3awo.s.gy/SkyMovies";
       const shareUrl = `${location.origin}${location.pathname}?movie=${m.id}`;
 
       const dlHtml = verified
         ? (entries.length
             ? entries.map(([size, url]) =>
-                `<a class="dl-btn" href="${url}" target="_blank" rel="noopener"><span>${size}</span><span>Download &rarr;</span></a>`
+                `<button class="dl-btn" oncontextmenu="return false;" onclick="window.open(atob('${btoa(url)}'),'_blank','noopener')"><span>${size}</span><span>Download &rarr;</span></button>`
               ).join("")
             : `<div class="empty">Links coming soon.</div>`)
-        : `<a class="dl-btn verify" href="${VERIFY_SHORTLINK}">Verify Once for Today's Free Download</a>`;
+        : `<button class="dl-btn verify" onclick="location.href='${VERIFY_SHORTLINK}'">Verify Once for Today's Free Download</button>
+           <button class="dl-btn howto" onclick="window.open('${howtoLink}','_blank','noopener')">How To Verify</button>`;
 
       document.getElementById("mLinks").innerHTML =
         dlHtml + `<button class="dl-btn share" onclick="shareMovie('${shareUrl}', '${(m.title || "").replace(/'/g, "")}')">Share Movie Link</button>`;

@@ -15,7 +15,8 @@
       "719.47MB": "https://filetolink.omgxserver1.workers.dev/watch/37900",
       "1.13GB": "https://filetolink.omgxserver2.workers.dev/watch/37904",
       "1.57GB": "https://filetolink.omgxserver4.workers.dev/watch/37892",
-      "1.69GB": "https://filetolink.omgxserver1.workers.dev/watch/37894"
+      "1.69GB": "https://filetolink.omgxserver1.workers.dev/watch/37894",
+      "3.35GB": "https://filetolink.omgxserver1.workers.dev/watch/37893"
     },
     "shortLinks": {
       "275.5MB": "https://vplink.in/lCAzbV",
@@ -23,7 +24,8 @@
       "719.47MB": "https://vplink.in/tefQn",
       "1.13GB": "https://vplink.in/Zaf50",
       "1.57GB": "https://vplink.in/E0PB",
-      "1.69GB": "https://vplink.in/OiSN9"
+      "1.69GB": "https://vplink.in/OiSN9",
+      "3.35GB": "https://vplink.in/7009S"
     },
     "fileMsgs": [
       {
@@ -61,10 +63,16 @@
         "size": "1.69GB",
         "cleanName": "John Doe (2026) Tamil HQ HDRip - 1080p - x265 - HEVC - (DD+5.1 - 192Kbps & AAC) - 1.6GB - ESub",
         "shortUrl": "https://vplink.in/OiSN9"
+      },
+      {
+        "msgId": 121,
+        "size": "3.35GB",
+        "cleanName": "John Doe (2026) Tamil TRUE WEB - DL - 1080p - AVC - (DD+5.1 - 640Kbps & AAC) - 3.3GB - ESub",
+        "shortUrl": "https://vplink.in/7009S"
       }
     ],
     "channelPostId": 234,
-    "updatedAt": 1797845713188,
+    "updatedAt": 1797845718834,
     "mainPostId": 13
   },
   {

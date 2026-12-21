@@ -4,17 +4,19 @@
     "title": "Melcow Pondicherry",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Tamil",
     "poster": "https://image.tmdb.org/t/p/w500/2D8fiwhM6n2QfDAzqAwD8vyPAvk.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
       "706.51MB": "https://filetolink.omgxserver4.workers.dev/watch/37166",
+      "1.32GB": "https://filetolink.omgxserver4.workers.dev/watch/37167",
       "3.0GB": "https://filetolink.omgxserver4.workers.dev/watch/37169"
     },
     "shortLinks": {
       "706.51MB": "https://vplink.in/88QK",
+      "1.32GB": "https://vplink.in/lS0gk",
       "3.0GB": "https://vplink.in/EDOdBO"
     },
     "fileMsgs": [
@@ -25,6 +27,12 @@
         "shortUrl": "https://vplink.in/88QK"
       },
       {
+        "msgId": 85,
+        "size": "1.32GB",
+        "cleanName": "Melcow Pondicherry (2026) Tamil HQ HDRip - 720p - x264 - (DD+5.1 - 192Kbps & AAC) - 1.3GB - ESub.mkv",
+        "shortUrl": "https://vplink.in/lS0gk"
+      },
+      {
         "msgId": 84,
         "size": "3.0GB",
         "cleanName": "Melcow Pondicherry (2026) Tamil TRUE WEB-DL - 1080p - AVC - (DD+5.1 ATMOS - 768Kbps & AAC) - 2.9GB - ESub.mkv",
@@ -32,7 +40,7 @@
       }
     ],
     "channelPostId": 228,
-    "updatedAt": 1797824955501,
+    "updatedAt": 1797824956903,
     "mainPostId": 3
   },
   {

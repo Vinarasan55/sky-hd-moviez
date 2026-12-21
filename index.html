@@ -3,313 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKY HD MovieZ — Stream & Download</title>
+  <title>SKY HD MovieZ</title>
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121215;
-      --surface-2: #1c1c21;
-      --border: #27272e;
+      --bg: #0f1014;
+      --surface: #181a20;
+      --surface-2: #22252e;
+      --border: #2a2d38;
       --accent: #00e08a;
-      --accent-glow: rgba(0, 224, 138, 0.24);
-      --text: #f4f4f5;
+      --text: #f3f4f6;
       --muted: #9ca3af;
       --tg: #229ed9;
       --wa: #25d366;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 94px; }
+    * {
+      box-sizing: border-box; margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input { -webkit-user-select: text; user-select: text; }
+    img { pointer-events: none; -webkit-user-drag: none; }
 
-    /* Top Bar */
-    .topbar {
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 78px; }
+
+    /* Top Search Header */
+    .header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(9, 9, 11, 0.88); backdrop-filter: blur(14px);
-      padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: #0f1014; padding: 10px 12px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
     }
-    .topbar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.3px; }
-    .brand-icon {
-      width: 32px; height: 32px; border-radius: 10px; background: var(--accent);
-      display: flex; align-items: center; justify-content: center; color: #050505;
-      box-shadow: 0 4px 16px var(--accent-glow);
+    .search-row { display: flex; align-items: center; gap: 10px; max-width: 1100px; margin: 0 auto; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent);
+      display: flex; align-items: center; justify-content: center; color: #06130e; flex-shrink: 0;
     }
-    .brand span { color: var(--accent); }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2);
-      border: 1px solid var(--border); color: var(--text);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    .search-pill {
+      flex: 1; display: flex; align-items: center; background: var(--surface-2);
+      border-radius: 999px; padding: 4px 12px 4px 14px; border: 1px solid var(--border);
     }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .search-pill svg { color: var(--muted); flex-shrink: 0; margin-right: 8px; }
+    .search-pill input {
+      flex: 1; background: transparent; border: none; color: var(--text);
+      font-size: 0.9rem; outline: none; padding: 6px 0;
+    }
+    .search-pill button {
+      background: none; border: none; color: var(--accent);
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; padding: 4px 2px 4px 8px;
+    }
 
-    /* Inline Search Drawer */
-    .search-drawer {
-      max-width: 1080px; margin: 0 auto; padding: 0 16px;
-      max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease;
+    /* Horizontal Text Tabs */
+    .tabs {
+      max-width: 1100px; margin: 8px auto 0; display: flex; gap: 20px;
+      overflow-x: auto; scrollbar-width: none; padding: 4px 4px 6px;
     }
-    .search-drawer.open { max-height: 70px; padding: 10px 16px 4px; }
-    .search-wrap { position: relative; }
-    .search-wrap input {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 14px 11px 40px; border-radius: 14px; font-size: 0.92rem; outline: none;
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: none; border: none; color: var(--muted); font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; white-space: nowrap; position: relative; padding-bottom: 4px;
     }
-    .search-wrap input:focus { border-color: var(--accent); }
-    .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .tab.active { color: #fff; font-weight: 800; }
+    .tab.active::after {
+      content: ""; position: absolute; left: 20%; right: 20%; bottom: 0;
+      height: 3px; border-radius: 99px; background: var(--accent);
+    }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    /* Content Sections */
+    .container { max-width: 1100px; margin: 0 auto; padding: 12px 12px 0; }
+    .section { margin-bottom: 22px; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-title { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .sec-more { font-size: 0.78rem; color: var(--accent); font-weight: 600; cursor: pointer; }
 
-    /* Hero Spotlight Carousel */
-    .hero {
-      position: relative; margin-top: 14px; border-radius: 24px; overflow: hidden;
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.06);
-      min-height: 320px; display: flex; align-items: flex-end;
+    /* Horizontal Scroll Row (Home View) */
+    .row {
+      display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;
     }
-    .hero-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      filter: brightness(0.75); transition: opacity 0.35s ease;
-    }
-    .hero-grad {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(9,9,11,0.10) 0%, rgba(9,9,11,0.68) 55%, rgba(9,9,11,0.98) 100%);
-    }
-    .hero-content { position: relative; z-index: 2; padding: 22px 20px; width: 100%; text-align: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(0,224,138,0.16); border: 1px solid rgba(0,224,138,0.42);
-      color: var(--accent); font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.4px;
-    }
-    .hero-title { font-size: 1.55rem; font-weight: 800; line-height: 1.2; margin-bottom: 6px; text-shadow: 0 2px 14px rgba(0,0,0,0.85); }
-    .hero-meta { font-size: 0.82rem; color: #d4d4d8; margin-bottom: 15px; }
-    .hero-btns { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .btn-pill {
-      padding: 10px 22px; border-radius: 999px; font-weight: 800; font-size: 0.88rem;
-      border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-      text-decoration: none; transition: 0.18s;
-    }
-    .btn-accent { background: var(--accent); color: #050505; box-shadow: 0 6px 20px var(--accent-glow); }
-    .btn-accent:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    .btn-glass { background: rgba(255,255,255,0.12); color: #fff; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16); }
-    .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
-    .dot { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.28); cursor: pointer; transition: 0.2s; }
-    .dot.active { width: 18px; background: var(--accent); }
+    .row::-webkit-scrollbar { display: none; }
+    .row .card { min-width: 118px; max-width: 118px; flex-shrink: 0; }
+    @media (min-width: 640px) { .row .card { min-width: 150px; max-width: 150px; } }
 
-    /* Category Icon Row */
-    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 12px; }
-    .sec-title { font-size: 1rem; font-weight: 700; }
-    .sec-sub { font-size: 0.8rem; color: var(--accent); font-weight: 600; cursor: pointer; }
-    .cats { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; min-width: 64px; }
-    .cat-circle {
-      width: 52px; height: 52px; border-radius: 16px; background: var(--surface);
-      border: 1px solid var(--border); color: var(--muted);
-      display: flex; align-items: center; justify-content: center; transition: 0.2s;
-    }
-    .cat-item.active .cat-circle { background: rgba(0,224,138,0.14); border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 14px var(--accent-glow); }
-    .cat-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .cat-item.active .cat-label { color: var(--accent); }
+    /* Grid View (Category / Search View) */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; } }
 
-    /* Movie Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; } }
-    .card {
-      background: var(--surface); border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: transform 0.18s, border-color 0.18s;
+    .card { cursor: pointer; display: flex; flex-direction: column; }
+    .poster-wrap {
+      position: relative; aspect-ratio: 2/3; border-radius: 10px;
+      overflow: hidden; background: var(--surface-2); margin-bottom: 6px;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .poster-wrap { position: relative; aspect-ratio: 2/3; background: var(--surface-2); }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .q-pill {
-      position: absolute; top: 8px; left: 8px; background: rgba(9,9,11,0.82); backdrop-filter: blur(6px);
-      color: var(--accent); font-size: 0.65rem; font-weight: 800; padding: 3px 7px; border-radius: 6px;
-      border: 1px solid rgba(0,224,138,0.35);
+    .q-tag {
+      position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.75);
+      color: var(--accent); font-size: 0.62rem; font-weight: 800; padding: 2px 5px; border-radius: 4px;
     }
-    .card-body { padding: 9px 10px; }
-    .card-title { font-size: 0.86rem; font-weight: 700; line-height: 1.25; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .card-meta { font-size: 0.72rem; color: var(--muted); }
+    .c-title {
+      font-size: 0.8rem; font-weight: 700; line-height: 1.25; color: #f3f4f6;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .c-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Modals (Movie Sheet & Join Channels Popup) */
+    /* Modals (Movie Sheet & Join Popup) */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px);
       display: none; align-items: flex-end; justify-content: center; z-index: 60;
     }
     @media (min-width: 640px) { .modal-bg { align-items: center; padding: 20px; } }
     .modal-bg.open { display: flex; }
     .modal {
-      background: #111114; width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto;
-      border-radius: 26px 26px 0 0; border: 1px solid var(--border); position: relative; padding-bottom: 22px;
+      background: #14161c; width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto;
+      border-radius: 22px 22px 0 0; border: 1px solid var(--border); position: relative; padding-bottom: 20px;
     }
-    @media (min-width: 640px) { .modal { border-radius: 26px; } }
-    .m-banner { position: relative; height: 220px; background: var(--surface-2); overflow: hidden; }
+    @media (min-width: 640px) { .modal { border-radius: 22px; } }
+    .m-banner { position: relative; height: 210px; background: var(--surface-2); overflow: hidden; }
     .m-banner img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); }
-    .m-banner-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,20,0.18) 0%, rgba(17,17,20,1) 100%); }
+    .m-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,22,28,0.15) 0%, rgba(20,22,28,1) 100%); }
     .m-top-btn {
-      position: absolute; top: 14px; width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(9,9,11,0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.14);
+      position: absolute; top: 12px; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.68); border: 1px solid rgba(255,255,255,0.16);
       color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3;
     }
-    .m-close { left: 14px; }
-    .m-fav { right: 14px; }
+    .m-close { left: 12px; }
+    .m-fav { right: 12px; }
     .m-fav.saved { color: var(--accent); border-color: var(--accent); }
-    .m-body { padding: 0 18px; margin-top: -28px; position: relative; z-index: 2; }
-    .m-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
-    .m-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
-    .m-chip { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; color: #e4e4e7; font-weight: 600; }
-
-    .quick-row { display: flex; justify-content: space-around; margin: 14px 0 16px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .q-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 600; cursor: pointer; text-decoration: none; }
-    .q-btn:hover, .q-btn.active { color: var(--accent); }
+    .m-body { padding: 0 16px; margin-top: -26px; position: relative; z-index: 2; }
+    .m-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .m-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+    .m-chip { background: var(--surface-2); border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px; color: #e5e7eb; font-weight: 600; }
 
     .verify-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; font-size: 0.8rem; color: var(--muted);
-      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; font-size: 0.78rem; color: var(--muted);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
     }
     .verify-box.ok { border-color: rgba(0,224,138,0.4); color: var(--accent); }
 
     .btn-full {
-      width: 100%; padding: 13px 16px; border-radius: 14px; font-weight: 800; font-size: 0.92rem;
+      width: 100%; padding: 12px 14px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
       border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none; margin-bottom: 10px;
+      margin-bottom: 9px;
     }
+    .btn-accent { background: var(--accent); color: #05130d; }
+    .btn-dark { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-tg { background: rgba(34,158,217,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); }
     .btn-wa { background: rgba(37,211,102,0.14); color: #4ade80; border: 1px solid rgba(74,222,128,0.4); }
     .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .links-grid .btn-full { margin-bottom: 0; font-size: 0.84rem; padding: 11px; border-radius: 12px; }
+    .links-grid .btn-full { margin-bottom: 0; font-size: 0.84rem; padding: 10px; }
 
-    /* Join Channels Popup Body */
-    .join-sheet { padding: 20px 18px 24px; }
-    .join-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .join-head h3 { font-size: 1.15rem; font-weight: 800; }
-    .join-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    /* Join Channels Popup */
+    .join-sheet { padding: 18px 16px 22px; }
+    .join-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .join-head h3 { font-size: 1.1rem; font-weight: 800; }
+    .join-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .x-btn {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2);
+      border: 1px solid var(--border); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
 
-    /* Floating Bottom Nav */
+    /* Fixed Bottom Bar */
     .bottom-nav {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 28px); max-width: 420px; z-index: 40;
-      background: rgba(18, 18, 21, 0.92); backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;
-      display: flex; justify-content: space-around; align-items: center; padding: 9px 10px;
-      box-shadow: 0 12px 34px rgba(0,0,0,0.7);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: #14161c; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-around; align-items: center; padding: 8px 6px 10px;
     }
     .nav-item {
       background: none; border: none; color: var(--muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.68rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.7rem; font-weight: 600; min-width: 58px;
     }
     .nav-item.active { color: var(--accent); }
-    .nav-fab {
-      width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #050505;
+    .nav-join-btn {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #05130d;
       border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 6px 20px var(--accent-glow); margin-top: -18px;
+      margin-top: -16px; box-shadow: 0 4px 16px rgba(0,224,138,0.35);
     }
 
     .empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 0.9rem; }
     .toast {
-      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
-      background: var(--accent); color: #050505; padding: 9px 18px; border-radius: 999px;
-      font-weight: 800; font-size: 0.82rem; display: none; z-index: 70; box-shadow: 0 6px 20px var(--accent-glow);
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #05130d; padding: 8px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 0.8rem; display: none; z-index: 70;
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./">
-      <div class="brand-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-      </div>
-      <div>SKY HD <span>MovieZ</span></div>
-    </a>
-    <div class="top-actions">
-      <button class="icon-btn" id="toggleSearch" aria-label="Search">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
+<header class="header">
+  <div class="search-row">
+    <div class="logo-mark" id="logoBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
     </div>
+    <div class="search-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Search movies, year, audio..." />
+      <button id="searchBtn">Search</button>
+    </div>
+  </div>
+  <div class="tabs" id="catTabs">
+    <button class="tab active" data-cat="All">All</button>
+    <button class="tab" data-cat="Tamil">Tamil</button>
+    <button class="tab" data-cat="Hollywood">Hollywood</button>
+    <button class="tab" data-cat="Web Series">Web Series</button>
+    <button class="tab" data-cat="Theatre">Theatre</button>
   </div>
 </header>
 
-<div class="search-drawer" id="searchDrawer">
-  <div class="search-wrap">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="searchInput" type="text" placeholder="Search movies, year, audio..." />
-  </div>
-</div>
-
-<div class="container">
-  <!-- Hero Carousel -->
-  <section class="hero" id="hero" style="display:none;">
-    <img class="hero-bg" id="heroImg" src="" alt="" />
-    <div class="hero-grad"></div>
-    <div class="hero-content">
-      <div class="hero-badge" id="heroBadge">FEATURED</div>
-      <h1 class="hero-title" id="heroTitle"></h1>
-      <div class="hero-meta" id="heroMeta"></div>
-      <div class="hero-btns">
-        <button class="btn-pill btn-accent" id="heroOpenBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          Get File
-        </button>
-        <button class="btn-pill btn-glass" id="heroSaveBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          My List
-        </button>
-      </div>
-      <div class="hero-dots" id="heroDots"></div>
-    </div>
-  </section>
-
-  <!-- Categories -->
-  <div class="sec-head">
-    <div class="sec-title">Categories</div>
-    <div class="sec-sub" id="resetCatBtn">View all</div>
-  </div>
-  <div class="cats" id="catTabs">
-    <div class="cat-item active" data-cat="All">
-      <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
-      <span class="cat-label">All</span>
-    </div>
-    <div class="cat-item" data-cat="Tamil">
-      <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/></svg></div>
-      <span class="cat-label">Tamil</span>
-    </div>
-    <div class="cat-item" data-cat="Hollywood">
-      <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-      <span class="cat-label">Hollywood</span>
-    </div>
-    <div class="cat-item" data-cat="Web Series">
-      <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
-      <span class="cat-label">Web Series</span>
-    </div>
-    <div class="cat-item" data-cat="Theatre">
-      <div class="cat-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-      <span class="cat-label">Theatre</span>
-    </div>
-  </div>
-
-  <!-- Grid -->
-  <div class="sec-head">
-    <div class="sec-title" id="gridHeading">Trending Now</div>
-    <div class="sec-sub" id="countLabel"></div>
-  </div>
-  <div id="grid" class="grid"></div>
-  <div id="empty" class="empty" style="display:none;">No movies found.</div>
-</div>
+<main class="container" id="mainArea"></main>
 
 <!-- Movie Detail Modal -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="m-banner">
       <img id="mPoster" src="" alt="" />
-      <div class="m-banner-grad"></div>
+      <div class="m-grad"></div>
       <button class="m-top-btn m-close" id="closeModal" aria-label="Back">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
       <button class="m-top-btn m-fav" id="mFavBtn" aria-label="Save">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       </button>
     </div>
-
     <div class="m-body">
       <h2 class="m-title" id="mTitle"></h2>
       <div class="m-meta">
@@ -317,62 +231,53 @@
         <span id="mAudio"></span>
         <span class="m-chip" id="mQuality"></span>
       </div>
-
-      <div class="quick-row">
-        <button class="q-btn" id="qListBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>My List</span>
-        </button>
-        <button class="q-btn" id="shareBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span>Share</span>
-        </button>
-        <a class="q-btn" id="howtoBtn" href="#" target="_blank" rel="noopener" style="display:none;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Guide</span>
-        </a>
-      </div>
-
       <div class="verify-box" id="verifyBox">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span id="mHint">Verify once/day • Unlocks all movies &amp; Telegram files</span>
       </div>
-
       <div id="actionArea"></div>
+      <button class="btn-full btn-dark" id="howtoBtn" style="display:none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        How to Download
+      </button>
     </div>
   </div>
 </div>
 
-<!-- Join Channels Popup (Telegram + WhatsApp) -->
+<!-- Join Group / Channel Popup -->
 <div class="modal-bg" id="joinBg">
   <div class="modal join-sheet">
     <div class="join-head">
       <h3>Join Our Channels</h3>
-      <button class="icon-btn" id="closeJoin" aria-label="Close">
+      <button class="x-btn" id="closeJoin" aria-label="Close">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <p class="join-sub">Instant movie updates, backup links &amp; direct file alerts.</p>
+    <p class="join-sub">Get instant movie alerts &amp; backup links.</p>
     <div id="joinLinks"></div>
   </div>
 </div>
 
-<!-- Floating Bottom Navigation -->
+<!-- Bottom Navigation -->
 <nav class="bottom-nav">
   <button class="nav-item active" id="navHome">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     Home
   </button>
-  <button class="nav-item" id="navSearch">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    Explore
+  <button class="nav-item" id="navSeries">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+    Series
   </button>
-  <button class="nav-fab" id="navJoin" aria-label="Join Channels">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  <button class="nav-join-btn" id="navJoin" aria-label="Join Channels">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
   </button>
-  <button class="nav-item" id="navList">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-    My List
+  <button class="nav-item" id="navSaved">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    Saved
+  </button>
+  <button class="nav-item" id="navGroups">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Groups
   </button>
 </nav>
 
@@ -380,6 +285,17 @@
 
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
+
+  // Disable copy / right-click / basic devtools shortcuts
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("copy", e => e.preventDefault());
+  document.addEventListener("cut", e => e.preventDefault());
+  document.addEventListener("dragstart", e => e.preventDefault());
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p", "C", "U", "S", "P"].includes(e.key)) {
+      e.preventDefault();
+    }
+  });
 
   let movies = [];
   let settings = {
@@ -390,11 +306,13 @@
     whatsapp: ""
   };
   let activeCat = "All";
-  let showMyList = false;
+  let showSaved = false;
   let currentMovie = null;
-  let heroIndex = 0;
-  let heroItems = [];
 
+  function openExternal(url) {
+    if (!url) return;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
   function todayIST() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
   }
@@ -410,41 +328,31 @@
     const sid = String(id);
     if (list.includes(sid)) {
       list = list.filter(x => x !== sid);
-      showToast("Removed from My List");
+      showToast("Removed from Saved");
     } else {
       list.unshift(sid);
-      showToast("Added to My List");
+      showToast("Saved!");
     }
     localStorage.setItem("sky_mylist", JSON.stringify(list));
-    syncListBtns(id);
-    if (showMyList) render();
-  }
-  function syncListBtns(id) {
-    const saved = getMyList().includes(String(id));
-    document.getElementById("mFavBtn").classList.toggle("saved", saved);
-    document.getElementById("qListBtn").classList.toggle("active", saved);
+    document.getElementById("mFavBtn").classList.toggle("saved", list.includes(sid));
+    if (showSaved) render();
   }
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.style.display = "block";
-    setTimeout(() => (t.style.display = "none"), 2200);
+    setTimeout(() => (t.style.display = "none"), 2000);
   }
 
-  // Handle Phone/Browser Back Button so it closes modals instead of leaving the site
-  function closeAllModalsUI() {
+  // Phone Back button closes modal instead of leaving website
+  function hideModals() {
     document.getElementById("modalBg").classList.remove("open");
     document.getElementById("joinBg").classList.remove("open");
   }
-  window.addEventListener("popstate", () => {
-    closeAllModalsUI();
-  });
+  window.addEventListener("popstate", hideModals);
   function closeModalSafe() {
-    if (history.state && history.state.modal) {
-      history.back();
-    } else {
-      closeAllModalsUI();
-    }
+    if (history.state && history.state.modal) history.back();
+    else hideModals();
   }
 
   async function init() {
@@ -466,12 +374,11 @@
 
     if (settings.howto) {
       const hb = document.getElementById("howtoBtn");
-      hb.href = settings.howto;
       hb.style.display = "flex";
+      hb.onclick = () => openExternal(settings.howto);
     }
 
     buildJoinPopup();
-    setupHero();
     render();
 
     const mid = params.get("movie");
@@ -485,94 +392,116 @@
     const wrap = document.getElementById("joinLinks");
     wrap.innerHTML = "";
     if (settings.telegram) {
-      wrap.innerHTML += `
-        <a class="btn-full btn-tg" href="${settings.telegram}" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Join Telegram Main Channel
-        </a>`;
+      const b = document.createElement("button");
+      b.className = "btn-full btn-tg";
+      b.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Telegram Main Channel`;
+      b.onclick = () => openExternal(settings.telegram);
+      wrap.appendChild(b);
     }
     if (settings.whatsapp) {
-      wrap.innerHTML += `
-        <a class="btn-full btn-wa" href="${settings.whatsapp}" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Join WhatsApp Group
-        </a>`;
+      const b = document.createElement("button");
+      b.className = "btn-full btn-wa";
+      b.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp Group`;
+      b.onclick = () => openExternal(settings.whatsapp);
+      wrap.appendChild(b);
     }
-    wrap.innerHTML += `
-      <a class="btn-full btn-accent" href="https://t.me/${BOT_USERNAME}" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
-        Open File Bot
-      </a>`;
+    const botB = document.createElement("button");
+    botB.className = "btn-full btn-accent";
+    botB.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>Open File Bot`;
+    botB.onclick = () => openExternal(`https://t.me/${BOT_USERNAME}`);
+    wrap.appendChild(botB);
   }
 
   function openJoinPopup() {
     document.getElementById("joinBg").classList.add("open");
-    history.pushState({ modal: "join" }, "", "#join");
+    if (!history.state || history.state.modal !== "join") {
+      history.pushState({ modal: "join" }, "", "#join");
+    }
   }
 
-  function setupHero() {
-    heroItems = movies.slice(0, 5);
-    if (!heroItems.length) return;
-    document.getElementById("hero").style.display = "flex";
-    const dots = document.getElementById("heroDots");
-    dots.innerHTML = "";
-    heroItems.forEach((_, idx) => {
-      const d = document.createElement("div");
-      d.className = "dot" + (idx === 0 ? " active" : "");
-      d.onclick = () => showHero(idx);
-      dots.appendChild(d);
-    });
-    showHero(0);
-    setInterval(() => showHero((heroIndex + 1) % heroItems.length), 5500);
-  }
-
-  function showHero(idx) {
-    heroIndex = idx;
-    const m = heroItems[idx];
-    document.getElementById("heroImg").src = m.poster || "";
-    document.getElementById("heroTitle").textContent = m.title || "";
-    document.getElementById("heroMeta").textContent = `${m.year || ""} • ${m.quality || "HQ HD"} • ${m.audio || "Tamil"}`;
-    document.getElementById("heroBadge").textContent = (m.category || "NEW").toUpperCase();
-    document.getElementById("heroOpenBtn").onclick = () => openModal(m);
-    document.getElementById("heroSaveBtn").onclick = () => toggleMyList(m.id);
-    document.querySelectorAll(".dot").forEach((el, i) => el.classList.toggle("active", i === idx));
+  function makeCard(m) {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `
+      <div class="poster-wrap">
+        <img loading="lazy" src="${m.poster || ""}" alt="${m.title || ""}" />
+        <div class="q-tag">${m.quality || "HD"}</div>
+      </div>
+      <div class="c-title">${m.title || ""}</div>
+      <div class="c-sub">${m.year || ""} • ${m.audio || "Tamil"}</div>
+    `;
+    c.onclick = () => openModal(m);
+    return c;
   }
 
   function render() {
+    const main = document.getElementById("mainArea");
+    main.innerHTML = "";
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const saved = getMyList();
-    const list = movies.filter(m => {
-      if (showMyList && !saved.includes(String(m.id))) return false;
-      const matchCat = showMyList || activeCat === "All" || (m.category || "Tamil") === activeCat;
-      const matchQ = !q || `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(q);
-      return matchCat && matchQ;
-    });
 
-    document.getElementById("gridHeading").textContent = showMyList ? "My List" : (activeCat === "All" ? "Trending Now" : activeCat);
-    document.getElementById("countLabel").textContent = `${list.length} items`;
-
-    const grid = document.getElementById("grid");
-    const empty = document.getElementById("empty");
-    grid.innerHTML = "";
-    if (!list.length) { empty.style.display = "block"; empty.textContent = showMyList ? "Your list is empty. Tap + on any movie." : "No movies found."; return; }
-    empty.style.display = "none";
-
-    for (const m of list) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="poster-wrap">
-          <img loading="lazy" src="${m.poster || ""}" alt="${m.title || ""}" />
-          <div class="q-pill">${m.quality || "HQ HD"}</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">${m.title || ""}</div>
-          <div class="card-meta">${m.year || ""} • ${m.audio || "Tamil"}</div>
-        </div>
-      `;
-      card.onclick = () => openModal(m);
-      grid.appendChild(card);
+    if (showSaved) {
+      const saved = getMyList();
+      const list = movies.filter(m => saved.includes(String(m.id)));
+      renderGridSection(main, "Saved Movies", list, "No saved movies yet.");
+      return;
     }
+
+    if (q) {
+      const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(q));
+      renderGridSection(main, `Results for "${q}"`, list, "No matching movies found.");
+      return;
+    }
+
+    if (activeCat !== "All") {
+      const list = movies.filter(m => (m.category || "Tamil") === activeCat);
+      renderGridSection(main, activeCat, list, "No movies in this category.");
+      return;
+    }
+
+    // Home View: Multiple Horizontal Rows
+    renderRowSection(main, "Latest Updates", movies.slice(0, 12), null);
+    for (const cat of ["Tamil", "Hollywood", "Web Series", "Theatre"]) {
+      const list = movies.filter(m => (m.category || "Tamil") === cat).slice(0, 12);
+      if (list.length) renderRowSection(main, cat, list, cat);
+    }
+  }
+
+  function renderRowSection(parent, title, list, catKey) {
+    const sec = document.createElement("section");
+    sec.className = "section";
+    const head = document.createElement("div");
+    head.className = "sec-head";
+    head.innerHTML = `<div class="sec-title">${title}</div>`;
+    if (catKey) {
+      const more = document.createElement("div");
+      more.className = "sec-more";
+      more.textContent = "See all ›";
+      more.onclick = () => selectCat(catKey);
+      head.appendChild(more);
+    }
+    const row = document.createElement("div");
+    row.className = "row";
+    list.forEach(m => row.appendChild(makeCard(m)));
+    sec.appendChild(head);
+    sec.appendChild(row);
+    parent.appendChild(sec);
+  }
+
+  function renderGridSection(parent, title, list, emptyMsg) {
+    const sec = document.createElement("section");
+    sec.className = "section";
+    sec.innerHTML = `<div class="sec-head"><div class="sec-title">${title}</div><div class="sec-more" style="color:var(--muted)">${list.length} items</div></div>`;
+    if (!list.length) {
+      const e = document.createElement("div");
+      e.className = "empty"; e.textContent = emptyMsg;
+      sec.appendChild(e);
+    } else {
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      list.forEach(m => grid.appendChild(makeCard(m)));
+      sec.appendChild(grid);
+    }
+    parent.appendChild(sec);
   }
 
   function openModal(m) {
@@ -582,7 +511,7 @@
     document.getElementById("mYear").textContent = m.year || "";
     document.getElementById("mAudio").textContent = m.audio || "Tamil";
     document.getElementById("mQuality").textContent = m.quality || "HQ HD";
-    syncListBtns(m.id);
+    document.getElementById("mFavBtn").classList.toggle("saved", getMyList().includes(String(m.id)));
 
     const verified = isVerified();
     const vb = document.getElementById("verifyBox");
@@ -595,16 +524,12 @@
 
     const area = document.getElementById("actionArea");
     area.innerHTML = "";
-    const botUrl = `https://t.me/${BOT_USERNAME}?start=${m.id}`;
 
     if (!verified) {
-      const verifyBtn = document.createElement("button");
-      verifyBtn.className = "btn-full btn-accent";
-      verifyBtn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        Verify to Unlock Links
-      `;
-      verifyBtn.onclick = () => {
+      const vbBtn = document.createElement("button");
+      vbBtn.className = "btn-full btn-accent";
+      vbBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Verify to Unlock Links`;
+      vbBtn.onclick = () => {
         if (settings.verifyUrl) location.href = settings.verifyUrl;
         else {
           localStorage.setItem("sky_verified_day", todayIST());
@@ -612,28 +537,27 @@
           openModal(m);
         }
       };
-      area.appendChild(verifyBtn);
+      area.appendChild(vbBtn);
     } else {
-      // Direct Download Link First (m.links)
       const linksObj = (m.links && Object.keys(m.links).length) ? m.links : (m.shortLinks || {});
       const entries = Object.entries(linksObj);
       if (entries.length) {
         const lg = document.createElement("div");
         lg.className = "links-grid";
         for (const [size, url] of entries) {
-          const a = document.createElement("a");
-          a.className = "btn-full btn-accent";
-          a.href = url; a.target = "_blank"; a.rel = "noopener";
-          a.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${size}`;
-          lg.appendChild(a);
+          const b = document.createElement("button");
+          b.className = "btn-full btn-accent";
+          b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${size}`;
+          b.onclick = () => openExternal(url);
+          lg.appendChild(b);
         }
         area.appendChild(lg);
       }
 
-      const tgBtn = document.createElement("a");
+      const tgBtn = document.createElement("button");
       tgBtn.className = "btn-full btn-tg";
-      tgBtn.href = botUrl; tgBtn.target = "_blank"; tgBtn.rel = "noopener";
       tgBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Get Files on Telegram Bot`;
+      tgBtn.onclick = () => openExternal(`https://t.me/${BOT_USERNAME}?start=${m.id}`);
       area.appendChild(tgBtn);
     }
 
@@ -643,55 +567,33 @@
     }
   }
 
-  document.getElementById("mFavBtn").onclick = () => currentMovie && toggleMyList(currentMovie.id);
-  document.getElementById("qListBtn").onclick = () => currentMovie && toggleMyList(currentMovie.id);
-  document.getElementById("shareBtn").onclick = async () => {
-    if (!currentMovie) return;
-    const shareUrl = `${location.origin}${location.pathname}?movie=${currentMovie.id}`;
-    if (navigator.share) {
-      try { await navigator.share({ title: currentMovie.title, url: shareUrl }); } catch {}
-    } else {
-      await navigator.clipboard.writeText(shareUrl);
-      showToast("Link copied!");
-    }
-  };
-
-  document.getElementById("closeModal").onclick = closeModalSafe;
-  document.getElementById("closeJoin").onclick = closeModalSafe;
-  document.getElementById("modalBg").onclick = (e) => { if (e.target.id === "modalBg") closeModalSafe(); };
-  document.getElementById("joinBg").onclick = (e) => { if (e.target.id === "joinBg") closeModalSafe(); };
-
-  document.getElementById("searchInput").oninput = render;
-  document.getElementById("toggleSearch").onclick = () => {
-    const d = document.getElementById("searchDrawer");
-    d.classList.toggle("open");
-    if (d.classList.contains("open")) document.getElementById("searchInput").focus();
-  };
-
-  document.querySelectorAll(".cat-item").forEach(btn => {
-    btn.onclick = () => {
-      showMyList = false;
-      document.querySelectorAll(".cat-item").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      setNav("navHome");
-      render();
-    };
-  });
-  document.getElementById("resetCatBtn").onclick = () => document.querySelector('.cat-item[data-cat="All"]').click();
-
+  function selectCat(cat) {
+    showSaved = false;
+    activeCat = cat;
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
+    setNav(cat === "Web Series" ? "navSeries" : "navHome");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   function setNav(id) {
     document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.id === id));
   }
-  document.getElementById("navHome").onclick = () => { showMyList = false; setNav("navHome"); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  document.getElementById("navSearch").onclick = () => {
-    setNav("navSearch");
-    const d = document.getElementById("searchDrawer");
-    d.classList.add("open");
-    document.getElementById("searchInput").focus();
-  };
-  document.getElementById("navList").onclick = () => { showMyList = true; setNav("navList"); render(); };
+
+  document.querySelectorAll(".tab").forEach(t => { t.onclick = () => selectCat(t.dataset.cat); });
+  document.getElementById("searchInput").oninput = render;
+  document.getElementById("searchBtn").onclick = render;
+  document.getElementById("logoBtn").onclick = () => { document.getElementById("searchInput").value = ""; selectCat("All"); };
+  document.getElementById("mFavBtn").onclick = () => currentMovie && toggleMyList(currentMovie.id);
+  document.getElementById("closeModal").onclick = closeModalSafe;
+  document.getElementById("closeJoin").onclick = closeModalSafe;
+  document.getElementById("modalBg").onclick = e => { if (e.target.id === "modalBg") closeModalSafe(); };
+  document.getElementById("joinBg").onclick = e => { if (e.target.id === "joinBg") closeModalSafe(); };
+
+  document.getElementById("navHome").onclick = () => { document.getElementById("searchInput").value = ""; selectCat("All"); };
+  document.getElementById("navSeries").onclick = () => selectCat("Web Series");
+  document.getElementById("navSaved").onclick = () => { showSaved = true; setNav("navSaved"); render(); };
   document.getElementById("navJoin").onclick = openJoinPopup;
+  document.getElementById("navGroups").onclick = openJoinPopup;
 
   init();
 </script>

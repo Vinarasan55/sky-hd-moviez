@@ -10,10 +10,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "300.86MB": "https://filetolink.omgxserver2.workers.dev/watch/37843"
+      "300.86MB": "https://filetolink.omgxserver2.workers.dev/watch/37843",
+      "1.1GB": "https://filetolink.omgxserver4.workers.dev/watch/37842"
     },
     "shortLinks": {
-      "300.86MB": "https://vplink.in/C3nNk"
+      "300.86MB": "https://vplink.in/C3nNk",
+      "1.1GB": "https://vplink.in/DMAb8M"
     },
     "fileMsgs": [
       {
@@ -21,10 +23,16 @@
         "size": "300.86MB",
         "cleanName": "Itllu Arjuna (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub.mkv",
         "shortUrl": "https://vplink.in/C3nNk"
+      },
+      {
+        "msgId": 102,
+        "size": "1.1GB",
+        "cleanName": "Itllu Arjuna (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5.1 - 192Kbps & AAC 2.0) - 950MB - ESub.mkv",
+        "shortUrl": "https://vplink.in/DMAb8M"
       }
     ],
     "channelPostId": 233,
-    "updatedAt": 1797828264620,
+    "updatedAt": 1797828282113,
     "mainPostId": 11
   },
   {

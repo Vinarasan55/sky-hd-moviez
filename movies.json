@@ -12,12 +12,14 @@
     "links": {
       "256.18MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/37168",
       "420.04MB": "https://filetolink.omgxserver4.workers.dev/watch/37174",
-      "706.51MB": "https://filetolink.omgxserver4.workers.dev/watch/37166"
+      "706.51MB": "https://filetolink.omgxserver4.workers.dev/watch/37166",
+      "1.32GB": "https://filetolink.omgxserver4.workers.dev/watch/37167"
     },
     "shortLinks": {
       "256.18MB": "https://vplink.in/vaztM7",
       "420.04MB": "https://vplink.in/qiKF",
-      "706.51MB": "https://vplink.in/88QK"
+      "706.51MB": "https://vplink.in/88QK",
+      "1.32GB": "https://vplink.in/lS0gk"
     },
     "fileMsgs": [
       {
@@ -37,10 +39,16 @@
         "size": "706.51MB",
         "cleanName": "Melcow Pondicherry (2026) Tamil HQ HDRip - x264 - AAC - 700MB - ESub.mkv",
         "shortUrl": "https://vplink.in/88QK"
+      },
+      {
+        "msgId": 93,
+        "size": "1.32GB",
+        "cleanName": "Melcow Pondicherry (2026) Tamil HQ HDRip - 720p - x264 - (DD+5.1 - 192Kbps & AAC) - 1.3GB - ESub.mkv",
+        "shortUrl": "https://vplink.in/lS0gk"
       }
     ],
     "channelPostId": 232,
-    "updatedAt": 1797825450614,
+    "updatedAt": 1797825459151,
     "mainPostId": 7
   },
   {

@@ -3,7 +3,7 @@
     "id": "236725",
     "title": "Harry Potter and the Sorcerers Stone",
     "year": "2002",
-    "audio": "720p BDRip - [Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English",
     "quality": "Theatre Print",
     "category": "Hollywood",
     "poster": "https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
@@ -14,6 +14,7 @@
       "427.62MB": "https://filetolink.omgxserver3.workers.dev/watch/37834",
       "1.86GB": "https://filetolink.omgxserver1.workers.dev/watch/37836",
       "1.95GB": "https://filetolink.omgxserver2.workers.dev/watch/37886",
+      "3.83GB": "https://filetolink.omgxserver1.workers.dev/watch/37887",
       "3.89GB": "https://filetolink.omgxserver1.workers.dev/watch/37837"
     },
     "shortLinks": {
@@ -21,6 +22,7 @@
       "427.62MB": "https://vplink.in/tknd6E",
       "1.86GB": "https://vplink.in/XztnT",
       "1.95GB": "https://vplink.in/mVVNIj",
+      "3.83GB": "https://vplink.in/MbjvP",
       "3.89GB": "https://vplink.in/N0zoRK"
     },
     "fileMsgs": [
@@ -49,6 +51,12 @@
         "shortUrl": "https://vplink.in/mVVNIj"
       },
       {
+        "msgId": 114,
+        "size": "3.83GB",
+        "cleanName": "Harry Potter and the Chamber of Secrets (2002) 1080P - BDRip - Multi Aud [Tamil + Telugu + Hindi + English] AC3 - 2.0 - x264 - ESub.Mkv",
+        "shortUrl": "https://vplink.in/MbjvP"
+      },
+      {
         "msgId": 97,
         "size": "3.89GB",
         "cleanName": "Harry Potter and the Philosopher's Stone (2001) 1080P - BDRip - Multi Aud [Tamil + Telugu + Hindi + English] AC3 - 2.0 - x264 - ESub.Mkv",
@@ -56,7 +64,7 @@
       }
     ],
     "channelPostId": 1551,
-    "updatedAt": 1797839379135,
+    "updatedAt": 1797839384437,
     "mainPostId": 10
   },
   {

@@ -3,17 +3,19 @@
     "id": "236725",
     "title": "Harry Potter and the Sorcerers Stone",
     "year": "2001",
-    "audio": "420p BDRip - [Tamil + Telugu + Hindi + Eng",
+    "audio": "720p BDRip - [Tamil + Telugu + Hindi + Eng",
     "quality": "HQ HD",
     "category": "Hollywood",
     "poster": "https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "427.62MB": "https://filetolink.omgxserver3.workers.dev/watch/37834"
+      "427.62MB": "https://filetolink.omgxserver3.workers.dev/watch/37834",
+      "1.86GB": "https://filetolink.omgxserver1.workers.dev/watch/37836"
     },
     "shortLinks": {
-      "427.62MB": "https://vplink.in/tknd6E"
+      "427.62MB": "https://vplink.in/tknd6E",
+      "1.86GB": "https://vplink.in/XztnT"
     },
     "fileMsgs": [
       {
@@ -21,10 +23,16 @@
         "size": "427.62MB",
         "cleanName": "Harry Potter and the Sorcerers Stone (2001) [420p BDRip - [Tamil + Telugu + Hindi + Eng] - x264 - 420MB]Esub.mp4",
         "shortUrl": "https://vplink.in/tknd6E"
+      },
+      {
+        "msgId": 96,
+        "size": "1.86GB",
+        "cleanName": "Harry Potter and the Sorcerers Stone (2001) [720p BDRip - [Tamil + Telugu + Hindi + Eng] - x264 - 1.8GB]Esub.Mkv",
+        "shortUrl": "https://vplink.in/XztnT"
       }
     ],
     "channelPostId": 1551,
-    "updatedAt": 1797826236725,
+    "updatedAt": 1797826242343,
     "mainPostId": 10
   },
   {

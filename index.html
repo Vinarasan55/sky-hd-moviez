@@ -769,26 +769,29 @@ html, body {
   document.getElementById("navGroups").onclick = openJoinPopup;
   async function shareMovieWithPoster(movie) {
   const siteUrl = `${location.origin}${location.pathname}?movie=${movie.id}`;
-  const verifyUrl = settings.howto || "https://t.me/sky_hd_LinkZ";
+  const verifyUrl = settings.howto || "https://t.me/sky_hd_linkz";
 
   const text =
-    `🎬 *${movie.title} (${movie.year || "2026"})*\n` +
-    `🎧 Audio: ${movie.audio || "Tamil"} | 📀 Quality: ${movie.quality || "HQ HD"}\n\n` +
-    `⬇️ *Download / Watch Here:*\n${siteUrl}\n\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `🔓 *100% Free Access!*\n` +
-    `Oru naalaiku *1 time* mattum verify panna podhum — adhutha 24 hours namma website full free\n\n` +
-    `❓ *How to Verify (Step-by-step):*\n${verifyUrl}\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `🔥 Join: t.me/Sky_HD_MovieZ`;
+    `🎬 *${(movie.title || "").toUpperCase()} (${movie.year || "2026"})*\n` +
+    `${movie.rating ? `⭐ *${movie.rating}/10 IMDb*  |  ` : ""}🎧 *${movie.audio || "Tamil"}*  |  📀 *${movie.quality || "HQ HD"}*\n` +
+    `━━━━━━━━━━━━━━\n` +
+    `📥 *DOWNLOAD / WATCH NOW:*\n` +
+    `👉 ${siteUrl}\n` +
+    `━━━━━━━━━━━━━━\n` +
+    `🔓 *FREE ACCESS:* Daily *1-time* verify → 24 hrs full website free!\n` +
+    `❓ *How to Verify:* ${verifyUrl}\n` +
+    `━━━━━━━━━━━━━━\n` +
+    `🔥 *SKY HD LINKS:* wro3awo.s.gy/SkyMovies-Network`;
 
   try {
     let files = [];
     if (movie.poster && navigator.canShare) {
-      const res = await fetch(`https://sky-hd-bot.skyhd.workers.dev/img?url=${encodeURIComponent(movie.poster)}`);
+      const proxyUrl = `https://sky-hd-bot.skyhd.workers.dev/img?url=${encodeURIComponent(movie.poster)}`;
+      const res = await fetch(proxyUrl);
       if (res.ok) {
-        const blob = await res.blob();
-        const file = new File([blob], "poster.jpg", { type: blob.type || "image/jpeg" });
+        const rawBlob = await res.blob();
+        const brandedBlob = await createBrandedPoster(rawBlob, movie);
+        const file = new File([brandedBlob], "skyhd-poster.jpg", { type: "image/jpeg" });
         if (navigator.canShare({ files: [file] })) {
           files = [file];
         }
@@ -798,7 +801,7 @@ html, body {
     if (navigator.share) {
       await navigator.share({
         title: `${movie.title} (${movie.year || ""})`,
-        text: text,
+        text,
         ...(files.length ? { files } : {})
       });
     } else {
@@ -810,6 +813,92 @@ html, body {
     }
   }
 }
+
+function createBrandedPoster(blob, movie) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(blob);
+    img.onload = () => {
+      const W = 720;
+      const H = Math.round((img.height / img.width) * W) || 1080;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // 1. Draw main poster
+      ctx.drawImage(img, 0, 0, W, H);
+
+      // 2. Top badges (OUT NOW & Quality)
+      const badge = (text, x, y, bg, color) => {
+        ctx.font = "900 22px system-ui, sans-serif";
+        const tw = ctx.measureText(text).width;
+        const padX = 16, bh = 38;
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(x, y, tw + padX * 2, bh, 8);
+        ctx.fill();
+        ctx.fillStyle = color;
+        ctx.fillText(text, x + padX, y + 26);
+      };
+      badge("OUT NOW", 24, 24, "#facc15", "#000000");
+      const qText = (movie.quality || "HQ HD").toUpperCase();
+      ctx.font = "900 22px system-ui, sans-serif";
+      const qW = ctx.measureText(qText).width + 32;
+      badge(qText, W - qW - 24, 24, "#38bdf8", "#041016");
+
+      // 3. Bottom pure black gradient strip
+      const gradH = Math.max(210, H * 0.24);
+      const grad = ctx.createLinearGradient(0, H - gradH, 0, H);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(0.45, "rgba(0,0,0,0.82)");
+      grad.addColorStop(1, "rgba(0,0,0,0.98)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, H - gradH, W, gradH);
+
+      // 4. Movie Title & Meta
+      const titleText = `${(movie.title || "").toUpperCase()} (${movie.year || "2026"})`;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 32px system-ui, sans-serif";
+      ctx.fillText(titleText.length > 30 ? titleText.slice(0, 28) + "…" : titleText, 28, H - 92);
+
+      const meta = [
+        movie.rating ? `⭐ ${movie.rating}` : "",
+        movie.audio || "Tamil",
+        movie.quality || "HQ HD"
+      ].filter(Boolean).join("  •  ");
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "700 22px system-ui, sans-serif";
+      ctx.fillText(meta, 28, H - 58);
+
+      // 5. Gold divider & SKY HD MOVIEZ brand footer
+      ctx.strokeStyle = "rgba(250,204,21,0.5)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(28, H - 42);
+      ctx.lineTo(W - 28, H - 42);
+      ctx.stroke();
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "900 22px system-ui, sans-serif";
+      ctx.fillText("SKY HD LINKZ", 28, H - 15);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 18px system-ui, sans-serif";
+      const handle = "@sky_hd_linkz";
+      ctx.fillText(handle, W - ctx.measureText(handle).width - 28, H - 16);
+
+      URL.revokeObjectURL(objectUrl);
+      canvas.toBlob((out) => resolve(out || blob), "image/jpeg", 0.92);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(blob);
+    };
+    img.src = objectUrl;
+  });
+}
+
 
   init();
 </script>

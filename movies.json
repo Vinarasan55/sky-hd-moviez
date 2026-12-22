@@ -1,5 +1,68 @@
 [
   {
+    "id": "792449",
+    "title": "Ramayana: Rise of a Legend",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Hollywood",
+    "rating": "7.3",
+    "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+    "cast": [
+      {
+        "name": "Ranbir Kapoor",
+        "character": "Rama / Parashurama",
+        "photo": "https://image.tmdb.org/t/p/w185/ymYNHV9luwgyrw17NXHqbOWTQkg.jpg"
+      },
+      {
+        "name": "Yash",
+        "character": "Dashanan Ravana",
+        "photo": "https://image.tmdb.org/t/p/w185/es8St0vl9otL1XAAZJKYmNpL3Wy.jpg"
+      },
+      {
+        "name": "Sai Pallavi",
+        "character": "Sita",
+        "photo": "https://image.tmdb.org/t/p/w185/qAPdGKUIUEzLibdgVCey7oKvvME.jpg"
+      },
+      {
+        "name": "Ravi Dubey",
+        "character": "Lakshmana",
+        "photo": "https://image.tmdb.org/t/p/w185/dUhZ0E8nchBkjYV0okWfj4BLxy2.jpg"
+      },
+      {
+        "name": "Arun Govil",
+        "character": "King Dashrath",
+        "photo": "https://image.tmdb.org/t/p/w185/xgefRNWurCiwyLSlpnDGgfMIF7H.jpg"
+      },
+      {
+        "name": "Shobana",
+        "character": "Kaikesi",
+        "photo": "https://image.tmdb.org/t/p/w185/t6niRFC3xCV6hJSuyC9ACWLSVXu.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "1.51GB": "https://filetolink.omgxserver2.workers.dev/watch/38607"
+    },
+    "shortLinks": {
+      "1.51GB": "https://vplink.in/LVFo2B"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 272,
+        "size": "1.51GB",
+        "cleanName": "- Ramayana (2026) Tamil HQ HDRip - 720p - x265 - HEVC - (DD+5 1 - 192Kbps & AAC) - 1 5GB - ESub",
+        "shortUrl": "https://vplink.in/LVFo2B"
+      }
+    ],
+    "channelPostId": 1560,
+    "updatedAt": 1797963792449,
+    "mainPostId": 40
+  },
+  {
     "id": "759486",
     "title": "Mutiny",
     "year": "2026",

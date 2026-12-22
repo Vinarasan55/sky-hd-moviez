@@ -4,7 +4,7 @@
     "title": "Bhogi",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "",
     "overview": "In the fictional village of Boggula Gutta, labourer Kammari Ganga is taken away by landlords, prompting fierce warnings about the consequences and his own rebellious response to those who wronged him.",
@@ -46,12 +46,14 @@
     "links": {
       "319.83MB": "https://filetolink.omgxserver3.workers.dev/watch/38589",
       "442.33MB": "https://filetolink.omgxserver4.workers.dev/watch/38591",
-      "1.24GB": "https://filetolink.omgxserver4.workers.dev/watch/38590"
+      "1.24GB": "https://filetolink.omgxserver4.workers.dev/watch/38590",
+      "1.61GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38597"
     },
     "shortLinks": {
       "319.83MB": "https://vplink.in/XfTix",
       "442.33MB": "https://vplink.in/Tz4r",
-      "1.24GB": "https://vplink.in/QPn1"
+      "1.24GB": "https://vplink.in/QPn1",
+      "1.61GB": "https://vplink.in/YKh8nz"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "size": "1.24GB",
         "cleanName": "- Bhogi (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 1GB - ESub",
         "shortUrl": "https://vplink.in/QPn1"
+      },
+      {
+        "msgId": 266,
+        "size": "1.61GB",
+        "cleanName": "- Bhogi (2026) Tamil HQ HDRip - 1080p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 1 6GB - ESub",
+        "shortUrl": "https://vplink.in/YKh8nz"
       },
       {
         "msgId": 263,
@@ -75,7 +83,7 @@
       }
     ],
     "channelPostId": 1558,
-    "updatedAt": 1797963387615,
+    "updatedAt": 1797963425820,
     "mainPostId": 38
   },
   {

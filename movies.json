@@ -1,5 +1,68 @@
 [
   {
+    "id": "872989",
+    "title": "O.M: Operation Mole",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "7.5",
+    "overview": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
+    "cast": [
+      {
+        "name": "Dhanush",
+        "character": "S. Pazhanivel 'Pazhani' / Thirukumaran 'Thiru'",
+        "photo": "https://image.tmdb.org/t/p/w185/xnGKntkTDURY5mJ0sOVRI3VIDsY.jpg"
+      },
+      {
+        "name": "Mammootty",
+        "character": "Burma 'Siya' Karthikeyan",
+        "photo": "https://image.tmdb.org/t/p/w185/c5ewp9XtDIOwK5QWhwA7TD0GzqO.jpg"
+      },
+      {
+        "name": "Sai Pallavi",
+        "character": "ASP Nithya Reddy IPS",
+        "photo": "https://image.tmdb.org/t/p/w185/qAPdGKUIUEzLibdgVCey7oKvvME.jpg"
+      },
+      {
+        "name": "Sreeleela",
+        "character": "Roja",
+        "photo": "https://image.tmdb.org/t/p/w185/fHrQFHy9GPII2rGsImbpBg83N3p.jpg"
+      },
+      {
+        "name": "Indrans",
+        "character": "M. Shanmugam",
+        "photo": "https://image.tmdb.org/t/p/w185/vs5Acy2hJ4dWoM3xRGdnFKdVXzw.jpg"
+      },
+      {
+        "name": "Naseeruddin Shah",
+        "character": "Abdul Hameed",
+        "photo": "https://image.tmdb.org/t/p/w185/lFvGfKypi5NNyUjrsT8Y7ebWc7G.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "823.06MB": "https://filetolink.omgxserver3.workers.dev/watch/38488"
+    },
+    "shortLinks": {
+      "823.06MB": "https://vplink.in/OtU2"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 245,
+        "size": "823.06MB",
+        "cleanName": "- O M Operation Mole (2026) Tamil HQ HDRip - x264 - AAC - 800MB - ESub",
+        "shortUrl": "https://vplink.in/OtU2"
+      }
+    ],
+    "channelPostId": 237,
+    "updatedAt": 1797952872989,
+    "mainPostId": 35
+  },
+  {
     "id": "871469",
     "title": "House of the Dragon: The House That Dragons Built",
     "year": "2024",

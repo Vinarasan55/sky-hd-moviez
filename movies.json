@@ -70,6 +70,9 @@
         },
         "E08": {
           "231.89MB": "https://filetolink.omgxserver2.workers.dev/watch/38192"
+        },
+        "E10": {
+          "204.11MB": "https://filetolink.omgxserver1.workers.dev/watch/38191"
         }
       }
     },
@@ -121,10 +124,16 @@
         "size": "S01E08 231.89MB",
         "cleanName": "- House of the Dragon (2022) S01EP08",
         "shortUrl": "https://vplink.in/aHOcAa"
+      },
+      {
+        "msgId": 199,
+        "size": "S01E10 204.11MB",
+        "cleanName": "- House of the Dragon (2022) S01EP10",
+        "shortUrl": "https://vplink.in/udsqQM"
       }
     ],
     "channelPostId": 315,
-    "updatedAt": 1797949867411,
+    "updatedAt": 1797949885012,
     "mainPostId": 31
   },
   {

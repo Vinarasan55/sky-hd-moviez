@@ -4,7 +4,7 @@
     "title": "Ramayana: Rise of a Legend",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "7.3",
     "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "677.41MB": "https://filetolink.omgxserver4.workers.dev/watch/38608",
-      "1.51GB": "https://filetolink.omgxserver2.workers.dev/watch/38607"
+      "1.51GB": "https://filetolink.omgxserver2.workers.dev/watch/38607",
+      "3.61GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38613"
     },
     "shortLinks": {
       "677.41MB": "https://vplink.in/NkIxr",
-      "1.51GB": "https://vplink.in/LVFo2B"
+      "1.51GB": "https://vplink.in/LVFo2B",
+      "3.61GB": "https://vplink.in/sVy1h"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "shortUrl": "https://vplink.in/LVFo2B"
       },
       {
+        "msgId": 275,
+        "size": "3.61GB",
+        "cleanName": "- Ramayana (2026) Tamil HQ HDRip - 1080p - x264 - (DD+5 1 - 192Kbps & AAC) - 3 6GB - ESub",
+        "shortUrl": "https://vplink.in/sVy1h"
+      },
+      {
         "msgId": 273,
         "size": "677.41MB",
         "cleanName": "- Ramayana (2026) Tamil HQ HDRip - x264 - AAC - 600MB - ESub",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 1560,
-    "updatedAt": 1797963796937,
+    "updatedAt": 1797963808528,
     "mainPostId": 40
   },
   {

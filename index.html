@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKY HD MovieZ</title>
+  <title>SKY HD LinkZ</title>
   <style>
     :root {
       --bg: #070b10;
@@ -28,8 +29,15 @@
     input { -webkit-user-select: text; user-select: text; }
     img { pointer-events: none; -webkit-user-drag: none; }
 
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
-
+    body {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
     /* Top Search Header */
     .header {
       position: sticky; top: 0; z-index: 30;
@@ -204,10 +212,18 @@
 
     /* Fixed Bottom Bar */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: #0b111a; border-top: 1px solid rgba(56,189,248,0.15);
-      display: flex; justify-content: space-around; align-items: center; padding: 8px 6px 10px;
-    }
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #0b111a;
+  border-top: 1px solid rgba(56,189,248,0.15);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
+} 
     .nav-item {
       background: none; border: none; color: var(--muted); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;

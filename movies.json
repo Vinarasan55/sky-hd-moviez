@@ -49,6 +49,9 @@
       "S01": {
         "E01": {
           "1.19GB": "https://filetolink.omgxserver3.workers.dev/watch/37208"
+        },
+        "E02": {
+          "1.04GB": "https://filetolink.omgxserver2.workers.dev/watch/37206"
         }
       }
     },
@@ -58,10 +61,16 @@
         "size": "S01E01 1.19GB",
         "cleanName": "- Madam Police (2026) S01 EP(01) Welcome to K-Town AWPS - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
         "shortUrl": "https://vplink.in/e2EM"
+      },
+      {
+        "msgId": 185,
+        "size": "S01E02 1.04GB",
+        "cleanName": "- Madam Police (2026) S01 EP(02) The New Inspector - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
+        "shortUrl": "https://vplink.in/aKEpy"
       }
     ],
     "channelPostId": 314,
-    "updatedAt": 1797946262919,
+    "updatedAt": 1797946271739,
     "mainPostId": 30
   },
   {

@@ -4,7 +4,7 @@
     "title": "Niram",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Tamil",
     "rating": "",
     "overview": "When a medical student mysteriously disappears, Dr. Krish becomes the prime suspect. His search for the truth draws him into a dangerous web of secrets, hidden operations and betrayal, where nothing is as it seems.",
@@ -45,12 +45,14 @@
     "posterFileId": null,
     "links": {
       "250.47MB": "https://filetolink.omgxserver2.workers.dev/watch/38561",
+      "437.52MB": "https://filetolink.omgxserver3.workers.dev/watch/38573",
       "964.67MB": "https://filetolink.omgxserver2.workers.dev/watch/38562",
       "1.38GB": "https://filetolink.omgxserver3.workers.dev/watch/38564",
       "1.78GB": "https://filetolink.omgxserver3.workers.dev/watch/38569"
     },
     "shortLinks": {
       "250.47MB": "https://vplink.in/j23S1L",
+      "437.52MB": "https://vplink.in/zvg1p",
       "964.67MB": "https://vplink.in/B4TIsD",
       "1.38GB": "https://vplink.in/zdm9",
       "1.78GB": "https://vplink.in/ZW8VN"
@@ -76,6 +78,12 @@
         "shortUrl": "https://vplink.in/j23S1L"
       },
       {
+        "msgId": 261,
+        "size": "437.52MB",
+        "cleanName": "- Niram (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/zvg1p"
+      },
+      {
         "msgId": 259,
         "size": "964.67MB",
         "cleanName": "- Niram (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 950MB - ESub",
@@ -83,7 +91,7 @@
       }
     ],
     "channelPostId": 239,
-    "updatedAt": 1797961818910,
+    "updatedAt": 1797961821766,
     "mainPostId": 37
   },
   {

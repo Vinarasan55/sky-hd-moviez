@@ -1,5 +1,68 @@
 [
   {
+    "id": "798928",
+    "title": "Niram",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "",
+    "overview": "When a medical student mysteriously disappears, Dr. Krish becomes the prime suspect. His search for the truth draws him into a dangerous web of secrets, hidden operations and betrayal, where nothing is as it seems.",
+    "cast": [
+      {
+        "name": "Mugen Rao",
+        "character": "Krish",
+        "photo": "https://image.tmdb.org/t/p/w185/lBcMtWzWmNiX2lHppXw0oJwNqiq.jpg"
+      },
+      {
+        "name": "Preethi Asrani",
+        "character": "Keerthana",
+        "photo": "https://image.tmdb.org/t/p/w185/Akzh39qxDMCdk02iK30QvMZxaWk.jpg"
+      },
+      {
+        "name": "Tanya Hope",
+        "character": "Maha",
+        "photo": "https://image.tmdb.org/t/p/w185/qvx9or28heA8vY3hd85rBifQKfW.jpg"
+      },
+      {
+        "name": "Nithin Sathya",
+        "character": "Anthony",
+        "photo": "https://image.tmdb.org/t/p/w185/lqWp8DUlSTGVEB7PTTvcAdfMSmz.jpg"
+      },
+      {
+        "name": "Surekha Vani",
+        "character": "Shakunthala",
+        "photo": "https://image.tmdb.org/t/p/w185/fjqmGhCGf9evCANHzMl83dacob2.jpg"
+      },
+      {
+        "name": "Suresh Chakravarthy",
+        "character": "Vettayan",
+        "photo": "https://image.tmdb.org/t/p/w185/6LvUOVOFMhnd88kqmH8dKuCWoCB.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/fFZwdY8GDMhJGfuszV5rJv5bW9B.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "250.47MB": "https://filetolink.omgxserver2.workers.dev/watch/38561"
+    },
+    "shortLinks": {
+      "250.47MB": "https://vplink.in/j23S1L"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 256,
+        "size": "250.47MB",
+        "cleanName": "- Niram (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
+        "shortUrl": "https://vplink.in/j23S1L"
+      }
+    ],
+    "channelPostId": 239,
+    "updatedAt": 1797961798928,
+    "mainPostId": 37
+  },
+  {
     "id": "288586",
     "title": "Appa Kutty",
     "year": "2026",

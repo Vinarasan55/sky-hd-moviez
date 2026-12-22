@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "1.04GB": "https://filetolink.omgxserver2.workers.dev/watch/37206",
       "1.19GB": "https://filetolink.omgxserver3.workers.dev/watch/37208"
     },
     "shortLinks": {
+      "1.04GB": "https://vplink.in/aKEpy",
       "1.19GB": "https://vplink.in/e2EM"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 156,
+        "size": "1.04GB",
+        "cleanName": "Madam Police (2026) S01 EP(02) The New Inspector - 1080p AMZN WEB-DL Tamil (DD+2.0 & AAC2.0)  H.264- Esub.Mkv",
+        "shortUrl": "https://vplink.in/aKEpy"
+      },
       {
         "msgId": 155,
         "size": "1.19GB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 311,
-    "updatedAt": 1797916421786,
+    "updatedAt": 1797916429444,
     "mainPostId": 23
   },
   {

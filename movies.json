@@ -3,7 +3,7 @@
     "id": "871469",
     "title": "House of the Dragon: The House That Dragons Built",
     "year": "2024",
-    "audio": "Tamil + Telugu + Hindi + Kannada",
+    "audio": "Tamil + Telugu + Hindi + English + Kannada",
     "quality": "HQ HD",
     "category": "Web Series",
     "rating": "7.0",
@@ -68,7 +68,8 @@
           "3.64GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38426"
         },
         "E05": {
-          "326.97MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38428"
+          "326.97MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38428",
+          "570.3MB": "https://filetolink.omgxserver2.workers.dev/watch/38429"
         }
       }
     },
@@ -150,10 +151,16 @@
         "size": "S02E05 326.97MB",
         "cleanName": "- House of the Dragon (2024) S02 EP05 - HQ HDRip - [Tam + Tel + Hin + Kan] - AAC - 300MB",
         "shortUrl": "https://vplink.in/dYDB"
+      },
+      {
+        "msgId": 229,
+        "size": "S02E05 570.3MB",
+        "cleanName": "- House of the Dragon (2024) S02 EP05 - 720p - HQ HDRip - [Tam + Tel + Hin + Kan + Eng] - AAC - 500MB",
+        "shortUrl": "https://vplink.in/e28JZ3"
       }
     ],
     "channelPostId": 316,
-    "updatedAt": 1797951775476,
+    "updatedAt": 1797951779385,
     "mainPostId": 32
   },
   {

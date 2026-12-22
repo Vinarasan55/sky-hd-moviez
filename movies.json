@@ -1,5 +1,37 @@
 [
   {
+    "id": "290032",
+    "title": "Snapped: Killer Couples",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "8.1",
+    "overview": "This extension of the long-running true-crime series 'Snapped' shifts the focus to couples whose passion drives them to commit terrible criminal acts. Using re-creations and gripping firsthand accounts, each episode takes a deep dive into a case, telling the story of the couple's romance, how the relationship evolved from love to manipulation, and what ultimately drove the couple to commit the crime.",
+    "cast": [],
+    "poster": "https://image.tmdb.org/t/p/w500/ik3N5vRpPQf1Q93XC10dsypdT6e.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "HD": ""
+    },
+    "shortLinks": {
+      "HD": ""
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 183,
+        "size": "HD",
+        "cleanName": "- Killer (2026) Tamil HQ HDRip - x264 - AAC",
+        "shortUrl": ""
+      }
+    ],
+    "channelPostId": 313,
+    "updatedAt": 1797942290032,
+    "mainPostId": 29
+  },
+  {
     "id": "048364",
     "title": "Madam Police",
     "year": "2026",

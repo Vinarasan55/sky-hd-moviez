@@ -64,69 +64,6 @@
     "imdbId": "tt47656914"
   },
   {
-    "id": "048364",
-    "title": "Madam Police",
-    "year": "2026",
-    "audio": "Tamil",
-    "quality": "Proper HD",
-    "category": "Web Series",
-    "rating": "",
-    "overview": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
-    "cast": [
-      {
-        "name": "Divya Ganesh",
-        "character": "",
-        "photo": "https://image.tmdb.org/t/p/w185/jgYw97BsB1H1IckLqU5DlooJ5wV.jpg"
-      },
-      {
-        "name": "Sreethu Krishnan",
-        "character": "",
-        "photo": "https://image.tmdb.org/t/p/w185/crUgSWTDSfuEqHufip62mMCgFET.jpg"
-      },
-      {
-        "name": "Premika sekar",
-        "character": "",
-        "photo": "https://image.tmdb.org/t/p/w185/ejzVi4AMtWqkluz5ASrnTVDb228.jpg"
-      },
-      {
-        "name": "Deepan Selvam",
-        "character": "",
-        "photo": ""
-      },
-      {
-        "name": "Tamizh Arasan",
-        "character": "",
-        "photo": ""
-      },
-      {
-        "name": "M. Soundarya Saravanan",
-        "character": "",
-        "photo": "https://image.tmdb.org/t/p/w185/cOa5w5K1wHaxqkpanAllPX54BLq.jpg"
-      }
-    ],
-    "poster": "https://image.tmdb.org/t/p/w500/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
-    "posterPath": null,
-    "posterFileId": null,
-    "links": {
-      "HD": ""
-    },
-    "shortLinks": {
-      "HD": ""
-    },
-    "seasons": {},
-    "fileMsgs": [
-      {
-        "msgId": 182,
-        "size": "HD",
-        "cleanName": "- Madam Police (2026) S01 EP(05) The Wedding Heist - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
-        "shortUrl": ""
-      }
-    ],
-    "channelPostId": 312,
-    "updatedAt": 1797942084668,
-    "mainPostId": 28
-  },
-  {
     "id": "635617",
     "title": "Citizen Vigilante",
     "year": "2026",

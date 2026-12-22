@@ -4,7 +4,7 @@
     "title": "Perfect Liars",
     "year": "2026",
     "audio": "Tamil + Telugu + Hindi + English + Malayalam + Kannada",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "6.9",
     "overview": "Jude Derry arrives at the exclusive Tagus university with a hidden mission: to infiltrate the circle of the Cash brothers and uncover the truth about her brother's death. What begins as revenge turns into a dangerous triangle of seduction, forbidden attraction and lies, drawing her toward a truth she may not be ready to face.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "445.35MB": "https://filetolink.omgxserver1.workers.dev/watch/38231",
-      "1.69GB": "https://filetolink.omgxserver1.workers.dev/watch/38229"
+      "1.69GB": "https://filetolink.omgxserver1.workers.dev/watch/38229",
+      "2.07GB": "https://filetolink.omgxserver2.workers.dev/watch/38232"
     },
     "shortLinks": {
       "445.35MB": "https://vplink.in/hibw",
-      "1.69GB": "https://vplink.in/ErFq"
+      "1.69GB": "https://vplink.in/ErFq",
+      "2.07GB": "https://vplink.in/ZgDgE"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "shortUrl": "https://vplink.in/ErFq"
       },
       {
+        "msgId": 154,
+        "size": "2.07GB",
+        "cleanName": "Perfectos Mentirosos (2026) HQ HDRip - 1080p - x264 - [Tam + Tel + Hin + Mal + Kan + Eng] - (DD+5.1 - 192Kbps) - 2GB - ESub.mkv",
+        "shortUrl": "https://vplink.in/ZgDgE"
+      },
+      {
         "msgId": 152,
         "size": "445.35MB",
         "cleanName": "Perfectos Mentirosos (2026) HQ HDRip - x264 - [Tam + Tel + Hin] - AAC - 450MB - ESub.mkv",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 1554,
-    "updatedAt": 1797916102424,
+    "updatedAt": 1797916109448,
     "mainPostId": 22
   },
   {

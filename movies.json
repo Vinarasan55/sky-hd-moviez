@@ -3,7 +3,7 @@
     "id": "635617",
     "title": "Citizen Vigilante",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English",
     "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "6.4",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "438.85MB": "https://filetolink.omgxserver4.workers.dev/watch/38241"
+      "438.85MB": "https://filetolink.omgxserver4.workers.dev/watch/38241",
+      "1.08GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38243"
     },
     "shortLinks": {
-      "438.85MB": "https://vplink.in/3IDbN"
+      "438.85MB": "https://vplink.in/3IDbN",
+      "1.08GB": "https://vplink.in/ITqU0"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 161,
+        "size": "1.08GB",
+        "cleanName": "Citizen Vigilante (2026) BluRay - 720p - x264 - [Tamil + Telugu + Hindi + Eng] - (AAC 2.0) - 1GB - ESub.mkv",
+        "shortUrl": "https://vplink.in/ITqU0"
+      },
       {
         "msgId": 160,
         "size": "438.85MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1557,
-    "updatedAt": 1797916635617,
+    "updatedAt": 1797916640548,
     "mainPostId": 24
   },
   {

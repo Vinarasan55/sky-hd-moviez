@@ -44,9 +44,11 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "677.41MB": "https://filetolink.omgxserver4.workers.dev/watch/38608",
       "1.51GB": "https://filetolink.omgxserver2.workers.dev/watch/38607"
     },
     "shortLinks": {
+      "677.41MB": "https://vplink.in/NkIxr",
       "1.51GB": "https://vplink.in/LVFo2B"
     },
     "seasons": {},
@@ -56,10 +58,16 @@
         "size": "1.51GB",
         "cleanName": "- Ramayana (2026) Tamil HQ HDRip - 720p - x265 - HEVC - (DD+5 1 - 192Kbps & AAC) - 1 5GB - ESub",
         "shortUrl": "https://vplink.in/LVFo2B"
+      },
+      {
+        "msgId": 273,
+        "size": "677.41MB",
+        "cleanName": "- Ramayana (2026) Tamil HQ HDRip - x264 - AAC - 600MB - ESub",
+        "shortUrl": "https://vplink.in/NkIxr"
       }
     ],
     "channelPostId": 1560,
-    "updatedAt": 1797963792449,
+    "updatedAt": 1797963796937,
     "mainPostId": 40
   },
   {

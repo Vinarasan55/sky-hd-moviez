@@ -24,6 +24,9 @@
         },
         "E04": {
           "1.63GB": "https://filetolink.omgxserver1.workers.dev/watch/38198"
+        },
+        "E05": {
+          "1.6GB": "https://filetolink.omgxserver3.workers.dev/watch/38205"
         }
       }
     },
@@ -51,10 +54,16 @@
         "size": "S01E04 1.63GB",
         "cleanName": "@Foxy_Flix House Of The Dragon (2022) S01 E04 720p - JC - WEB-DL - UNTOUCHED - x264 - Multi [Tam + Tel + Hin + Kan ] - AAC 2.0 - 1.7GB.mkv",
         "shortUrl": "https://vplink.in/rbtZ"
+      },
+      {
+        "msgId": 143,
+        "size": "S01E05 1.6GB",
+        "cleanName": "@Foxy_Flix House Of The Dragon (2022) S01 E05 720p - JC - WEB-DL - UNTOUCHED - x264 - Multi [Tam + Tel + Hin + Kan ] - AAC 2.0 - 1.6GB.mkv",
+        "shortUrl": "https://vplink.in/FsCKT"
       }
     ],
     "channelPostId": 310,
-    "updatedAt": 1797911190308,
+    "updatedAt": 1797911196001,
     "mainPostId": 18
   },
   {

@@ -63,6 +63,7 @@
         },
         "E04": {
           "503.2MB": "https://filetolink.omgxserver2.workers.dev/watch/38421",
+          "956.2MB": "https://filetolink.omgxserver3.workers.dev/watch/38419",
           "1.1GB": "https://filetolink.omgxserver3.workers.dev/watch/38420"
         }
       }
@@ -127,10 +128,16 @@
         "size": "S02E04 503.2MB",
         "cleanName": "- House of the Dragon (2024) S02 EP04 - 720p - HQ HDRip - [Tam + Tel + Hin + Kan + Eng] - AAC - 500MB",
         "shortUrl": "https://vplink.in/nDyX0o"
+      },
+      {
+        "msgId": 226,
+        "size": "S02E04 956.2MB",
+        "cleanName": "- House of The Dragon (2024) S02EP04 [HD 720p x264 [Tam + Tel + Hin + Kan + Eng(DD 192Kbps] - AAC - 950MB]",
+        "shortUrl": "https://vplink.in/tEjD"
       }
     ],
     "channelPostId": 316,
-    "updatedAt": 1797951729212,
+    "updatedAt": 1797951740160,
     "mainPostId": 32
   },
   {

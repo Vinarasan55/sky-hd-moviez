@@ -55,6 +55,9 @@
         },
         "E03": {
           "1.2GB": "https://filetolink.omgxserver1.workers.dev/watch/37207"
+        },
+        "E04": {
+          "1.54GB": "https://filetolink.omgxserver2.workers.dev/watch/37214"
         }
       }
     },
@@ -76,10 +79,16 @@
         "size": "S01E03 1.2GB",
         "cleanName": "- Madam Police (2026) S01 EP(03) The Mission Public Trust - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
         "shortUrl": "https://vplink.in/bgVgu"
+      },
+      {
+        "msgId": 187,
+        "size": "S01E04 1.54GB",
+        "cleanName": "- Madam Police (2026) S01 EP(04) The Great Jewellery Scam - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
+        "shortUrl": "https://vplink.in/o3Vwl"
       }
     ],
     "channelPostId": 314,
-    "updatedAt": 1797946284116,
+    "updatedAt": 1797946291152,
     "mainPostId": 30
   },
   {

@@ -52,6 +52,9 @@
         },
         "E02": {
           "1.04GB": "https://filetolink.omgxserver2.workers.dev/watch/37206"
+        },
+        "E03": {
+          "1.2GB": "https://filetolink.omgxserver1.workers.dev/watch/37207"
         }
       }
     },
@@ -67,10 +70,16 @@
         "size": "S01E02 1.04GB",
         "cleanName": "- Madam Police (2026) S01 EP(02) The New Inspector - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
         "shortUrl": "https://vplink.in/aKEpy"
+      },
+      {
+        "msgId": 186,
+        "size": "S01E03 1.2GB",
+        "cleanName": "- Madam Police (2026) S01 EP(03) The Mission Public Trust - 1080p AMZN WEB-DL Tamil (DD+2 0 & AAC2 0) H 264- Esub",
+        "shortUrl": "https://vplink.in/bgVgu"
       }
     ],
     "channelPostId": 314,
-    "updatedAt": 1797946271739,
+    "updatedAt": 1797946284116,
     "mainPostId": 30
   },
   {

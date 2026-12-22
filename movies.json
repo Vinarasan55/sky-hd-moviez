@@ -1,5 +1,68 @@
 [
   {
+    "id": "635617",
+    "title": "Citizen Vigilante",
+    "year": "2026",
+    "audio": "Tamil + Telugu + Hindi",
+    "quality": "Proper HD",
+    "category": "Hollywood",
+    "rating": "6.4",
+    "overview": "A man takes justice into his own hands, hunting down criminals. His vigilante crusade makes him a social media star but puts him at odds with the local police chief.",
+    "cast": [
+      {
+        "name": "Armie Hammer",
+        "character": "Sanders",
+        "photo": "https://image.tmdb.org/t/p/w185/4Z5nLW2biRjqstDMKqSaeQYAesK.jpg"
+      },
+      {
+        "name": "Costas Mandylor",
+        "character": "Interpol Regional Chief Henry",
+        "photo": "https://image.tmdb.org/t/p/w185/yPkQdbhCj2EJM0cjDtkuJTlFp86.jpg"
+      },
+      {
+        "name": "Désirée Giorgetti",
+        "character": "Elsa",
+        "photo": "https://image.tmdb.org/t/p/w185/vDoGIUjB4472uMRtif1cQPGtMNU.jpg"
+      },
+      {
+        "name": "Steffen Mennekes",
+        "character": "Manager Owen",
+        "photo": "https://image.tmdb.org/t/p/w185/sQqg3K8SbBCAUcud5IkSrSEEz5c.jpg"
+      },
+      {
+        "name": "Neb Chupin",
+        "character": "SWAT Leader Pierre",
+        "photo": "https://image.tmdb.org/t/p/w185/aK6MI2o2x3jeoVJM5Hj8Z5re4be.jpg"
+      },
+      {
+        "name": "Mukit Abdul Hamid",
+        "character": "Yusuf",
+        "photo": "https://image.tmdb.org/t/p/w185/2i1hrkLI0F2s07bRtKgHpgRdrGt.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/6LmJD3Wohe0g4U62wgi7RyJqfE4.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "438.85MB": "https://filetolink.omgxserver4.workers.dev/watch/38241"
+    },
+    "shortLinks": {
+      "438.85MB": "https://vplink.in/3IDbN"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 160,
+        "size": "438.85MB",
+        "cleanName": "Citizen Vigilante (2026) BR-Rip - x264 - [Tamil + Telugu + Hindi] - (AAC 2.0) - 450MB - ESub.mkv",
+        "shortUrl": "https://vplink.in/3IDbN"
+      }
+    ],
+    "channelPostId": 1557,
+    "updatedAt": 1797916635617,
+    "mainPostId": 24
+  },
+  {
     "id": "421786",
     "title": "Madam Police",
     "year": "2026",

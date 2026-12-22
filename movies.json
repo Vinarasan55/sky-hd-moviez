@@ -10,13 +10,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "185.44MB": "https://filetolink.omgxserver4.workers.dev/watch/38175",
       "224.01MB": "https://filetolink.omgxserver2.workers.dev/watch/38176"
     },
     "shortLinks": {
+      "185.44MB": "https://vplink.in/9eKWY",
       "224.01MB": "https://vplink.in/27VF2"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 129,
+        "size": "185.44MB",
+        "cleanName": "House of the Dragon (2022) S01EP02.mkv",
+        "shortUrl": "https://vplink.in/9eKWY"
+      },
       {
         "msgId": 128,
         "size": "224.01MB",
@@ -25,7 +33,7 @@
       }
     ],
     "channelPostId": 236,
-    "updatedAt": 1797910933367,
+    "updatedAt": 1797910941209,
     "mainPostId": 17
   },
   {

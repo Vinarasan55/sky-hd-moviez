@@ -45,10 +45,12 @@
     "posterFileId": null,
     "links": {
       "319.83MB": "https://filetolink.omgxserver3.workers.dev/watch/38589",
+      "442.33MB": "https://filetolink.omgxserver4.workers.dev/watch/38591",
       "1.24GB": "https://filetolink.omgxserver4.workers.dev/watch/38590"
     },
     "shortLinks": {
       "319.83MB": "https://vplink.in/XfTix",
+      "442.33MB": "https://vplink.in/Tz4r",
       "1.24GB": "https://vplink.in/QPn1"
     },
     "seasons": {},
@@ -64,10 +66,16 @@
         "size": "319.83MB",
         "cleanName": "- Bhogi (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
         "shortUrl": "https://vplink.in/XfTix"
+      },
+      {
+        "msgId": 265,
+        "size": "442.33MB",
+        "cleanName": "- Bhogi (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/Tz4r"
       }
     ],
     "channelPostId": 1558,
-    "updatedAt": 1797963383647,
+    "updatedAt": 1797963387615,
     "mainPostId": 38
   },
   {

@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "271.24MB": "https://filetolink.omgxserver1.workers.dev/watch/38529"
+      "271.24MB": "https://filetolink.omgxserver1.workers.dev/watch/38529",
+      "429.06MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38524"
     },
     "shortLinks": {
-      "271.24MB": "https://vplink.in/DihP9y"
+      "271.24MB": "https://vplink.in/DihP9y",
+      "429.06MB": "https://vplink.in/gJIXjW"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,10 +58,16 @@
         "size": "271.24MB",
         "cleanName": "- Appa Kutty (2026) Tamil HDRip - x264 - AAC - 250MB",
         "shortUrl": "https://vplink.in/DihP9y"
+      },
+      {
+        "msgId": 252,
+        "size": "429.06MB",
+        "cleanName": "- Appa Kutty (2026) Tamil HDRip - x264 - AAC - 400MB",
+        "shortUrl": "https://vplink.in/gJIXjW"
       }
     ],
     "channelPostId": 238,
-    "updatedAt": 1797960288586,
+    "updatedAt": 1797960294454,
     "mainPostId": 36
   },
   {

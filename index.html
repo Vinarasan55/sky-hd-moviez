@@ -785,7 +785,7 @@ html, body {
   try {
     let files = [];
     if (movie.poster && navigator.canShare) {
-      const res = await fetch(movie.poster);
+      const res = await fetch(`/img?url=${encodeURIComponent(movie.poster)}`);
       if (res.ok) {
         const blob = await res.blob();
         const file = new File([blob], "poster.jpg", { type: blob.type || "image/jpeg" });

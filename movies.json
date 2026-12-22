@@ -73,7 +73,8 @@
           "1.25GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38430"
         },
         "E06": {
-          "322.88MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38440"
+          "322.88MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38440",
+          "760.0MB": "https://filetolink.omgxserver1.workers.dev/watch/38441"
         }
       }
     },
@@ -173,10 +174,16 @@
         "size": "S02E06 322.88MB",
         "cleanName": "House of the Dragon (2024) S02 EP06 HDRip Tam + Tel + Hi",
         "shortUrl": "https://vplink.in/AO4rwU"
+      },
+      {
+        "msgId": 235,
+        "size": "S02E06 760.0MB",
+        "cleanName": "House of the Dragon (2024) S02 EP06 720p HDRip Tam + Tel",
+        "shortUrl": "https://vplink.in/HaRjU"
       }
     ],
     "channelPostId": 316,
-    "updatedAt": 1797951878532,
+    "updatedAt": 1797951882780,
     "mainPostId": 32
   },
   {

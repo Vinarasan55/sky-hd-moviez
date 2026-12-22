@@ -450,21 +450,28 @@
     if (settings.telegramGroup) {
       const b = document.createElement("button");
       b.className = "btn-full btn-tg";
-      b.textContent = "💬 Telegram Group";
+      b.textContent = "🔸 Telegram Group 🔸";
       b.onclick = () => openExternal(settings.telegramGroup);
       wrap.appendChild(b);
     }
     if (settings.whatsapp) {
       const b = document.createElement("button");
       b.className = "btn-full btn-wa";
-      b.textContent = "🟢 WhatsApp Group";
+      b.textContent = "🟢 WhatsApp Group 🟢";
       b.onclick = () => openExternal(settings.whatsapp);
+      wrap.appendChild(b);
+    }
+    if (settings.whatsappRequestGroup) {
+      const b = document.createElement("button");
+      b.className = "btn-full btn-wa";
+      b.textContent = "📝 WhatsApp Request Group";
+      b.onclick = () => openExternal(settings.whatsappRequestGroup);
       wrap.appendChild(b);
     }
     if (settings.howto) {
       const b = document.createElement("button");
       b.className = "btn-full btn-accent";
-      b.textContent = "❓ How to Verify";
+      b.textContent = "🤔 How to Verify ⛓️‍💥";
       b.onclick = () => openExternal(settings.howto);
       wrap.appendChild(b);
     }

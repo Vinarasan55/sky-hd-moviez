@@ -767,6 +767,49 @@ html, body {
   document.getElementById("navSaved").onclick = () => { showSaved = true; setNav("navSaved"); render(); };
   document.getElementById("navJoin").onclick = openJoinPopup;
   document.getElementById("navGroups").onclick = openJoinPopup;
+  async function shareMovieWithPoster(movie) {
+  const siteUrl = `${location.origin}${location.pathname}?movie=${movie.id}`;
+  const verifyUrl = settings.howto || "https://t.me/sky_hd_LinkZ";
+
+  const text =
+    `🎬 *${movie.title} (${movie.year || "2026"})*\n` +
+    `🎧 Audio: ${movie.audio || "Tamil"} | 📀 Quality: ${movie.quality || "HQ HD"}\n\n` +
+    `⬇️ *Download / Watch Here:*\n${siteUrl}\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━\n` +
+    `🔓 *100% Free Access!*\n` +
+    `Oru naalaiku *1 time* mattum verify panna podhum — adhutha 24 hours namma website full free\n\n` +
+    `❓ *How to Verify (Step-by-step):*\n${verifyUrl}\n` +
+    `━━━━━━━━━━━━━━━━━━━━\n` +
+    `🔥 Join: t.me/Sky_HD_MovieZ`;
+
+  try {
+    let files = [];
+    if (movie.poster && navigator.canShare) {
+      const res = await fetch(movie.poster);
+      if (res.ok) {
+        const blob = await res.blob();
+        const file = new File([blob], "poster.jpg", { type: blob.type || "image/jpeg" });
+        if (navigator.canShare({ files: [file] })) {
+          files = [file];
+        }
+      }
+    }
+
+    if (navigator.share) {
+      await navigator.share({
+        title: `${movie.title} (${movie.year || ""})`,
+        text: text,
+        ...(files.length ? { files } : {})
+      });
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  } catch (err) {
+    if (err.name !== "AbortError") {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  }
+}
 
   init();
 </script>

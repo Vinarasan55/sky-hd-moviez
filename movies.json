@@ -45,14 +45,22 @@
     "posterFileId": null,
     "links": {
       "534.48MB": "https://filetolink.omgxserver4.workers.dev/watch/38490",
-      "823.06MB": "https://filetolink.omgxserver3.workers.dev/watch/38488"
+      "823.06MB": "https://filetolink.omgxserver3.workers.dev/watch/38488",
+      "1.27GB": "https://filetolink.omgxserver4.workers.dev/watch/38489"
     },
     "shortLinks": {
       "534.48MB": "https://vplink.in/tXw5",
-      "823.06MB": "https://vplink.in/OtU2"
+      "823.06MB": "https://vplink.in/OtU2",
+      "1.27GB": "https://vplink.in/7net"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 247,
+        "size": "1.27GB",
+        "cleanName": "- O M Operation Mole (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC 2 0) - 1 2GB - ESub",
+        "shortUrl": "https://vplink.in/7net"
+      },
       {
         "msgId": 246,
         "size": "534.48MB",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 237,
-    "updatedAt": 1797952876310,
+    "updatedAt": 1797952882300,
     "mainPostId": 35
   },
   {

@@ -253,16 +253,17 @@ html, body {
 <body oncontextmenu="return false;">
 
 <header class="header">
-  <div class="search-row">
-          <div class="logo-mark" id="logoBtn" style="width: 38px; height: 38px; min-width: 38px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0;">
+      <div class="search-row" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; box-sizing: border-box;">
+      <div class="logo-mark" id="logoBtn" style="width: 38px; height: 38px; min-width: 38px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; position: relative; z-index: 2;">
         <img src="logo.png" alt="Sky HD Linkz" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-  </ldiv>
-    <div class="search-pill">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="searchInput" type="text" placeholder="Search movies, series, year..." />
-      <button id="searchBtn">Search</button>
+      </div>
+      <div class="search-pill" style="flex: 1; min-width: 0; position: relative; z-index: 1; margin: 0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input id="searchInput" type="text" placeholder="Search movies, series, year..." style="min-width: 0;" />
+        <button id="searchBtn">Search</button>
+      </div>
     </div>
-  </div>
+
   <div class="tabs" id="catTabs">
     <button class="tab active" data-cat="All">All</button>
     <button class="tab" data-cat="Tamil">Tamil</button>

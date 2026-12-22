@@ -3,8 +3,8 @@
     "id": "871469",
     "title": "House of the Dragon: The House That Dragons Built",
     "year": "2024",
-    "audio": "Tamil + Telugu",
-    "quality": "Proper HD",
+    "audio": "Tamil + Telugu + Hindi + English + Kannada",
+    "quality": "HQ HD",
     "category": "Web Series",
     "rating": "7.0",
     "overview": "The House That Dragons Built is a 10-part docu-series diving into the making-of the first season of House of the Dragon. With over 100 interviews, the series provides four and a half hours of exclusive behind-the-scenes content, documenting the cast and crew’s 10-month-long production journey across four countries. Check out the full episodes on HBO Max.",
@@ -76,6 +76,9 @@
           "322.88MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38440",
           "760.0MB": "https://filetolink.omgxserver1.workers.dev/watch/38441",
           "1.33GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38442"
+        },
+        "E07": {
+          "584.56MB": "https://filetolink.omgxserver3.workers.dev/watch/38459"
         }
       }
     },
@@ -187,10 +190,16 @@
         "size": "S02E06 760.0MB",
         "cleanName": "House of the Dragon (2024) S02 EP06 720p HDRip Tam + Tel",
         "shortUrl": "https://vplink.in/HaRjU"
+      },
+      {
+        "msgId": 237,
+        "size": "S02E07 584.56MB",
+        "cleanName": "House of the Dragon (2024) S02 EP07 - 720p - HQ HDRip - [Tam + Tel + Hin + Kan + Eng] - AAC - 600MB",
+        "shortUrl": "https://vplink.in/MQoR"
       }
     ],
     "channelPostId": 316,
-    "updatedAt": 1797951895989,
+    "updatedAt": 1797952014699,
     "mainPostId": 32
   },
   {

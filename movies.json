@@ -1,5 +1,68 @@
 [
   {
+    "id": "093984",
+    "title": "Perfect Liars",
+    "year": "2026",
+    "audio": "Tamil + Telugu + Hindi",
+    "quality": "HQ HD",
+    "category": "Hollywood",
+    "rating": "6.9",
+    "overview": "Jude Derry arrives at the exclusive Tagus university with a hidden mission: to infiltrate the circle of the Cash brothers and uncover the truth about her brother's death. What begins as revenge turns into a dangerous triangle of seduction, forbidden attraction and lies, drawing her toward a truth she may not be ready to face.",
+    "cast": [
+      {
+        "name": "Irene Balmes",
+        "character": "Jude Derry",
+        "photo": ""
+      },
+      {
+        "name": "Gleb Abrosimov",
+        "character": "Aegan Cash",
+        "photo": "https://image.tmdb.org/t/p/w185/7FxcYwxyp5t5RfP0wuRXelhVcd5.jpg"
+      },
+      {
+        "name": "Pau Simon",
+        "character": "Adrik Cash",
+        "photo": "https://image.tmdb.org/t/p/w185/6oyosrmBUREw3Nq9cwKXlkn9pJe.jpg"
+      },
+      {
+        "name": "Pablo Scapigliati",
+        "character": "Aleixandre Cash",
+        "photo": "https://image.tmdb.org/t/p/w185/8VDS2NnHHoinvCuqi9MdEJaUwVx.jpg"
+      },
+      {
+        "name": "Asier Etxeandia",
+        "character": "Adrian Cash",
+        "photo": "https://image.tmdb.org/t/p/w185/pi0zU6nfgUk7tulpgZaVtVZqHBY.jpg"
+      },
+      {
+        "name": "Irene Ferreiro",
+        "character": "Artie",
+        "photo": "https://image.tmdb.org/t/p/w185/d7m9xzfBdRJQBLAHrVvt5y3oNo4.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/kej8EipJOvfHUHFg5wtT7gQ6bNb.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "445.35MB": "https://filetolink.omgxserver1.workers.dev/watch/38231"
+    },
+    "shortLinks": {
+      "445.35MB": "https://vplink.in/hibw"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 152,
+        "size": "445.35MB",
+        "cleanName": "Perfectos Mentirosos (2026) HQ HDRip - x264 - [Tam + Tel + Hin] - AAC - 450MB - ESub.mkv",
+        "shortUrl": "https://vplink.in/hibw"
+      }
+    ],
+    "channelPostId": 1554,
+    "updatedAt": 1797916093984,
+    "mainPostId": 22
+  },
+  {
     "id": "681944",
     "title": "John Doe",
     "year": "2026",

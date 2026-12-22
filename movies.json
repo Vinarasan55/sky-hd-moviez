@@ -3,7 +3,7 @@
     "id": "661786",
     "title": "House of the Dragon",
     "year": "2022",
-    "audio": "Tamil",
+    "audio": "Tamil + Telugu + Hindi + Kannada",
     "quality": "HQ HD",
     "category": "Web Series",
     "rating": "8.4",
@@ -48,7 +48,8 @@
     "seasons": {
       "S01": {
         "E01": {
-          "224.01MB": "https://filetolink.omgxserver2.workers.dev/watch/38176"
+          "224.01MB": "https://filetolink.omgxserver2.workers.dev/watch/38176",
+          "1.67GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38195"
         },
         "E02": {
           "185.44MB": "https://filetolink.omgxserver4.workers.dev/watch/38175"
@@ -77,6 +78,12 @@
       }
     },
     "fileMsgs": [
+      {
+        "msgId": 201,
+        "size": "S01E01 1.67GB",
+        "cleanName": "House Of The Dragon (2022) S01 E01 720p - JC - WEB-DL - UNTOUCHED - ×264 - Multi [Tam + Tel + Hin + Kan ] - AAC 2 0 - 1 7GB",
+        "shortUrl": "https://vplink.in/2zVSt"
+      },
       {
         "msgId": 190,
         "size": "S01E01 224.01MB",
@@ -133,7 +140,7 @@
       }
     ],
     "channelPostId": 315,
-    "updatedAt": 1797949885012,
+    "updatedAt": 1797950090168,
     "mainPostId": 31
   },
   {

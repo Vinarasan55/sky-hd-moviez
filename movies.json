@@ -4,7 +4,7 @@
     "title": "📂 Fɪʟᴇ ɴᴀᴍᴇ : House of the Dragon",
     "year": "2024",
     "audio": "Tamil + Telugu + Hindi + English + Kannada",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Web Series",
     "rating": "",
     "overview": "",
@@ -18,11 +18,18 @@
       "S02": {
         "E06": {
           "322.88MB": "https://filetolink.omgxserver4.workers.dev/watch/38434",
-          "760.0MB": "https://filetolink.omgxserver4.workers.dev/watch/38436"
+          "760.0MB": "https://filetolink.omgxserver4.workers.dev/watch/38436",
+          "1.33GB": "https://filetolink.omgxserver2.workers.dev/watch/38435"
         }
       }
     },
     "fileMsgs": [
+      {
+        "msgId": 233,
+        "size": "S02E06 1.33GB",
+        "cleanName": "📂 Fɪʟᴇ ɴᴀᴍᴇ : House of the Dragon (2024) S02 EP06 1080p HDRip Tam + Tel + Hin + Kan + Eng AAC 1 2GB",
+        "shortUrl": "https://vplink.in/Va9T1"
+      },
       {
         "msgId": 231,
         "size": "S02E06 322.88MB",
@@ -37,7 +44,7 @@
       }
     ],
     "channelPostId": 317,
-    "updatedAt": 1797951822946,
+    "updatedAt": 1797951838604,
     "mainPostId": 33
   },
   {

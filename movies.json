@@ -3,7 +3,7 @@
     "id": "093984",
     "title": "Perfect Liars",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English + Malayalam + Kannada",
     "quality": "HQ HD",
     "category": "Hollywood",
     "rating": "6.9",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "445.35MB": "https://filetolink.omgxserver1.workers.dev/watch/38231"
+      "445.35MB": "https://filetolink.omgxserver1.workers.dev/watch/38231",
+      "1.69GB": "https://filetolink.omgxserver1.workers.dev/watch/38229"
     },
     "shortLinks": {
-      "445.35MB": "https://vplink.in/hibw"
+      "445.35MB": "https://vplink.in/hibw",
+      "1.69GB": "https://vplink.in/ErFq"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 153,
+        "size": "1.69GB",
+        "cleanName": "Perfectos Mentirosos (2026) HQ HDRip - 720p - x264 - [Tam + Tel + Hin + Mal + Kan + Eng] - (DD+5.1 - 192Kbps) - 1.5GB - ESub.mkv",
+        "shortUrl": "https://vplink.in/ErFq"
+      },
       {
         "msgId": 152,
         "size": "445.35MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1554,
-    "updatedAt": 1797916093984,
+    "updatedAt": 1797916102424,
     "mainPostId": 22
   },
   {

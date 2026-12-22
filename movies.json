@@ -3,7 +3,7 @@
     "id": "759486",
     "title": "Mutiny",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English",
     "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "7.5",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "464.08MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/37258"
+      "464.08MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/37258",
+      "1.11GB": "https://filetolink.omgxserver2.workers.dev/watch/37260"
     },
     "shortLinks": {
-      "464.08MB": "https://vplink.in/vucg7r"
+      "464.08MB": "https://vplink.in/vucg7r",
+      "1.11GB": "https://vplink.in/hyxY3"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 270,
+        "size": "1.11GB",
+        "cleanName": "- Mutiny (2026) BluRay - 720p - x264 - [Tam + Tel + Hin + Eng] - AAC - 1GB - ESub",
+        "shortUrl": "https://vplink.in/hyxY3"
+      },
       {
         "msgId": 268,
         "size": "464.08MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1559,
-    "updatedAt": 1797963759486,
+    "updatedAt": 1797963773111,
     "mainPostId": 39
   },
   {

@@ -30,8 +30,11 @@
     img { pointer-events: none; -webkit-user-drag: none; }
 
     body {
-  padding-bottom: calc(84px + env(safe-area-inset-bottom));
-}
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
 html, body {
   width: 100%;
   max-width: 100%;

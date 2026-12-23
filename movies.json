@@ -1,5 +1,68 @@
 [
   {
+    "id": "724154",
+    "title": "Irumudi",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "6.5",
+    "overview": "An alcoholic with a violent past—living peacefully with his daughter beside a waterfall—decides to take Ayyappa Deeksha (a 41-day spiritual vow and period of intense austerity) at her request.",
+    "cast": [
+      {
+        "name": "Ravi Teja",
+        "character": "Trinadh Rama Kasu",
+        "photo": "https://image.tmdb.org/t/p/w185/5a9g645O30Qzhe3VFjvkhjnNfm2.jpg"
+      },
+      {
+        "name": "Nakshathra C M",
+        "character": "Manikanta \"Manamma\"",
+        "photo": "https://image.tmdb.org/t/p/w185/1PxA7kkWPLpqDE0UpLaqhMapYA2.jpg"
+      },
+      {
+        "name": "Priya Bhavani Shankar",
+        "character": "Kaveri",
+        "photo": "https://image.tmdb.org/t/p/w185/sX5Ue02f5kzOzVCa0R3dV2yPRmO.jpg"
+      },
+      {
+        "name": "Sai Kumar",
+        "character": "Goparaju \"Guru Swamy\"",
+        "photo": "https://image.tmdb.org/t/p/w185/Xq5VNf8rPgQF0tuQLjl5YwHPoc.jpg"
+      },
+      {
+        "name": "Ajay Ghosh",
+        "character": "Erraji",
+        "photo": "https://image.tmdb.org/t/p/w185/bvexSjSRhZM8ke753Sq1oZf5pxY.jpg"
+      },
+      {
+        "name": "Swasika",
+        "character": "P. Dhana Lakshmi",
+        "photo": "https://image.tmdb.org/t/p/w185/8yK9hU5mHsDZykKwwefuo1ZvgWd.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/dVFtTKMWW1aq7aWq30wjwOP6W3J.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "279.2MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39151"
+    },
+    "shortLinks": {
+      "279.2MB": "https://vplink.in/cV2YQ"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 367,
+        "size": "279.2MB",
+        "cleanName": "- Irumudi (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
+        "shortUrl": "https://vplink.in/cV2YQ"
+      }
+    ],
+    "channelPostId": 255,
+    "updatedAt": 1798043724154,
+    "mainPostId": 62
+  },
+  {
     "id": "262919",
     "title": "Madam Police",
     "year": "2026",

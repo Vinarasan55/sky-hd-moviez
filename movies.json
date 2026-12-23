@@ -46,12 +46,14 @@
     "links": {
       "489.67MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38874",
       "787.17MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/38875",
-      "985.17MB": "https://filetolink.omgxserver4.workers.dev/watch/38876"
+      "985.17MB": "https://filetolink.omgxserver4.workers.dev/watch/38876",
+      "986.11MB": "https://filetolink.omgxserver2.workers.dev/watch/38882"
     },
     "shortLinks": {
       "489.67MB": "https://vplink.in/3plZ",
       "787.17MB": "https://vplink.in/KUR4Sh",
-      "985.17MB": "https://vplink.in/s4dx"
+      "985.17MB": "https://vplink.in/s4dx",
+      "986.11MB": "https://vplink.in/5QPod"
     },
     "seasons": {},
     "fileMsgs": [
@@ -72,10 +74,16 @@
         "size": "985.17MB",
         "cleanName": "- Sathyavan Savithri (2026) HQ HDRip - 720p - HEVC - x265 - [Tam + Tel] - (DD+5 1 - 192Kbps & AAC) - 950MB - ESub",
         "shortUrl": "https://vplink.in/s4dx"
+      },
+      {
+        "msgId": 290,
+        "size": "986.11MB",
+        "cleanName": "- Sathyavan Savithri (2026) HQ HDRip - 720p - x264 - [Tam + Tel] - (DD+5 1 - 192Kbps & AAC) - 1GB - ESub",
+        "shortUrl": "https://vplink.in/5QPod"
       }
     ],
     "channelPostId": 1561,
-    "updatedAt": 1798020008283,
+    "updatedAt": 1798020016789,
     "mainPostId": 42
   },
   {

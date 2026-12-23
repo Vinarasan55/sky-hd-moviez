@@ -45,10 +45,12 @@
     "posterFileId": null,
     "links": {
       "279.2MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39151",
+      "921.79MB": "https://filetolink.omgxserver4.workers.dev/watch/39155",
       "1.53GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39152"
     },
     "shortLinks": {
       "279.2MB": "https://vplink.in/cV2YQ",
+      "921.79MB": "https://vplink.in/BA3o",
       "1.53GB": "https://vplink.in/4dg3"
     },
     "seasons": {},
@@ -64,10 +66,16 @@
         "size": "279.2MB",
         "cleanName": "- Irumudi (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
         "shortUrl": "https://vplink.in/cV2YQ"
+      },
+      {
+        "msgId": 369,
+        "size": "921.79MB",
+        "cleanName": "- Irumudi (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 900MB - ESub",
+        "shortUrl": "https://vplink.in/BA3o"
       }
     ],
     "channelPostId": 255,
-    "updatedAt": 1798043737933,
+    "updatedAt": 1798043749033,
     "mainPostId": 62
   },
   {

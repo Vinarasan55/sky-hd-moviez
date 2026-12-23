@@ -1,5 +1,70 @@
 [
   {
+    "id": "704367",
+    "title": "Octopus",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "5.0",
+    "overview": "When newlyweds Varun and Nikitha move into a close-knit street, crime podcaster Archana and the neighbors soon suspect Nikitha is suffering severe domestic abuse.",
+    "cast": [
+      {
+        "name": "Ashwin Kkumar",
+        "character": "Varun",
+        "photo": "https://image.tmdb.org/t/p/w185/g4ink8eY6Zgz55IFzG7CS62mVnN.jpg"
+      },
+      {
+        "name": "Archana Ravichandran",
+        "character": "Archana",
+        "photo": "https://image.tmdb.org/t/p/w185/zPq9guEsrKjbPjDwyf2miFperD8.jpg"
+      },
+      {
+        "name": "Vinoth Kishan",
+        "character": "Barath",
+        "photo": "https://image.tmdb.org/t/p/w185/eT6QbjpqwqSgKiyOlaWwXzUdbOO.jpg"
+      },
+      {
+        "name": "Sidhu Kumaresan",
+        "character": "Nikitha",
+        "photo": "https://image.tmdb.org/t/p/w185/vFE9fD6BWvQFwtKp0DifY2Z0nuN.jpg"
+      },
+      {
+        "name": "Kalaivani Bhaskar",
+        "character": "Shalini",
+        "photo": "https://image.tmdb.org/t/p/w185/4qCVDzgCf0J7673ZCkSvFtlS9gl.jpg"
+      },
+      {
+        "name": "Vijay Varadharaj",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/eV318HOPk7IfVxyx6tV4IgEMd9N.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/p7CW4U0UMYoFOVe1omvzqTlXseL.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {},
+    "shortLinks": {},
+    "seasons": {
+      "S01": {
+        "E01": {
+          "1.21GB": "https://filetolink.omgxserver2.workers.dev/watch/39009"
+        }
+      }
+    },
+    "fileMsgs": [
+      {
+        "msgId": 321,
+        "size": "S01E01 1.21GB",
+        "cleanName": "- Octopus (2026) S01 EP(01) Tamil - ZEE WEB-",
+        "shortUrl": "https://vplink.in/Pps88"
+      }
+    ],
+    "channelPostId": 320,
+    "updatedAt": 1798036704367,
+    "mainPostId": 57
+  },
+  {
     "id": "264620",
     "title": "Itllu Arjuna",
     "year": "2026",

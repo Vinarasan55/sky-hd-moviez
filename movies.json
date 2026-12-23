@@ -45,10 +45,12 @@
     "posterFileId": null,
     "links": {
       "475.09MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39084",
+      "922.2MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39087",
       "1.24GB": "https://filetolink.omgxserver4.workers.dev/watch/39086"
     },
     "shortLinks": {
       "475.09MB": "https://vplink.in/olsH5",
+      "922.2MB": "https://vplink.in/vRpU",
       "1.24GB": "https://vplink.in/f9JtEU"
     },
     "seasons": {},
@@ -64,10 +66,16 @@
         "size": "475.09MB",
         "cleanName": "Jailer 2 (2026) Tamil HQ HDRip - x264 - AAC - 400MB - HC-ESub",
         "shortUrl": "https://vplink.in/olsH5"
+      },
+      {
+        "msgId": 352,
+        "size": "922.2MB",
+        "cleanName": "Jailer 2 (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (AAC 2 0) - 900MB - HC-ESub",
+        "shortUrl": "https://vplink.in/vRpU"
       }
     ],
     "channelPostId": 253,
-    "updatedAt": 1798037811919,
+    "updatedAt": 1798037817382,
     "mainPostId": 60
   },
   {

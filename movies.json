@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "427.62MB": "https://filetolink.omgxserver4.workers.dev/watch/37829"
+      "427.62MB": "https://filetolink.omgxserver4.workers.dev/watch/37829",
+      "1.86GB": "https://filetolink.omgxserver1.workers.dev/watch/37828"
     },
     "shortLinks": {
-      "427.62MB": "https://vplink.in/toDnJ"
+      "427.62MB": "https://vplink.in/toDnJ",
+      "1.86GB": "https://vplink.in/GiIyI"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 300,
+        "size": "1.86GB",
+        "cleanName": "- Harry Potter and the Sorcerers Stone (2001) [720p BDRip - [Tamil + Telugu + Hindi + Eng] - x264 - 1 8GB]Esub",
+        "shortUrl": "https://vplink.in/GiIyI"
+      },
       {
         "msgId": 299,
         "size": "427.62MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1563,
-    "updatedAt": 1798029715516,
+    "updatedAt": 1798029721594,
     "mainPostId": 48
   },
   {

@@ -63,7 +63,8 @@
           "1.57GB": "https://filetolink.omgxserver4.workers.dev/watch/37212"
         },
         "E06": {
-          "84.37MB": "https://filetolink.omgxserver4.workers.dev/watch/39127"
+          "84.37MB": "https://filetolink.omgxserver4.workers.dev/watch/39127",
+          "156.09MB": "https://filetolink.omgxserver4.workers.dev/watch/39126"
         }
       }
     },
@@ -99,6 +100,12 @@
         "shortUrl": "https://vplink.in/tgjPeL"
       },
       {
+        "msgId": 364,
+        "size": "S01E06 156.09MB",
+        "cleanName": "- Madam Police (2026) S01 EP(06) All Worl No Play! - 720p - SONY WEB-DL - (Tamil) ~ AAC2 0 - H 264- Esub",
+        "shortUrl": "https://vplink.in/rKRLPS"
+      },
+      {
         "msgId": 363,
         "size": "S01E06 84.37MB",
         "cleanName": "- Madam Police (2026) S01 EP(06) All Worl No Play! - 360p - SONY WEB-DL - (Tamil) ~ AAC2 0 - H 264- Esub",
@@ -106,7 +113,7 @@
       }
     ],
     "channelPostId": 314,
-    "updatedAt": 1798042110237,
+    "updatedAt": 1798042114435,
     "mainPostId": 30
   },
   {

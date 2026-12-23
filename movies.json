@@ -3,7 +3,7 @@
     "id": "668543",
     "title": "Infiltrate",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English + Malayalam + Kannada",
     "quality": "HQ HD",
     "category": "Hollywood",
     "rating": "7.2",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "431.73MB": "https://filetolink.omgxserver4.workers.dev/watch/37414"
+      "431.73MB": "https://filetolink.omgxserver4.workers.dev/watch/37414",
+      "1.46GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/37416"
     },
     "shortLinks": {
-      "431.73MB": "https://vplink.in/y87nj"
+      "431.73MB": "https://vplink.in/y87nj",
+      "1.46GB": "https://vplink.in/nFW8N"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 297,
+        "size": "1.46GB",
+        "cleanName": "- Infiltrate (2026) HQ HDRip - 720p - x264 - [Tamil + Telugu + Hindi + Malayalam + Kannada + Eng]",
+        "shortUrl": "https://vplink.in/nFW8N"
+      },
       {
         "msgId": 296,
         "size": "431.73MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1562,
-    "updatedAt": 1798029668543,
+    "updatedAt": 1798029677401,
     "mainPostId": 47
   },
   {

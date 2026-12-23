@@ -1,13 +1,13 @@
 [
   {
     "id": "535595",
-    "title": "Jailer 2",
+    "title": "Jailer",
     "year": "2023",
     "audio": "Tamil",
     "quality": "Proper HD",
     "category": "Tamil",
-    "rating": "7.4",
-    "overview": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
+    "rating": "6.6",
+    "overview": "Muthuvel Pandian, a retired, stern yet compassionate jailer lives a peaceful life with his family, but trouble knocks his door when his cop son’s tryst with an antique mafia gang goes awry and forces Muthu to step back into a dark world he had voluntarily took a break from.",
     "cast": [
       {
         "name": "Rajinikanth",
@@ -15,14 +15,19 @@
         "photo": "https://image.tmdb.org/t/p/w185/cQBcrXqcQPfXOQfNfgO3slJM2xi.jpg"
       },
       {
-        "name": "S. J. Suryah",
-        "character": "Bodhi Kalpak",
-        "photo": "https://image.tmdb.org/t/p/w185/7Q8510XwxPU1193cteaFQsiq2rv.jpg"
+        "name": "Vinayakan",
+        "character": "Varman",
+        "photo": "https://image.tmdb.org/t/p/w185/rUjCPYP3BtgO6MKNquikzLHLzym.jpg"
       },
       {
-        "name": "Suraj Venjaramoodu",
-        "character": "Dileep",
-        "photo": "https://image.tmdb.org/t/p/w185/2FUs0wmR3eHBd8g4GVbCmhkUzeI.jpg"
+        "name": "Vasanth Ravi",
+        "character": "Arjun Muthuvel Pandian",
+        "photo": "https://image.tmdb.org/t/p/w185/90LonpRhF8cgkoERITH9WDKv39x.jpg"
+      },
+      {
+        "name": "Yogi Babu",
+        "character": "Vimal",
+        "photo": "https://image.tmdb.org/t/p/w185/4UMOPd8NqGfKp19VQHsnIzlSRUl.jpg"
       },
       {
         "name": "Ramya Krishnan",
@@ -30,17 +35,12 @@
         "photo": "https://image.tmdb.org/t/p/w185/7C1bj7z3XhqxjDIGoCs6MFJdSVa.jpg"
       },
       {
-        "name": "Vidya Balan",
-        "character": "Kantha Kalpak",
-        "photo": "https://image.tmdb.org/t/p/w185/m4bnX5VQs2DfvQsLmfbKbBxUkC9.jpg"
-      },
-      {
-        "name": "Namo Narayana",
-        "character": "Moorthi",
-        "photo": "https://image.tmdb.org/t/p/w185/ZXEkdwCESfDK7f8sKlskqJztOI.jpg"
+        "name": "Mirnaa",
+        "character": "Shwetha Arjun",
+        "photo": "https://image.tmdb.org/t/p/w185/l4bmtLBuBPEE2Pg3qh5NTdmKFYP.jpg"
       }
     ],
-    "poster": "https://image.tmdb.org/t/p/w500/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/pTmMxAHqX4vsIDE6HPPxOR0Q6TN.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -107,8 +107,9 @@
       }
     ],
     "channelPostId": 252,
-    "updatedAt": 1798037570874,
-    "mainPostId": 59
+    "updatedAt": 1798037676756,
+    "mainPostId": 59,
+    "imdbId": "tt11663228"
   },
   {
     "id": "096650",

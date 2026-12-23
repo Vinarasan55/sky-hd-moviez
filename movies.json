@@ -4,7 +4,7 @@
     "title": "Harry Potter and the Philosopher's Stone",
     "year": "2001",
     "audio": "Tamil + Telugu + Hindi + English",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "7.9",
     "overview": "Harry Potter has lived under the stairs at his aunt and uncle's house his whole life. But on his 11th birthday, he learns he's a powerful wizard—with a place waiting for him at the Hogwarts School of Witchcraft and Wizardry. As he learns to harness his newfound powers with the help of the school's kindly headmaster, Harry uncovers the truth about his parents' deaths—and about the villain who's to blame.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "427.62MB": "https://filetolink.omgxserver4.workers.dev/watch/37829",
-      "1.86GB": "https://filetolink.omgxserver1.workers.dev/watch/37828"
+      "1.86GB": "https://filetolink.omgxserver1.workers.dev/watch/37828",
+      "3.89GB": "https://filetolink.omgxserver4.workers.dev/watch/37830"
     },
     "shortLinks": {
       "427.62MB": "https://vplink.in/toDnJ",
-      "1.86GB": "https://vplink.in/GiIyI"
+      "1.86GB": "https://vplink.in/GiIyI",
+      "3.89GB": "https://vplink.in/TIIBKp"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "shortUrl": "https://vplink.in/GiIyI"
       },
       {
+        "msgId": 301,
+        "size": "3.89GB",
+        "cleanName": "- Harry Potter and the Philosopher's Stone (2001) 1080P - BDRip - Multi Aud [Tamil + Telugu + Hindi + English] AC3 - 2 0 - x264 - ESub",
+        "shortUrl": "https://vplink.in/TIIBKp"
+      },
+      {
         "msgId": 299,
         "size": "427.62MB",
         "cleanName": "- Harry Potter and the Sorcerers Stone (2001) [420p BDRip - [Tamil + Telugu + Hindi + Eng] - x264 - 420MB]Esub mp4",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 1563,
-    "updatedAt": 1798029721594,
+    "updatedAt": 1798029727036,
     "mainPostId": 48
   },
   {

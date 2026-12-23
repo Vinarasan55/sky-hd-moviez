@@ -4,7 +4,7 @@
     "title": "Jailer 2",
     "year": "2023",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Tamil",
     "rating": "7.4",
     "overview": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
@@ -47,6 +47,7 @@
       "294.26MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39070",
       "439.78MB": "https://filetolink.omgxserver4.workers.dev/watch/39071",
       "738.97MB": "https://filetolink.omgxserver4.workers.dev/watch/39072",
+      "1.24GB": "https://filetolink.omgxserver1.workers.dev/watch/39080",
       "1.35GB": "https://filetolink.omgxserver2.workers.dev/watch/39073",
       "2.98GB": "https://filetolink.omgxserver3.workers.dev/watch/39078"
     },
@@ -54,11 +55,18 @@
       "294.26MB": "https://vplink.in/dtRPB",
       "439.78MB": "https://vplink.in/Ors4an",
       "738.97MB": "https://vplink.in/QD9LzV",
+      "1.24GB": "https://vplink.in/j4BGJ",
       "1.35GB": "https://vplink.in/y018W",
       "2.98GB": "https://vplink.in/F1jnn"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 348,
+        "size": "1.24GB",
+        "cleanName": "- Jailer (2023) Tamil HQ HDRip - 720p - x265 - HEVC - (DD+5 1 - 192Kbps & AAC) - 1GB - ESub",
+        "shortUrl": "https://vplink.in/j4BGJ"
+      },
       {
         "msgId": 343,
         "size": "1.35GB",
@@ -91,7 +99,7 @@
       }
     ],
     "channelPostId": 252,
-    "updatedAt": 1798037565016,
+    "updatedAt": 1798037567975,
     "mainPostId": 59
   },
   {

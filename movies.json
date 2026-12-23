@@ -33,7 +33,8 @@
           "290.42MB": "https://filetolink.omgxserver2.workers.dev/watch/39024"
         },
         "E02": {
-          "114.29MB": "https://filetolink.omgxserver2.workers.dev/watch/39029"
+          "114.29MB": "https://filetolink.omgxserver2.workers.dev/watch/39029",
+          "224.08MB": "https://filetolink.omgxserver2.workers.dev/watch/39031"
         }
       }
     },
@@ -61,10 +62,16 @@
         "size": "S01E02 114.29MB",
         "cleanName": "- Raathiri (2026) S01 EP02 TRUE WEB-DL - 360p - AVC - [Tam + Tel] - AAC - 100MB - ESub",
         "shortUrl": "https://vplink.in/zgGu"
+      },
+      {
+        "msgId": 332,
+        "size": "S01E02 224.08MB",
+        "cleanName": "- Raathiri (2026) S01 EP02 TRUE WEB-DL - 720p - AVC - [Tam + Tel] - AAC - 220MB - ESub",
+        "shortUrl": "https://vplink.in/ESvr0"
       }
     ],
     "channelPostId": 321,
-    "updatedAt": 1798037141470,
+    "updatedAt": 1798037145912,
     "mainPostId": 58
   },
   {

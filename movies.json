@@ -3,7 +3,7 @@
     "id": "147202",
     "title": "Vikram",
     "year": "2022",
-    "audio": "Tamil",
+    "audio": "Tamil + Telugu + Hindi + Malayalam + Kannada",
     "quality": "HQ HD",
     "category": "Tamil",
     "rating": "7.6",
@@ -48,14 +48,16 @@
       "432.6MB": "https://filetolink.omgxserver1.workers.dev/watch/39097",
       "728.67MB": "https://filetolink.omgxserver2.workers.dev/watch/39098",
       "1.04GB": "https://filetolink.omgxserver2.workers.dev/watch/39099",
-      "1.43GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39104"
+      "1.43GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39104",
+      "1.87GB": "https://filetolink.omgxserver4.workers.dev/watch/39106"
     },
     "shortLinks": {
       "273.88MB": "https://vplink.in/iWaUfp",
       "432.6MB": "https://vplink.in/99x8x",
       "728.67MB": "https://vplink.in/0I99PQ",
       "1.04GB": "https://vplink.in/HqfkLN",
-      "1.43GB": "https://vplink.in/o62H"
+      "1.43GB": "https://vplink.in/o62H",
+      "1.87GB": "https://vplink.in/zqAgl1"
     },
     "seasons": {},
     "fileMsgs": [
@@ -70,6 +72,12 @@
         "size": "1.43GB",
         "cleanName": "Vikram (2022) Tamil - HQ HDRip - 720p - HEVC - x265 - [DD5 1 - 192Kbps] - AAC - 1 4GB - ESubs",
         "shortUrl": "https://vplink.in/o62H"
+      },
+      {
+        "msgId": 361,
+        "size": "1.87GB",
+        "cleanName": "Vikram (2022) HQ HDRip - 720p - HEVC - x265 - [Tamil + Telugu + Hindi + Malayalam + Kannada] - AAC - 1 9GB - ESub",
+        "shortUrl": "https://vplink.in/zqAgl1"
       },
       {
         "msgId": 356,
@@ -91,7 +99,7 @@
       }
     ],
     "channelPostId": 254,
-    "updatedAt": 1798038160617,
+    "updatedAt": 1798038165056,
     "mainPostId": 61
   },
   {

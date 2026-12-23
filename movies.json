@@ -4,7 +4,7 @@
     "title": "Raathiri",
     "year": "2026",
     "audio": "Tamil + Telugu",
-    "quality": "Proper HD",
+    "quality": "Ultra HD 4K",
     "category": "Web Series",
     "rating": "",
     "overview": "Rathiri is a Tamil horror anthology featuring four chilling stories of ordinary people haunted by the supernatural. From a forbidden hospital room to a mysterious apartment presence and dark family secrets, each story unfolds a terrifying journey of love, guilt, betrayal and fear, where survival means confronting the unknown.",
@@ -43,7 +43,8 @@
         },
         "E04": {
           "103.65MB": "https://filetolink.omgxserver4.workers.dev/watch/39043",
-          "308.29MB": "https://filetolink.omgxserver1.workers.dev/watch/39045"
+          "308.29MB": "https://filetolink.omgxserver1.workers.dev/watch/39045",
+          "486.73MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39046"
         }
       }
     },
@@ -107,10 +108,16 @@
         "size": "S01E04 308.29MB",
         "cleanName": "- Raathiri (2026) S01 EP04 TRUE WEB-DL - 1080p - AVC - [Tam + Tel] - (DD+5 1 - 384Kbps) - 300MB - ESub",
         "shortUrl": "https://vplink.in/yd5EF5"
+      },
+      {
+        "msgId": 341,
+        "size": "S01E04 486.73MB",
+        "cleanName": "- Raathiri (2026) S01 EP04 TRUE WEB-DL - 4K SDR - HEVC - [Tam + Tel] - (DD+5 1 - 384Kbps) - 500MB - ESub",
+        "shortUrl": "https://vplink.in/UQyi4s"
       }
     ],
     "channelPostId": 321,
-    "updatedAt": 1798037182311,
+    "updatedAt": 1798037194655,
     "mainPostId": 58
   },
   {

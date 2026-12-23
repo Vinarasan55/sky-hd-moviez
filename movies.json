@@ -4,7 +4,7 @@
     "title": "Infiltrate",
     "year": "2026",
     "audio": "Tamil + Telugu + Hindi + English + Malayalam + Kannada",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "7.2",
     "overview": "In a city overrun by crime, government Agent Lily Chen is forced to choose between her duty and her family when her husband is kidnapped, and she’s blackmailed into assassinating high-level criminals to save him. As she delves deeper into the criminal underworld, Lily’s relentless pursuit of justice unravels a web of corruption, leading to a final, life-altering decision that will change her world forever.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "431.73MB": "https://filetolink.omgxserver4.workers.dev/watch/37414",
-      "1.46GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/37416"
+      "1.46GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/37416",
+      "3.61GB": "https://filetolink.omgxserver1.workers.dev/watch/37415"
     },
     "shortLinks": {
       "431.73MB": "https://vplink.in/y87nj",
-      "1.46GB": "https://vplink.in/nFW8N"
+      "1.46GB": "https://vplink.in/nFW8N",
+      "3.61GB": "https://vplink.in/a7Hnq"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "shortUrl": "https://vplink.in/nFW8N"
       },
       {
+        "msgId": 298,
+        "size": "3.61GB",
+        "cleanName": "- Infiltrate (2026) HQ HDRip - 1080p - x264 - [Tamil + Telugu + Hindi + Malayalam + Kannada + Eng]",
+        "shortUrl": "https://vplink.in/a7Hnq"
+      },
+      {
         "msgId": 296,
         "size": "431.73MB",
         "cleanName": "- Infiltrate (2026) HQ HDRip - x264 - [Tamil + Telugu + Hindi] - (AAC 2 0) - 400MB - ESub",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 1562,
-    "updatedAt": 1798029677401,
+    "updatedAt": 1798029681486,
     "mainPostId": 47
   },
   {

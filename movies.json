@@ -4,7 +4,7 @@
     "title": "Jailer 2",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "7.4",
     "overview": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
@@ -47,13 +47,15 @@
       "475.09MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39084",
       "922.2MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39087",
       "1.24GB": "https://filetolink.omgxserver4.workers.dev/watch/39086",
-      "1.36GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39088"
+      "1.36GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39088",
+      "2.99GB": "https://filetolink.omgxserver3.workers.dev/watch/39092"
     },
     "shortLinks": {
       "475.09MB": "https://vplink.in/olsH5",
       "922.2MB": "https://vplink.in/vRpU",
       "1.24GB": "https://vplink.in/f9JtEU",
-      "1.36GB": "https://vplink.in/o8iK"
+      "1.36GB": "https://vplink.in/o8iK",
+      "2.99GB": "https://vplink.in/bPGb"
     },
     "seasons": {},
     "fileMsgs": [
@@ -70,6 +72,12 @@
         "shortUrl": "https://vplink.in/o8iK"
       },
       {
+        "msgId": 354,
+        "size": "2.99GB",
+        "cleanName": "- Jailer 2 (2026) Tamil TRUE WEB-DL - 1080p - AVC - (DD+5 1 - 640Kbps & AAC) - 2 9GB - ESub",
+        "shortUrl": "https://vplink.in/bPGb"
+      },
+      {
         "msgId": 350,
         "size": "475.09MB",
         "cleanName": "Jailer 2 (2026) Tamil HQ HDRip - x264 - AAC - 400MB - HC-ESub",
@@ -83,7 +91,7 @@
       }
     ],
     "channelPostId": 253,
-    "updatedAt": 1798037821129,
+    "updatedAt": 1798037825101,
     "mainPostId": 60
   },
   {

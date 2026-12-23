@@ -1,5 +1,68 @@
 [
   {
+    "id": "147202",
+    "title": "Vikram",
+    "year": "2022",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "7.6",
+    "overview": "Amar is assigned to investigate a case of serial killings. When Amar investigates the case, he realizes it is not what it seems to be and following down this path will lead to nothing but war between everyone involved.",
+    "cast": [
+      {
+        "name": "Kamal Haasan",
+        "character": "Karnan / Arun Kumar Vikram",
+        "photo": "https://image.tmdb.org/t/p/w185/17zscZgz4wOlGDd3Gziw4YbI3G.jpg"
+      },
+      {
+        "name": "Fahadh Faasil",
+        "character": "Amar",
+        "photo": "https://image.tmdb.org/t/p/w185/wmkwZWFHqMptqdt4HacMIAe8OBP.jpg"
+      },
+      {
+        "name": "Vijay Sethupathi",
+        "character": "Sandhanam",
+        "photo": "https://image.tmdb.org/t/p/w185/a3HWdfCAbplrvoMNEJCjnkbqqOo.jpg"
+      },
+      {
+        "name": "Narain",
+        "character": "Bejoy",
+        "photo": "https://image.tmdb.org/t/p/w185/d0ApUGeFuGXpBkODIc6eLbBkb7B.jpg"
+      },
+      {
+        "name": "Chemban Vinod Jose",
+        "character": "Police Chief Jose",
+        "photo": "https://image.tmdb.org/t/p/w185/5JdABp0kRvnpNRh02FSjseydNPt.jpg"
+      },
+      {
+        "name": "Santhana Bharathi",
+        "character": "Uppiliappan",
+        "photo": "https://image.tmdb.org/t/p/w185/vdPEpOZTY5CyqWVOO6W7LwgzQjn.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/774UV1aCURb4s4JfEFg3IEMu5Zj.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "273.88MB": "https://filetolink.omgxserver1.workers.dev/watch/39096"
+    },
+    "shortLinks": {
+      "273.88MB": "https://vplink.in/iWaUfp"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 356,
+        "size": "273.88MB",
+        "cleanName": "Vikram (2022) Tamil - HQ HDRip - x264 - AAC - 250MB - ESub",
+        "shortUrl": "https://vplink.in/iWaUfp"
+      }
+    ],
+    "channelPostId": 254,
+    "updatedAt": 1798038147202,
+    "mainPostId": 61
+  },
+  {
     "id": "804805",
     "title": "Jailer 2",
     "year": "2026",

@@ -28,6 +28,7 @@
     "seasons": {
       "S01": {
         "E01": {
+          "80.33MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39025",
           "158.92MB": "https://filetolink.omgxserver4.workers.dev/watch/39023"
         }
       }
@@ -38,10 +39,16 @@
         "size": "S01E01 158.92MB",
         "cleanName": "- Raathiri (2026) S01 EP01 Tamil TRUE WEB-DL - 720p - AVC - AAC - 150MB - ESub",
         "shortUrl": "https://vplink.in/QtXlD"
+      },
+      {
+        "msgId": 329,
+        "size": "S01E01 80.33MB",
+        "cleanName": "- Raathiri (2026) S01 EP01 Tamil TRUE WEB-DL - 360p - AVC - AAC - 80MB - ESub",
+        "shortUrl": "https://vplink.in/S7o0x6"
       }
     ],
     "channelPostId": 321,
-    "updatedAt": 1798037096650,
+    "updatedAt": 1798037125283,
     "mainPostId": 58
   },
   {

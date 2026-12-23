@@ -4,7 +4,7 @@
     "title": "Irumudi",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Tamil",
     "rating": "6.5",
     "overview": "An alcoholic with a violent past—living peacefully with his daughter beside a waterfall—decides to take Ayyappa Deeksha (a 41-day spiritual vow and period of intense austerity) at her request.",
@@ -45,6 +45,7 @@
     "posterFileId": null,
     "links": {
       "279.2MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39151",
+      "418.46MB": "https://filetolink.omgxserver2.workers.dev/watch/39161",
       "721.13MB": "https://filetolink.omgxserver1.workers.dev/watch/39156",
       "921.79MB": "https://filetolink.omgxserver4.workers.dev/watch/39155",
       "1.53GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39152",
@@ -52,6 +53,7 @@
     },
     "shortLinks": {
       "279.2MB": "https://vplink.in/cV2YQ",
+      "418.46MB": "https://vplink.in/cXSYyA",
       "721.13MB": "https://vplink.in/fTt4",
       "921.79MB": "https://vplink.in/BA3o",
       "1.53GB": "https://vplink.in/4dg3",
@@ -78,6 +80,12 @@
         "shortUrl": "https://vplink.in/KbkY0"
       },
       {
+        "msgId": 372,
+        "size": "418.46MB",
+        "cleanName": "- Irumudi (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/cXSYyA"
+      },
+      {
         "msgId": 370,
         "size": "721.13MB",
         "cleanName": "- Irumudi (2026) Tamil HQ HDRip - x264 - AAC - 700MB - ESub",
@@ -91,7 +99,7 @@
       }
     ],
     "channelPostId": 255,
-    "updatedAt": 1798043763050,
+    "updatedAt": 1798043771603,
     "mainPostId": 62
   },
   {

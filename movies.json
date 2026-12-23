@@ -13,13 +13,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "417.33MB": "https://filetolink.omgxserver1.workers.dev/watch/37884"
+      "417.33MB": "https://filetolink.omgxserver1.workers.dev/watch/37884",
+      "1.95GB": "https://filetolink.omgxserver2.workers.dev/watch/37886"
     },
     "shortLinks": {
-      "417.33MB": "https://vplink.in/3zJmfa"
+      "417.33MB": "https://vplink.in/3zJmfa",
+      "1.95GB": "https://vplink.in/mVVNIj"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 306,
+        "size": "1.95GB",
+        "cleanName": "- Harry Potter and thr Chamber of Secrets (2002) [720p BDRip - [Tamil + Telugu + Hindi] - x264 - 1 9GB] Esub",
+        "shortUrl": "https://vplink.in/mVVNIj"
+      },
       {
         "msgId": 305,
         "size": "417.33MB",
@@ -28,7 +36,7 @@
       }
     ],
     "channelPostId": 245,
-    "updatedAt": 1798029803074,
+    "updatedAt": 1798029807195,
     "mainPostId": 49
   },
   {

@@ -12,6 +12,7 @@
     "links": {
       "300.86MB": "https://filetolink.omgxserver2.workers.dev/watch/38969",
       "435.14MB": "https://filetolink.omgxserver4.workers.dev/watch/38977",
+      "725.88MB": "https://filetolink.omgxserver4.workers.dev/watch/38976",
       "1.1GB": "https://filetolink.omgxserver4.workers.dev/watch/37842",
       "1.58GB": "https://filetolink.omgxserver1.workers.dev/watch/37844",
       "1.75GB": "https://filetolink.omgxserver1.workers.dev/watch/37851",
@@ -20,6 +21,7 @@
     "shortLinks": {
       "300.86MB": "https://vplink.in/yNzHO",
       "435.14MB": "https://vplink.in/s6du",
+      "725.88MB": "https://vplink.in/dygroB",
       "1.1GB": "https://vplink.in/DMAb8M",
       "1.58GB": "https://vplink.in/RIQBI",
       "1.75GB": "https://vplink.in/vECLGx",
@@ -61,10 +63,16 @@
         "size": "435.14MB",
         "cleanName": "- Itllu Arjuna (2026) Tamil HQ HDRip - x264",
         "shortUrl": "https://vplink.in/s6du"
+      },
+      {
+        "msgId": 310,
+        "size": "725.88MB",
+        "cleanName": "- Itllu Arjuna (2026) Tamil HQ HDRip - x264",
+        "shortUrl": "https://vplink.in/dygroB"
       }
     ],
     "channelPostId": 233,
-    "updatedAt": 1798034604293,
+    "updatedAt": 1798034608406,
     "mainPostId": 11,
     "rating": "6.2",
     "overview": "A speech-impaired Arjun finds love in Keerthi, while trying to escape his past — until an unexpected encounter draws him into a massive criminal plot.",

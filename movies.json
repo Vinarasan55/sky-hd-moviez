@@ -52,6 +52,9 @@
         },
         "E02": {
           "965.67MB": "https://filetolink.omgxserver4.workers.dev/watch/39015"
+        },
+        "E03": {
+          "844.61MB": "https://filetolink.omgxserver4.workers.dev/watch/39010"
         }
       }
     },
@@ -67,10 +70,16 @@
         "size": "S01E02 965.67MB",
         "cleanName": "- Octopus (2026) S01 EP(02) Tamil - ZEE WEB-",
         "shortUrl": "https://vplink.in/f4MavV"
+      },
+      {
+        "msgId": 323,
+        "size": "S01E03 844.61MB",
+        "cleanName": "- Octopus (2026) S01 EP(03) Tamil - ZEE WEB-",
+        "shortUrl": "https://vplink.in/VlbTT"
       }
     ],
     "channelPostId": 320,
-    "updatedAt": 1798036710725,
+    "updatedAt": 1798036719944,
     "mainPostId": 57
   },
   {

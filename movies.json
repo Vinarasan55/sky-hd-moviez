@@ -1,5 +1,50 @@
 [
   {
+    "id": "096650",
+    "title": "Raathiri",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "",
+    "overview": "Rathiri is a Tamil horror anthology featuring four chilling stories of ordinary people haunted by the supernatural. From a forbidden hospital room to a mysterious apartment presence and dark family secrets, each story unfolds a terrifying journey of love, guilt, betrayal and fear, where survival means confronting the unknown.",
+    "cast": [
+      {
+        "name": "Divya Ganesh",
+        "character": "Manju",
+        "photo": "https://image.tmdb.org/t/p/w185/jgYw97BsB1H1IckLqU5DlooJ5wV.jpg"
+      },
+      {
+        "name": "Natarajan Subramaniam",
+        "character": "Sabarisan",
+        "photo": "https://image.tmdb.org/t/p/w185/1sKmgVKSw8qJUzBTJGvL45wlDss.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/bJVFaKKTcDp8IgVGi3ZzJ0tZiF8.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {},
+    "shortLinks": {},
+    "seasons": {
+      "S01": {
+        "E01": {
+          "158.92MB": "https://filetolink.omgxserver4.workers.dev/watch/39023"
+        }
+      }
+    },
+    "fileMsgs": [
+      {
+        "msgId": 328,
+        "size": "S01E01 158.92MB",
+        "cleanName": "- Raathiri (2026) S01 EP01 Tamil TRUE WEB-DL - 720p - AVC - AAC - 150MB - ESub",
+        "shortUrl": "https://vplink.in/QtXlD"
+      }
+    ],
+    "channelPostId": 321,
+    "updatedAt": 1798037096650,
+    "mainPostId": 58
+  },
+  {
     "id": "704367",
     "title": "Octopus",
     "year": "2026",

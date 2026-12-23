@@ -44,9 +44,11 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "727.99MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39205",
       "1.15GB": "https://filetolink.omgxserver4.workers.dev/watch/39203"
     },
     "shortLinks": {
+      "727.99MB": "https://vplink.in/ivMeR",
       "1.15GB": "https://vplink.in/7EMu"
     },
     "seasons": {},
@@ -56,10 +58,16 @@
         "size": "1.15GB",
         "cleanName": "- Scene (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 1GB - ESub",
         "shortUrl": "https://vplink.in/7EMu"
+      },
+      {
+        "msgId": 374,
+        "size": "727.99MB",
+        "cleanName": "- Scene (2026) Tamil HQ HDRip - x264 - AAC - 700MB - ESub",
+        "shortUrl": "https://vplink.in/ivMeR"
       }
     ],
     "channelPostId": 256,
-    "updatedAt": 1798051601495,
+    "updatedAt": 1798051605185,
     "mainPostId": 63
   },
   {

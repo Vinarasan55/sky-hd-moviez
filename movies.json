@@ -47,13 +47,15 @@
       "273.88MB": "https://filetolink.omgxserver1.workers.dev/watch/39096",
       "432.6MB": "https://filetolink.omgxserver1.workers.dev/watch/39097",
       "728.67MB": "https://filetolink.omgxserver2.workers.dev/watch/39098",
-      "1.04GB": "https://filetolink.omgxserver2.workers.dev/watch/39099"
+      "1.04GB": "https://filetolink.omgxserver2.workers.dev/watch/39099",
+      "1.43GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39104"
     },
     "shortLinks": {
       "273.88MB": "https://vplink.in/iWaUfp",
       "432.6MB": "https://vplink.in/99x8x",
       "728.67MB": "https://vplink.in/0I99PQ",
-      "1.04GB": "https://vplink.in/HqfkLN"
+      "1.04GB": "https://vplink.in/HqfkLN",
+      "1.43GB": "https://vplink.in/o62H"
     },
     "seasons": {},
     "fileMsgs": [
@@ -62,6 +64,12 @@
         "size": "1.04GB",
         "cleanName": "Vikram (2022) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+ 5 1 - 192Kbps & AAC 2 0) - 1GB - ESub",
         "shortUrl": "https://vplink.in/HqfkLN"
+      },
+      {
+        "msgId": 360,
+        "size": "1.43GB",
+        "cleanName": "Vikram (2022) Tamil - HQ HDRip - 720p - HEVC - x265 - [DD5 1 - 192Kbps] - AAC - 1 4GB - ESubs",
+        "shortUrl": "https://vplink.in/o62H"
       },
       {
         "msgId": 356,
@@ -83,7 +91,7 @@
       }
     ],
     "channelPostId": 254,
-    "updatedAt": 1798038157364,
+    "updatedAt": 1798038160617,
     "mainPostId": 61
   },
   {

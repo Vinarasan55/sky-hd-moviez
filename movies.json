@@ -1,5 +1,68 @@
 [
   {
+    "id": "015469",
+    "title": "G.O.A.T.",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "7.0",
+    "overview": "In a world of endless videos, this goat is searching for the greatest of all time! Full of trick-shots, special effects, and much more!",
+    "cast": [
+      {
+        "name": "Jake Paul",
+        "character": "Self",
+        "photo": "https://image.tmdb.org/t/p/w185/uyftSnnDhEJ0F7cFJH3a3D3H2dS.jpg"
+      },
+      {
+        "name": "Dan Bilzerian",
+        "character": "Self",
+        "photo": "https://image.tmdb.org/t/p/w185/9UKqkVEVMaNa6RpfFKeoeuQILxw.jpg"
+      },
+      {
+        "name": "Patrick Bet-David",
+        "character": "Self",
+        "photo": ""
+      },
+      {
+        "name": "Josh King ‘JetSet’ Madrid",
+        "character": "Self",
+        "photo": "https://image.tmdb.org/t/p/w185/oz4So5C2oZvVss0C3Eb72QNZ9g3.jpg"
+      },
+      {
+        "name": "Bedros Keuilian",
+        "character": "Self",
+        "photo": ""
+      },
+      {
+        "name": "Trevor Wallace",
+        "character": "Self",
+        "photo": "https://image.tmdb.org/t/p/w185/mAsSyI1Y64I4CTiOYjGPDy6PvDB.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/cm7KvK6idNq95w3nrsyYmFN4RIC.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "280.87MB": "https://filetolink.omgxserver4.workers.dev/watch/39631"
+    },
+    "shortLinks": {
+      "280.87MB": "https://vplink.in/BGsMEo"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 414,
+        "size": "280.87MB",
+        "cleanName": "- G O A T (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
+        "shortUrl": "https://vplink.in/BGsMEo"
+      }
+    ],
+    "channelPostId": 322,
+    "updatedAt": 1798105015469,
+    "mainPostId": 72
+  },
+  {
     "id": "845095",
     "title": "Hail Mary",
     "year": "2026",

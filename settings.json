@@ -6,5 +6,8 @@
   "telegramGroup": "https://telegram.me/+1dqplhFpiDZmNzc1",
   "whatsappRequestGroup": "https://chat.whatsapp.com/LMs9tEQfGfT683ZbeAPX4h",
   "whatsapp": "https://chat.whatsapp.com/GEBXELXFCwSJjacu3lhjeK",
-  "directEnabled": true
+  "directEnabled": true,
+  "deadDomains": [
+    "omgxserver3.workers.dev"
+  ]
 }

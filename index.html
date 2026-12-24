@@ -45,31 +45,56 @@
       touch-action: pan-y;
     }
 
-    /* Top Search Header */
+    /* Single Sticky Top Search Header */
     .header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(7, 11, 16, 0.94); backdrop-filter: blur(12px);
+      background: rgba(7, 11, 16, 0.95); backdrop-filter: blur(12px);
       padding: 10px 12px 6px; border-bottom: 1px solid rgba(56, 189, 248, 0.12);
     }
-    .search-row { display: flex; align-items: center; gap: 10px; max-width: 1100px; margin: 0 auto; }
+    .header.db-mode { padding-bottom: 10px; }
+    .header.db-mode .tabs { display: none; }
+    .header.db-mode .search-pill {
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.12);
+    }
+
+    .search-row {
+      display: flex; align-items: center; gap: 10px;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
     .logo-mark {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--grad);
-      display: flex; align-items: center; justify-content: center; color: #041016; flex-shrink: 0;
+      width: 38px; height: 38px; min-width: 38px; border-radius: 10px;
+      background: var(--grad); overflow: hidden; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
     }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .search-pill {
-      flex: 1; display: flex; align-items: center; background: var(--surface-2);
-      border-radius: 999px; padding: 4px 12px 4px 14px; border: 1px solid var(--border);
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border-radius: 999px;
+      padding: 4px 12px 4px 13px; border: 1px solid var(--border);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .search-pill svg { color: var(--sky); flex-shrink: 0; margin-right: 8px; }
+    .search-pill svg { color: var(--sky); flex-shrink: 0; }
     .search-pill input {
-      flex: 1; background: transparent; border: none; color: var(--text);
+      flex: 1; min-width: 0; width: 100%;
+      background: transparent; border: none; color: var(--text);
       font-size: 0.9rem; outline: none; padding: 6px 0;
     }
-    .search-pill button {
+    .search-pill input::placeholder { color: var(--muted); }
+    .search-clear {
+      width: 22px; height: 22px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.1); color: #e2e8f0;
+      display: none; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 800; line-height: 1;
+      cursor: pointer; flex-shrink: 0; padding: 0;
+    }
+    .search-go {
       background: none; border: none; color: var(--accent);
-      font-weight: 800; font-size: 0.86rem; cursor: pointer; padding: 4px 2px 4px 8px;
-      text-transform: uppercase; letter-spacing: 0.4px;
+      font-weight: 800; font-size: 0.82rem; cursor: pointer;
+      padding: 4px 0 4px 4px; text-transform: uppercase; letter-spacing: 0.4px;
+      flex-shrink: 0;
     }
 
     /* Horizontal Text Tabs */
@@ -97,7 +122,7 @@
       font-size: 0.98rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
       background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .sec-more { font-size: 0.78rem; color: var(--sky); font-weight: 700; cursor: pointer; text-transform: uppercase; white-space: nowrap; }
+    .sec-more { font-size: 0.76rem; color: var(--sky); font-weight: 700; cursor: pointer; text-transform: uppercase; white-space: nowrap; }
 
     /* Horizontal Scroll Row (Home View) */
     .row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -132,35 +157,31 @@
     }
     .c-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Database Search Card & Stats */
-    .db-card {
-      background: linear-gradient(145deg, rgba(15, 22, 32, 0.98), rgba(11, 17, 26, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    /* Normal Search -> Database Search Prompt Card */
+    .db-prompt-box {
+      background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 14px; padding: 14px; text-align: center;
+      margin-top: 14px;
     }
-    .db-top {
+    .db-prompt-text {
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4;
+    }
+    .db-prompt-text strong { color: #f8fafc; }
+
+    /* Clean Database Search Page Header Bar (No Big Stats Box) */
+    .db-head-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .db-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .db-ico {
-      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
-      display: flex; align-items: center; justify-content: center; color: var(--sky);
-    }
-    .db-heading { font-size: 0.92rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; }
-    .db-sub { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
-    .db-pill {
-      font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
-      padding: 4px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    .db-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .db-mode-badge {
+      font-size: 0.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
       display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(0, 224, 138, 0.14); color: var(--accent); border: 1px solid rgba(0, 224, 138, 0.38);
+      background: rgba(0, 224, 138, 0.14); color: var(--accent); border: 1px solid rgba(0, 224, 138, 0.35);
     }
-    .db-pill.bot-mode {
-      background: rgba(56, 189, 248, 0.14); color: var(--sky); border-color: rgba(56, 189, 248, 0.38);
+    .db-mode-badge.bot-mode {
+      background: rgba(56, 189, 248, 0.14); color: var(--sky); border-color: rgba(56, 189, 248, 0.35);
     }
     .pulse-dot {
       width: 6px; height: 6px; border-radius: 50%; background: currentColor;
@@ -168,86 +189,23 @@
     }
     @keyframes dotPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-      margin-bottom: 11px;
-    }
-    .stat-tile {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px 6px; text-align: center; min-width: 0;
-    }
-    .stat-val {
-      font-size: 0.94rem; font-weight: 900; color: #fff; letter-spacing: 0.2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .stat-val.accent { color: var(--accent); }
-    .stat-val.sky { color: var(--sky); }
-    .stat-val.gold { color: var(--gold); }
-    .stat-lbl {
-      font-size: 0.62rem; font-weight: 800; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.3px; margin-top: 3px;
-    }
-
-    .storage-box {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px 12px;
-    }
-    .storage-head {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.72rem; font-weight: 800; color: #e2e8f0; margin-bottom: 7px;
-    }
-    .storage-pct { color: var(--accent); font-weight: 900; }
-    .storage-track {
-      width: 100%; height: 8px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 7px;
-    }
-    .storage-fill {
-      height: 100%; border-radius: 999px; background: var(--grad);
-      transition: width 0.5s ease;
-    }
-    .storage-fill.warn { background: linear-gradient(90deg, #facc15, #f97316); }
-    .storage-meta {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 0.68rem; color: var(--muted); font-weight: 700;
-    }
-    .storage-meta strong { color: #f8fafc; }
-
-    /* Dedicated In-Page Database Search Input */
-    .db-search-box {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--surface); border: 1.5px solid rgba(56, 189, 248, 0.42);
-      border-radius: 14px; padding: 6px 10px 6px 14px; margin-bottom: 12px;
-      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.12);
-    }
-    .db-search-box svg { color: var(--sky); flex-shrink: 0; }
-    .db-search-box input {
-      flex: 1; min-width: 0; background: transparent; border: none; outline: none;
-      color: #fff; font-size: 0.92rem; padding: 7px 0;
-    }
-    .db-clear-btn {
-      width: 24px; height: 24px; border-radius: 50%; border: none;
-      background: var(--surface-2); color: var(--muted); cursor: pointer;
-      display: none; align-items: center; justify-content: center; flex-shrink: 0;
-      font-size: 0.9rem; font-weight: 900;
-    }
-    .db-go-btn {
-      background: var(--grad); color: #041016; border: none; border-radius: 10px;
-      padding: 8px 13px; font-weight: 900; font-size: 0.78rem;
-      text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; flex-shrink: 0;
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     /* Quick Tags */
-    .quick-tags { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px; }
+    .quick-tags {
+      display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
+      margin-bottom: 14px; padding-bottom: 2px;
+    }
     .quick-tags::-webkit-scrollbar { display: none; }
     .q-chip {
       background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0;
       border-radius: 999px; padding: 6px 13px; font-size: 0.72rem; font-weight: 800;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .q-chip:active { background: var(--grad); color: #041016; border-color: transparent; }
+    .q-chip.active, .q-chip:active {
+      background: var(--grad); color: #041016; border-color: transparent;
+    }
 
     /* Line-by-Line Progress Loader & Staggered Results */
     .db-loader-bar {
@@ -270,7 +228,7 @@
       background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--sky);
       border-radius: 12px; padding: 11px 12px; cursor: pointer;
       opacity: 0; transform: translateY(10px);
-      animation: lineReveal 0.28s ease forwards;
+      animation: lineReveal 0.26s ease forwards;
     }
     @keyframes lineReveal {
       to { opacity: 1; transform: translateY(0); }
@@ -314,8 +272,8 @@
     }
 
     .db-note {
-      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
-      padding: 16px 14px; text-align: center; color: var(--muted); font-size: 0.8rem; line-height: 1.45;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 14px;
+      padding: 18px 14px; text-align: center; color: var(--muted); font-size: 0.82rem; line-height: 1.45;
     }
     .db-note strong { color: #e2e8f0; }
 
@@ -447,7 +405,7 @@
       box-shadow: 0 0 0 3px rgba(0, 224, 138, 0.35), 0 6px 22px rgba(56, 189, 248, 0.45);
     }
 
-    .empty { text-align: center; color: var(--muted); padding: 34px 16px; font-size: 0.9rem; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 16px; font-size: 0.88rem; }
     .toast {
       position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
       background: var(--grad); color: #041016; padding: 8px 16px; border-radius: 999px;
@@ -457,15 +415,16 @@
 </head>
 <body oncontextmenu="return false;">
 
-<header class="header">
-  <div class="search-row" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; box-sizing: border-box;">
-    <div class="logo-mark" id="logoBtn" style="width: 38px; height: 38px; min-width: 38px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; position: relative; z-index: 2;">
-      <img src="logo.png" alt="Sky HD Linkz" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+<header class="header" id="siteHeader">
+  <div class="search-row">
+    <div class="logo-mark" id="logoBtn">
+      <img src="logo.png" alt="Sky HD Linkz">
     </div>
-    <div class="search-pill" style="flex: 1; min-width: 0; position: relative; z-index: 1; margin: 0;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-      <input id="searchInput" type="text" placeholder="Search movies, series, database..." style="min-width: 0;" />
-      <button id="searchBtn">Search</button>
+    <div class="search-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input id="searchInput" type="text" placeholder="Search movies..." autocomplete="off" />
+      <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear">×</button>
+      <button type="button" class="search-go" id="searchBtn">Search</button>
     </div>
   </div>
 
@@ -537,7 +496,7 @@
   </div>
 </div>
 
-<!-- Bottom Navigation -->
+<!-- Bottom Navigation — Center Floating Database Search Button -->
 <nav class="bottom-nav">
   <button class="nav-item active" id="navHome">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -574,14 +533,6 @@
   const DB_BOT_USERNAME = "";   // e.g. "YourAutoFilterBot" (without @)
   const DB_GROUP_URL = "";      // e.g. "https://telegram.me/YourFilterGroup"
 
-  let dbStats = {
-    files: 410308,
-    users: 1839,
-    groups: 29,
-    usedMB: 207.98,
-    freeMB: 304.02
-  };
-
   // Anti-copy / right-click / devtools shortcuts block
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("copy", e => e.preventDefault());
@@ -606,12 +557,10 @@
     dbApiUrl: "",
     dbBotUsername: "",
     dbGroupUrl: "",
-    dbStats: null,
     // backward compatibility keys
     archiveApiUrl: "",
     archiveBotUsername: "",
-    archiveGroupUrl: "",
-    archiveStats: null
+    archiveGroupUrl: ""
   };
   let activeCat = "All";
   let showSaved = false;
@@ -633,10 +582,6 @@
   function openExternal(url) {
     if (!url) return;
     window.open(toTelegramMe(url), "_blank", "noopener,noreferrer");
-  }
-  function formatIndianNumber(n) {
-    const num = Number(n);
-    return Number.isFinite(num) ? num.toLocaleString("en-IN") : String(n || "0");
   }
   function formatBytes(bytes) {
     const b = Number(bytes);
@@ -768,6 +713,22 @@
     setTimeout(() => (t.style.display = "none"), 2000);
   }
 
+  function updateHeaderMode() {
+    const header = document.getElementById("siteHeader");
+    const inp = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("searchClearBtn");
+    header.classList.toggle("db-mode", showDbSearch);
+    inp.placeholder = showDbSearch ? "Search database files..." : "Search movies...";
+    clearBtn.style.display = inp.value.trim() ? "flex" : "none";
+  }
+
+  function updateActiveQuickChip(val) {
+    const norm = String(val || "").trim().toLowerCase();
+    document.querySelectorAll(".q-chip").forEach(chip => {
+      chip.classList.toggle("active", norm && chip.textContent.toLowerCase() === norm);
+    });
+  }
+
   // Phone Back button closes modal instead of exiting website
   function hideModals() {
     document.getElementById("modalBg").classList.remove("open");
@@ -786,13 +747,7 @@
         fetch("settings.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null)
       ]);
       movies = await mRes.json();
-      if (sRes && sRes.ok) {
-        settings = { ...settings, ...(await sRes.json()) };
-        const loadedStats = settings.dbStats || settings.archiveStats;
-        if (loadedStats && typeof loadedStats === "object") {
-          dbStats = { ...dbStats, ...loadedStats };
-        }
-      }
+      if (sRes && sRes.ok) settings = { ...settings, ...(await sRes.json()) };
     } catch { movies = []; }
 
     const params = new URLSearchParams(location.search);
@@ -810,106 +765,12 @@
 
     buildJoinPopup();
     render();
-    fetchLiveDbStats();
 
     const mid = params.get("movie");
     if (mid) {
       const found = movies.find(m => String(m.id) === String(mid));
       if (found) openModal(found);
     }
-  }
-
-  async function fetchLiveDbStats() {
-    const apiBase = getDbApiBase();
-    if (!apiBase) return;
-    try {
-      const res = await fetch(`${apiBase}/api/stats`, { cache: "no-store" });
-      if (!res.ok) return;
-      const d = await res.json();
-      const files = Number(d.total_files ?? d.files);
-      const users = Number(d.total_users ?? d.users);
-      const groups = Number(d.total_groups ?? d.groups);
-      const usedMB = Number(d.used_mb ?? d.usedMB);
-      const freeMB = Number(d.free_mb ?? d.freeMB);
-      if (Number.isFinite(files) && files > 0) dbStats.files = files;
-      if (Number.isFinite(users) && users >= 0) dbStats.users = users;
-      if (Number.isFinite(groups) && groups >= 0) dbStats.groups = groups;
-      if (Number.isFinite(usedMB) && usedMB >= 0) dbStats.usedMB = usedMB;
-      if (Number.isFinite(freeMB) && freeMB >= 0) dbStats.freeMB = freeMB;
-      document.querySelectorAll(".db-stats-slot").forEach(slot => {
-        const isCompact = slot.dataset.compact === "1";
-        slot.innerHTML = "";
-        slot.appendChild(createDbStatsCard(isCompact));
-      });
-    } catch {}
-  }
-
-  function createDbStatsCard(compact = false) {
-    const used = Number(dbStats.usedMB) || 0;
-    const free = Number(dbStats.freeMB) || 0;
-    const total = used + free > 0 ? used + free : 512;
-    const pct = Math.min(100, Math.max(0, (used / total) * 100));
-    const apiLive = Boolean(getDbApiBase());
-
-    const card = document.createElement("div");
-    card.className = "db-card";
-    card.innerHTML = `
-      <div class="db-top">
-        <div class="db-brand">
-          <div class="db-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <div style="min-width:0;">
-            <div class="db-heading">Database Search 🔍</div>
-            <div class="db-sub">${apiLive ? "Live MongoDB • Fast Telegram Delivery" : "Indexed Files • Instant Telegram Bot"}</div>
-          </div>
-        </div>
-        <span class="db-pill ${apiLive ? "" : "bot-mode"}">
-          <span class="pulse-dot"></span>${apiLive ? "Live DB" : "Bot Mode"}
-        </span>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-tile">
-          <div class="stat-val accent">${formatIndianNumber(dbStats.files)}</div>
-          <div class="stat-lbl">Total Files</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-val sky">${formatIndianNumber(dbStats.users)}</div>
-          <div class="stat-lbl">Total Users</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-val gold">${formatIndianNumber(dbStats.groups)}</div>
-          <div class="stat-lbl">Total Groups</div>
-        </div>
-      </div>
-
-      <div class="storage-box">
-        <div class="storage-head">
-          <span>Database Storage (${total.toFixed(0)} MB)</span>
-          <span class="storage-pct">${pct.toFixed(1)}% used</span>
-        </div>
-        <div class="storage-track">
-          <div class="storage-fill ${pct > 85 ? "warn" : ""}" style="width:${pct.toFixed(1)}%;"></div>
-        </div>
-        <div class="storage-meta">
-          <span>Used: <strong>${used.toFixed(2)} MB</strong></span>
-          <span>Free: <strong>${free.toFixed(2)} MB</strong></span>
-        </div>
-      </div>
-    `;
-
-    if (compact) {
-      const btn = document.createElement("button");
-      btn.className = "btn-full btn-accent";
-      btn.style.marginTop = "12px";
-      btn.style.marginBottom = "0";
-      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Open Database Search`;
-      btn.onclick = openDbSearchPage;
-      card.appendChild(btn);
-    }
-
-    return card;
   }
 
   function buildJoinPopup() {
@@ -976,32 +837,26 @@
     return c;
   }
 
-  function openDbSearchPage() {
+  function openDbSearchPage(prefillQuery = null) {
     showSaved = false;
     showDbSearch = true;
+    const inp = document.getElementById("searchInput");
+    if (prefillQuery !== null) inp.value = prefillQuery;
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     setNav("navDbSearch");
-    render();
+    updateHeaderMode();
+    render(Boolean(inp.value.trim()));
     window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => {
-      const inp = document.getElementById("dbSearchInput");
-      if (inp && !inp.value) inp.focus({ preventScroll: true });
-    }, 120);
+    if (!inp.value.trim()) {
+      setTimeout(() => inp.focus({ preventScroll: true }), 100);
+    }
   }
 
-  function syncSearchInputs(value, sourceId) {
-    const topInp = document.getElementById("searchInput");
-    const dbInp = document.getElementById("dbSearchInput");
-    if (sourceId !== "searchInput" && topInp) topInp.value = value;
-    if (sourceId !== "dbSearchInput" && dbInp) dbInp.value = value;
-    const clearBtn = document.getElementById("dbClearBtn");
-    if (clearBtn) clearBtn.style.display = value.trim() ? "flex" : "none";
-  }
-
-  function render() {
+  function render(immediateDb = false) {
     const main = document.getElementById("mainArea");
     const q = document.getElementById("searchInput").value.trim();
     const qLower = q.toLowerCase();
+    updateHeaderMode();
 
     if (showSaved) {
       main.innerHTML = "";
@@ -1015,51 +870,33 @@
       let dbResWrap = document.getElementById("dbResultsWrap");
       if (!dbResWrap) {
         main.innerHTML = "";
+        const apiLive = Boolean(getDbApiBase());
 
-        const statsSlot = document.createElement("div");
-        statsSlot.className = "db-stats-slot";
-        statsSlot.dataset.compact = "0";
-        statsSlot.appendChild(createDbStatsCard(false));
-        main.appendChild(statsSlot);
-
-        const sBox = document.createElement("div");
-        sBox.className = "db-search-box";
-        sBox.innerHTML = `
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input id="dbSearchInput" type="text" placeholder="Type movie or series name..." value="${escapeHtml(q)}" autocomplete="off" />
-          <button type="button" class="db-clear-btn" id="dbClearBtn" aria-label="Clear" style="display:${q ? "flex" : "none"};">×</button>
-          <button type="button" class="db-go-btn" id="dbGoBtn">Search</button>
+        const headBar = document.createElement("div");
+        headBar.className = "db-head-bar";
+        headBar.innerHTML = `
+          <div class="db-head-left">
+            <div class="sec-title">Database Search</div>
+            <span class="db-mode-badge ${apiLive ? "" : "bot-mode"}">
+              <span class="pulse-dot"></span>${apiLive ? "Live DB" : "Bot Mode"}
+            </span>
+          </div>
+          <div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div>
         `;
-        main.appendChild(sBox);
-
-        const dbInp = sBox.querySelector("#dbSearchInput");
-        const dbClear = sBox.querySelector("#dbClearBtn");
-        const dbGo = sBox.querySelector("#dbGoBtn");
-        dbInp.oninput = () => {
-          syncSearchInputs(dbInp.value, "dbSearchInput");
-          updateDbResults(dbInp.value);
-        };
-        dbInp.onkeydown = e => {
-          if (e.key === "Enter") {
-            dbInp.blur();
-            updateDbResults(dbInp.value, true);
-          }
-        };
-        dbClear.onclick = () => {
-          syncSearchInputs("", "");
-          updateDbResults("");
-          dbInp.focus();
-        };
-        dbGo.onclick = () => updateDbResults(dbInp.value, true);
+        main.appendChild(headBar);
 
         const tagsRow = document.createElement("div");
         tagsRow.className = "quick-tags";
         ["2026", "2025", "1080p", "720p", "4K", "Tamil", "Dual Audio"].forEach(tag => {
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.className = "q-chip";
           btn.textContent = tag;
           btn.onclick = () => {
-            syncSearchInputs(tag, "");
+            const inp = document.getElementById("searchInput");
+            inp.value = tag;
+            updateHeaderMode();
+            updateActiveQuickChip(tag);
             updateDbResults(tag, true);
           };
           tagsRow.appendChild(btn);
@@ -1068,13 +905,13 @@
 
         const sec = document.createElement("section");
         sec.className = "section";
-        sec.innerHTML = `<div class="sec-head"><div class="sec-title">Database Results</div><div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div></div>`;
         dbResWrap = document.createElement("div");
         dbResWrap.id = "dbResultsWrap";
         sec.appendChild(dbResWrap);
         main.appendChild(sec);
       }
-      updateDbResults(q);
+      updateActiveQuickChip(q);
+      updateDbResults(q, immediateDb);
       return;
     }
 
@@ -1082,21 +919,31 @@
 
     if (qLower) {
       const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(qLower));
-      renderGridSection(main, `Results for "${q}"`, list, "No matching movies in latest catalog.");
+      renderGridSection(
+        main,
+        `Results for "${q}"`,
+        list,
+        "No matching movie found in latest updates."
+      );
 
-      const dbSec = document.createElement("section");
-      dbSec.className = "section";
-      dbSec.innerHTML = `
-        <div class="sec-head">
-          <div class="sec-title">Database Search 🔍</div>
-          <div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div>
+      // Clean single button that switches to Database Search carrying the exact query
+      const prompt = document.createElement("div");
+      prompt.className = "db-prompt-box";
+      prompt.innerHTML = `
+        <div class="db-prompt-text">
+          ${list.length
+            ? `Want older prints or more qualities for <strong>"${escapeHtml(q)}"</strong>?`
+            : `Try searching our full file bot database for <strong>"${escapeHtml(q)}"</strong>.`}
         </div>
       `;
-      const dbWrap = document.createElement("div");
-      dbWrap.id = "dbResultsWrap";
-      dbSec.appendChild(dbWrap);
-      main.appendChild(dbSec);
-      updateDbResults(q);
+      const dbBtn = document.createElement("button");
+      dbBtn.type = "button";
+      dbBtn.className = "btn-full btn-accent";
+      dbBtn.style.marginBottom = "0";
+      dbBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Database Search`;
+      dbBtn.onclick = () => openDbSearchPage(q);
+      prompt.appendChild(dbBtn);
+      main.appendChild(prompt);
       return;
     }
 
@@ -1111,12 +958,6 @@
       const list = movies.filter(m => (m.category || "Tamil") === cat).slice(0, 12);
       if (list.length) renderRowSection(main, cat, list, cat);
     }
-
-    const homeStatsSlot = document.createElement("section");
-    homeStatsSlot.className = "section db-stats-slot";
-    homeStatsSlot.dataset.compact = "1";
-    homeStatsSlot.appendChild(createDbStatsCard(true));
-    main.appendChild(homeStatsSlot);
   }
 
   function renderDbFallbackBox(container, query, noteHtml) {
@@ -1126,6 +967,7 @@
     box.className = "db-note";
     box.innerHTML = `<div>${noteHtml}</div>`;
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "btn-full btn-tg";
     btn.style.marginTop = "12px";
     btn.style.marginBottom = "0";
@@ -1178,13 +1020,13 @@
     const apiBase = getDbApiBase();
 
     if (!query) {
-      if (countTag) countTag.textContent = `${formatIndianNumber(dbStats.files)} files`;
+      if (countTag) countTag.textContent = "";
       renderDbFallbackBox(
         wrap,
         "",
         apiBase
-          ? `Type a movie or series name above to search all <strong>${formatIndianNumber(dbStats.files)}</strong> indexed files.`
-          : `Type a movie name above or open our Telegram bot directly to browse <strong>${formatIndianNumber(dbStats.files)}</strong> indexed files.`
+          ? `Type a movie or series name in the search bar above. Tap any result to get the file directly on Telegram.`
+          : `Type a movie name above or tap below to open our Telegram database bot directly.`
       );
       return;
     }
@@ -1194,26 +1036,25 @@
       renderDbFallbackBox(
         wrap,
         query,
-        `Live web search API isn't connected yet. Tap below to get <strong>"${escapeHtml(query)}"</strong> directly from our <strong>${formatIndianNumber(dbStats.files)}</strong>-file Telegram bot.`
+        `Web search API isn't connected yet. Tap below to get <strong>"${escapeHtml(query)}"</strong> directly on Telegram.`
       );
       return;
     }
 
     if (query.length < 2) {
       if (countTag) countTag.textContent = "";
-      wrap.innerHTML = `<div class="db-note">Type at least <strong>2 letters</strong> to run Database Search.</div>`;
+      wrap.innerHTML = `<div class="db-note">Type at least <strong>2 letters</strong> to search the database.</div>`;
       return;
     }
 
     if (countTag) countTag.textContent = "Loading...";
     let skels = "";
-    for (let i = 0; i < 5; i++) {
-      skels += `<div class="db-skel-line" style="animation-delay:${i * 70}ms;"><div class="skel-bar" style="width:${88 - i * 6}%;"></div><div class="skel-bar short"></div></div>`;
+    for (let i = 0; i < 6; i++) {
+      skels += `<div class="db-skel-line" style="animation-delay:${i * 65}ms;"><div class="skel-bar" style="width:${90 - i * 5}%;"></div><div class="skel-bar short"></div></div>`;
     }
     wrap.innerHTML = `
       <div class="db-loader-bar"></div>
       <div class="db-list">${skels}</div>
-      <div style="text-align:center;color:var(--muted);font-size:0.7rem;margin-top:9px;">Searching database line by line…</div>
     `;
 
     dbDebounceTimer = setTimeout(async () => {
@@ -1241,7 +1082,7 @@
           renderDbFallbackBox(
             wrap,
             query,
-            `No exact files found for <strong>"${escapeHtml(query)}"</strong>. Try a shorter keyword or search in Telegram.`
+            `No exact files found for <strong>"${escapeHtml(query)}"</strong>. Try a shorter keyword or search on Telegram.`
           );
           return;
         }
@@ -1263,6 +1104,7 @@
 
         if (shown < items.length) {
           const moreBtn = document.createElement("button");
+          moreBtn.type = "button";
           moreBtn.className = "btn-full btn-dark";
           moreBtn.style.marginTop = "10px";
           moreBtn.style.marginBottom = "0";
@@ -1337,7 +1179,6 @@
     document.getElementById("mQuality").textContent = m.quality || "HQ HD";
     document.getElementById("mFavBtn").classList.toggle("saved", getMyList().includes(String(m.id)));
 
-    // IMDb Rating & Story Overview
     const rEl = document.getElementById("mRating");
     if (m.rating) {
       rEl.textContent = `⭐ ${m.rating} IMDb`;
@@ -1354,7 +1195,6 @@
       ovEl.style.display = "none";
     }
 
-    // Cast Row
     const castSec = document.getElementById("castSection");
     const castRow = document.getElementById("castRow");
     if (m.cast && m.cast.length) {
@@ -1496,19 +1336,34 @@
     document.querySelectorAll(".nav-item, .nav-search-btn").forEach(n => n.classList.toggle("active", n.id === id));
   }
 
-  document.querySelectorAll(".tab").forEach(t => { t.onclick = () => selectCat(t.dataset.cat); });
-  document.getElementById("searchInput").oninput = () => {
-    const val = document.getElementById("searchInput").value;
-    syncSearchInputs(val, "searchInput");
-    render();
+  const searchInputEl = document.getElementById("searchInput");
+  searchInputEl.oninput = () => {
+    updateHeaderMode();
+    if (showDbSearch) {
+      updateActiveQuickChip(searchInputEl.value);
+      updateDbResults(searchInputEl.value);
+    } else {
+      render();
+    }
   };
-  document.getElementById("searchBtn").onclick = () => {
-    const val = document.getElementById("searchInput").value;
-    syncSearchInputs(val, "searchInput");
-    if (showDbSearch) updateDbResults(val, true);
+  searchInputEl.onkeydown = e => {
+    if (e.key === "Enter") {
+      searchInputEl.blur();
+      render(true);
+    }
+  };
+  document.getElementById("searchClearBtn").onclick = () => {
+    searchInputEl.value = "";
+    updateHeaderMode();
+    updateActiveQuickChip("");
+    if (showDbSearch) updateDbResults("");
     else render();
+    searchInputEl.focus();
   };
-  document.getElementById("logoBtn").onclick = () => { syncSearchInputs("", ""); selectCat("All"); };
+  document.getElementById("searchBtn").onclick = () => render(true);
+
+  document.querySelectorAll(".tab").forEach(t => { t.onclick = () => selectCat(t.dataset.cat); });
+  document.getElementById("logoBtn").onclick = () => { searchInputEl.value = ""; selectCat("All"); };
   document.getElementById("mFavBtn").onclick = () => currentMovie && toggleMyList(currentMovie.id);
   document.getElementById("waShareBtn").onclick = () => currentMovie && shareMovieWithPoster(currentMovie);
   document.getElementById("closeModal").onclick = closeModalSafe;
@@ -1516,9 +1371,9 @@
   document.getElementById("modalBg").onclick = e => { if (e.target.id === "modalBg") closeModalSafe(); };
   document.getElementById("joinBg").onclick = e => { if (e.target.id === "joinBg") closeModalSafe(); };
 
-  document.getElementById("navHome").onclick = () => { syncSearchInputs("", ""); selectCat("All"); };
+  document.getElementById("navHome").onclick = () => { searchInputEl.value = ""; selectCat("All"); };
   document.getElementById("navSeries").onclick = () => selectCat("Web Series");
-  document.getElementById("navDbSearch").onclick = openDbSearchPage;
+  document.getElementById("navDbSearch").onclick = () => openDbSearchPage(null);
   document.getElementById("navSaved").onclick = () => { showSaved = true; showDbSearch = false; setNav("navSaved"); render(); };
   document.getElementById("navGroups").onclick = openJoinPopup;
 
@@ -1698,16 +1553,14 @@
           canvas.height = H;
           const ctx = canvas.getContext("2d");
 
-          // Pure pitch-black base
           ctx.fillStyle = "#000000";
           ctx.fillRect(0, 0, W, H);
 
-          // Clip artwork inside outer gold border
           ctx.save();
           roundRectPath(ctx, borderX + 2, borderY + 2, borderW - 4, borderH - 4, borderR - 2);
           ctx.clip();
 
-          // 1. Poster artwork (blurred dark frame if landscape/square)
+          // 1. Poster artwork
           const srcRatio = img.width / (img.height || 1);
           if (srcRatio > 0.92) {
             ctx.save();
@@ -1736,14 +1589,14 @@
             drawCoverImage(ctx, img, borderX, borderY, borderW, borderH, 0.16);
           }
 
-          // 2. Top dark fade for corner badge contrast
+          // 2. Top dark fade
           const topGrad = ctx.createLinearGradient(0, borderY, 0, borderY + 150);
           topGrad.addColorStop(0, "rgba(0,0,0,0.72)");
           topGrad.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = topGrad;
           ctx.fillRect(borderX, borderY, borderW, 150);
 
-          // 3. Smooth bottom fade into solid pitch black
+          // 3. Bottom fade to solid pitch black
           const botGradStart = borderY + Math.round(borderH * 0.52);
           const botGrad = ctx.createLinearGradient(0, botGradStart, 0, borderY + Math.round(borderH * 0.80));
           botGrad.addColorStop(0, "rgba(0,0,0,0)");
@@ -1752,7 +1605,7 @@
           ctx.fillStyle = botGrad;
           ctx.fillRect(borderX, botGradStart, borderW, bottomBorderY - botGradStart);
 
-          // 4. Top-left bordered Quality pill
+          // 4. Top-left Quality pill
           const qBadgeText = fitText(ctx, (movie.quality || "HQ HD").toUpperCase(), 240);
           ctx.font = `900 18px ${FONT}`;
           const qbPadX = 18;
@@ -1801,10 +1654,9 @@
             ctx.fillText("SKY HD", fx + 18, qbY + fbH / 2 + 1);
           }
 
-          // 6. Bottom-up layout for Telegram-style bordered info pills
+          // 6. Telegram-style bordered info pills
           let cursorY = bottomBorderY - 40;
 
-          // Row 3: JOIN pill (+ optional IMDb pill side-by-side)
           const joinText = `JOIN : ${CHANNEL_HANDLE}`;
           const row3H = 42;
           const row3Top = cursorY - row3H;
@@ -1844,7 +1696,6 @@
 
           cursorY = row3Top - 14;
 
-          // Row 2: AUDIO & QUALITY bordered pills
           const audioText = `AUDIO : ${(movie.audio || "TAMIL").toUpperCase()}`;
           const qualText = `QUALITY : ${(movie.quality || "HQ HD").toUpperCase()}`;
           const sKeys = movie.seasons && typeof movie.seasons === "object"
@@ -1904,7 +1755,6 @@
             cursorY = aTop - 14;
           }
 
-          // Row 1: Main Title + Year bordered pill
           const rawTitle = `${(movie.title || "MOVIE UPDATE").toUpperCase()} (${movie.year || "2026"})`;
           let tFont = 30;
           const tPadX = 28;
@@ -1936,13 +1786,13 @@
 
           ctx.restore();
 
-          // 7. Outer rounded bright gold frame border
+          // 7. Outer rounded gold frame border
           roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR);
           ctx.strokeStyle = GOLD;
           ctx.lineWidth = 3.5;
           ctx.stroke();
 
-          // 8. Break bottom border line with centered "SKY HD LINKZ"
+          // 8. Centered "SKY HD LINKZ" on bottom border line
           const brandLeft = "SKY HD ";
           const brandRight = "LINKZ";
           ctx.font = `900 31px ${FONT}`;

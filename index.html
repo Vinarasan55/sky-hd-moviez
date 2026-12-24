@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SKY HD LinkZ</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
@@ -38,12 +37,13 @@
       min-height: 100vh;
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  touch-action: pan-y;
-}
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+
     /* Top Search Header */
     .header {
       position: sticky; top: 0; z-index: 30;
@@ -184,6 +184,10 @@ html, body {
       background: var(--grad); color: #041016; border: none; border-radius: 8px;
       padding: 6px 11px; font-size: 0.76rem; font-weight: 900; cursor: pointer;
     }
+    .ep-btn.ep-bot {
+      background: rgba(34,158,217,0.18); color: #38bdf8;
+      border: 1px solid rgba(56,189,248,0.45);
+    }
 
     .verify-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -218,18 +222,18 @@ html, body {
 
     /* Fixed Bottom Bar */
     .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  background: #0b111a;
-  border-top: 1px solid rgba(56,189,248,0.15);
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
-} 
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: #0b111a;
+      border-top: 1px solid rgba(56,189,248,0.15);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
+    }
     .nav-item {
       background: none; border: none; color: var(--muted); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -253,16 +257,16 @@ html, body {
 <body oncontextmenu="return false;">
 
 <header class="header">
-      <div class="search-row" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; box-sizing: border-box;">
-      <div class="logo-mark" id="logoBtn" style="width: 38px; height: 38px; min-width: 38px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; position: relative; z-index: 2;">
-        <img src="logo.png" alt="Sky HD Linkz" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-      <div class="search-pill" style="flex: 1; min-width: 0; position: relative; z-index: 1; margin: 0;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-        <input id="searchInput" type="text" placeholder="Search movies, series, year..." style="min-width: 0;" />
-        <button id="searchBtn">Search</button>
-      </div>
+  <div class="search-row" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; box-sizing: border-box;">
+    <div class="logo-mark" id="logoBtn" style="width: 38px; height: 38px; min-width: 38px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; position: relative; z-index: 2;">
+      <img src="logo.png" alt="Sky HD Linkz" style="width: 100%; height: 100%; object-fit: cover; display: block;">
     </div>
+    <div class="search-pill" style="flex: 1; min-width: 0; position: relative; z-index: 1; margin: 0;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input id="searchInput" type="text" placeholder="Search movies, series, year..." style="min-width: 0;" />
+      <button id="searchBtn">Search</button>
+    </div>
+  </div>
 
   <div class="tabs" id="catTabs">
     <button class="tab active" data-cat="All">All</button>
@@ -312,9 +316,8 @@ html, body {
         How to Verify
       </button>
       <button id="waShareBtn" class="btn-share" style="width: 100%; padding: 12px; border-radius: 10px; border: none; background: #25D366; color: #000; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-top: 10px;">
-  <span>📤 Share Poster on WhatsApp</span>
-</button>
-
+        <span>📤 Share Poster on WhatsApp</span>
+      </button>
     </div>
   </div>
 </div>
@@ -360,6 +363,7 @@ html, body {
 
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
+  const CHANNEL_HANDLE = "@SKY_HD_MOVIEZ";
 
   // Anti-copy / right-click / devtools shortcuts block
   document.addEventListener("contextmenu", e => e.preventDefault());
@@ -376,9 +380,10 @@ html, body {
   let settings = {
     verifyEnabled: true,
     directEnabled: true,
+    deadDomains: [],
     verifyUrl: "",
     howto: "",
-    telegram: "https://t.me/sky_hd_moviez",
+    telegram: "https://telegram.me/sky_hd_moviez",
     telegramGroup: "",
     whatsapp: ""
   };
@@ -386,15 +391,52 @@ html, body {
   let showSaved = false;
   let currentMovie = null;
 
+  function toTelegramMe(url) {
+    return String(url || "").replace(/^https?:\/\/(?:www\.)?t\.me\//i, "https://telegram.me/");
+  }
   function openExternal(url) {
     if (!url) return;
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(toTelegramMe(url), "_blank", "noopener,noreferrer");
+  }
+  function extractHostname(raw) {
+    const s = String(raw || "").trim().replace(/\/+$/, "");
+    if (!s) return "";
+    try {
+      const withProto = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+      const host = new URL(withProto).hostname.toLowerCase().replace(/^www\./, "");
+      return host.includes(".") ? host : "";
+    } catch {
+      return "";
+    }
+  }
+  function isDeadDomain(rawUrl) {
+    if (!rawUrl || !Array.isArray(settings.deadDomains) || !settings.deadDomains.length) return false;
+    const host = extractHostname(rawUrl);
+    if (!host) return false;
+    return settings.deadDomains.some(d => {
+      const clean = extractHostname(d);
+      return clean && (host === clean || host.endsWith("." + clean));
+    });
+  }
+  function hasMovieDeadLinks(m) {
+    if (!Array.isArray(settings.deadDomains) || !settings.deadDomains.length) return false;
+    if (m.seasons && Object.keys(m.seasons).length > 0) {
+      for (const eps of Object.values(m.seasons)) {
+        for (const sizes of Object.values(eps || {})) {
+          for (const url of Object.values(sizes || {})) {
+            if (isDeadDomain(url)) return true;
+          }
+        }
+      }
+      return false;
+    }
+    const linksObj = (m.links && Object.keys(m.links).length) ? m.links : (m.shortLinks || {});
+    return Object.values(linksObj).some(url => isDeadDomain(url));
   }
   function getDownloadUrl(rawUrl, movieId) {
-    if (settings.directEnabled === false) {
-      return `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(movieId)}`;
-    }
-    return rawUrl;
+    const botUrl = `https://telegram.me/${BOT_USERNAME}?start=${encodeURIComponent(movieId)}`;
+    if (settings.directEnabled === false || isDeadDomain(rawUrl)) return botUrl;
+    return toTelegramMe(rawUrl);
   }
   function todayIST() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
@@ -648,15 +690,20 @@ html, body {
     }
 
     const verified = isVerified();
+    const deadPresent = hasMovieDeadLinks(m);
     const vb = document.getElementById("verifyBox");
     vb.className = "verify-box" + (verified ? " ok" : "");
     document.getElementById("mHint").textContent = settings.verifyEnabled === false
       ? (settings.directEnabled === false
           ? "Direct links paused • Buttons open Telegram Bot"
+          : deadPresent
+          ? "Old server links open via Telegram Bot"
           : "Direct downloads unlocked!")
       : verified
       ? (settings.directEnabled === false
           ? "Verified • Links open via Telegram Bot"
+          : deadPresent
+          ? "Verified • Blue buttons open via Telegram Bot"
           : "Verified for today • Resets 12:00 AM IST")
       : "Verify once/day • Unlocks all movies & Telegram files";
 
@@ -696,9 +743,10 @@ html, body {
             const row = document.createElement("div");
             row.className = "ep-links";
             for (const [size, url] of Object.entries(eps[epKey])) {
+              const isBot = settings.directEnabled === false || isDeadDomain(url);
               const b = document.createElement("button");
-              b.className = "ep-btn";
-              b.textContent = size;
+              b.className = "ep-btn" + (isBot ? " ep-bot" : "");
+              b.textContent = isBot ? `${size} ↗` : size;
               b.onclick = () => openExternal(getDownloadUrl(url, m.id));
               row.appendChild(b);
             }
@@ -727,9 +775,12 @@ html, body {
           const lg = document.createElement("div");
           lg.className = "links-grid";
           for (const [size, url] of entries) {
+            const isBot = settings.directEnabled === false || isDeadDomain(url);
             const b = document.createElement("button");
-            b.className = "btn-full btn-accent";
-            b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${size}`;
+            b.className = "btn-full " + (isBot ? "btn-tg" : "btn-accent");
+            b.innerHTML = isBot
+              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>${size}`
+              : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${size}`;
             b.onclick = () => openExternal(getDownloadUrl(url, m.id));
             lg.appendChild(b);
           }
@@ -740,7 +791,7 @@ html, body {
       const tgBtn = document.createElement("button");
       tgBtn.className = "btn-full btn-tg";
       tgBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Get Files on Telegram Bot`;
-      tgBtn.onclick = () => openExternal(`https://t.me/${BOT_USERNAME}?start=${m.id}`);
+      tgBtn.onclick = () => openExternal(`https://telegram.me/${BOT_USERNAME}?start=${m.id}`);
       area.appendChild(tgBtn);
     }
 
@@ -778,138 +829,460 @@ html, body {
   document.getElementById("navSaved").onclick = () => { showSaved = true; setNav("navSaved"); render(); };
   document.getElementById("navJoin").onclick = openJoinPopup;
   document.getElementById("navGroups").onclick = openJoinPopup;
+
   async function shareMovieWithPoster(movie) {
-  const siteUrl = `${location.origin}${location.pathname}?movie=${movie.id}`;
-  const verifyUrl = settings.howto || "https://t.me/sky_hd_linkz";
+    const siteUrl = `${location.origin}${location.pathname}?movie=${movie.id}`;
+    const verifyUrl = toTelegramMe(settings.howto || "https://wro3awo.s.gy/Verify");
+    const catLabel = String(movie.category || "MOVIE").toUpperCase();
 
-  const text =
-    `🎬 *${(movie.title || "").toUpperCase()} (${movie.year || "2026"})*\n` +
-    `${movie.rating ? `⭐ *${movie.rating}/10 IMDb*  |  ` : ""}🎧 *${movie.audio || "Tamil"}*  |  📀 *${movie.quality || "HQ HD"}*\n` +
-    `━━━━━━━━━━━━━━━━\n` +
-    `📥 *DOWNLOAD / WATCH NOW:*\n` +
-    `👉 ${siteUrl}\n` +
-    `━━━━━━━━━━━━━━━━\n` +
-    `🔓 *FREE ACCESS:* Daily *1-time* verify → 24 hrs full website free!\n` +
-    `❓ *How to Verify:* ${verifyUrl}\n` +
-    `━━━━━━━━━━━━━━━━\n` +
-    `🔥 *SKY HD LINKS:* wro3awo.s.gy/SkyMovies-Network`;
+    const rows = [
+      `▸ *Title* : ${movie.title || "Movie"}`,
+      `▸ *Year* : ${movie.year || "2026"}`,
+      `▸ *Audio* : ${movie.audio || "Tamil"}`,
+      `▸ *Quality* : ${movie.quality || "HQ HD"}`,
+      movie.rating ? `▸ *IMDb* : ${movie.rating}/10` : ""
+    ].filter(Boolean).join("\n");
 
-  try {
-    let files = [];
-    if (movie.poster && navigator.canShare) {
-      const proxyUrl = `https://sky-hd-bot.skyhd.workers.dev/img?url=${encodeURIComponent(movie.poster)}`;
-      const res = await fetch(proxyUrl);
-      if (res.ok) {
-        const rawBlob = await res.blob();
-        const brandedBlob = await createBrandedPoster(rawBlob, movie);
-        const file = new File([brandedBlob], "skyhd-poster.jpg", { type: "image/jpeg" });
-        if (navigator.canShare({ files: [file] })) {
-          files = [file];
+    const text =
+      `🍿 *${catLabel} UPDATE*\n\n` +
+      `${rows}\n\n` +
+      `🔗 *Open Movie Page:*\n` +
+      `${siteUrl}\n\n` +
+      `🔓 _1-time daily verify unlocks full site (24 hrs)_\n` +
+      `❓ *Verify Guide:* ${verifyUrl}\n` +
+      `🔥 *All Channels:* https://wro3awo.s.gy/SkyMovies-Network`;
+
+    try {
+      let files = [];
+      if (movie.poster && navigator.canShare) {
+        const proxyUrl = `https://sky-hd-bot.skyhd.workers.dev/img?url=${encodeURIComponent(movie.poster)}`;
+        const res = await fetch(proxyUrl);
+        if (res.ok) {
+          const rawBlob = await res.blob();
+          const brandedBlob = await createBrandedPoster(rawBlob, movie);
+          const file = new File([brandedBlob], "skyhd-poster.jpg", { type: "image/jpeg" });
+          if (navigator.canShare({ files: [file] })) {
+            files = [file];
+          }
         }
       }
-    }
 
-    if (navigator.share) {
-      await navigator.share({
-        title: `${movie.title} (${movie.year || ""})`,
-        text,
-        ...(files.length ? { files } : {})
-      });
-    } else {
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-    }
-  } catch (err) {
-    if (err.name !== "AbortError") {
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      if (navigator.share) {
+        await navigator.share({
+          title: `${movie.title} (${movie.year || ""})`,
+          text,
+          ...(files.length ? { files } : {})
+        });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      }
     }
   }
-}
 
-function createBrandedPoster(blob, movie) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    const objectUrl = URL.createObjectURL(blob);
-    img.onload = () => {
-      const W = 720;
-      const H = Math.round((img.height / img.width) * W) || 1080;
-      const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
+  function loadLocalImage(src) {
+    return new Promise((resolve) => {
+      if (location.protocol === "file:") {
+        resolve(null);
+        return;
+      }
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+  }
 
-      // 1. Draw main poster
-      ctx.drawImage(img, 0, 0, W, H);
+  function createBrandedPoster(blob, movie) {
+    return new Promise(async (resolve) => {
+      const logoImg = await loadLocalImage("logo.png");
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(blob);
 
-      // 2. Top badges (OUT NOW & Quality)
-      const badge = (text, x, y, bg, color) => {
-        ctx.font = "900 22px system-ui, sans-serif";
-        const tw = ctx.measureText(text).width;
-        const padX = 16, bh = 38;
-        ctx.fillStyle = bg;
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
-        ctx.roundRect(x, y, tw + padX * 2, bh, 8);
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawStar(ctx, cx, cy, outerR, innerR) {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+          const r = i % 2 === 0 ? outerR : innerR;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function fitText(ctx, text, maxWidth) {
+        const s = String(text || "");
+        if (ctx.measureText(s).width <= maxWidth) return s;
+        let out = s;
+        while (out.length > 1 && ctx.measureText(out + "…").width > maxWidth) {
+          out = out.slice(0, -1);
+        }
+        return out.trimEnd() + "…";
+      }
+
+      function wrapLines(ctx, text, maxWidth, maxLines) {
+        const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        const lines = [];
+        let current = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = `${current} ${words[i]}`;
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            lines.push(current);
+            current = words[i];
+            if (lines.length === maxLines - 1) {
+              const rest = [current, ...words.slice(i + 1)].join(" ");
+              lines.push(fitText(ctx, rest, maxWidth));
+              return lines;
+            }
+          }
+        }
+        lines.push(fitText(ctx, current, maxWidth));
+        return lines;
+      }
+
+      function drawCoverImage(ctx, image, x, y, w, h, alignY = 0.2) {
+        const srcRatio = image.width / (image.height || 1);
+        const dstRatio = w / h;
+        let sx = 0, sy = 0, sw = image.width, sh = image.height;
+        if (srcRatio > dstRatio) {
+          sw = image.height * dstRatio;
+          sx = (image.width - sw) / 2;
+        } else {
+          sh = image.width / dstRatio;
+          sy = (image.height - sh) * alignY;
+        }
+        ctx.drawImage(image, sx, sy, sw, sh, x, y, w, h);
+      }
+
+      function drawBorderedPill(ctx, cx, y, w, h, r, strokeColor, fillColor, lineWidth = 2) {
+        roundRectPath(ctx, cx - w / 2, y, w, h, r);
+        ctx.fillStyle = fillColor;
         ctx.fill();
-        ctx.fillStyle = color;
-        ctx.fillText(text, x + padX, y + 26);
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+
+      img.onload = () => {
+        try {
+          const W = 720;
+          const H = 1080;
+          const borderX = 24;
+          const borderY = 24;
+          const borderW = W - 48;
+          const borderH = H - 48;
+          const borderR = 26;
+          const bottomBorderY = borderY + borderH;
+          const maxRowW = borderW - 44;
+          const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+          const GOLD = "#FFD700";
+
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // Pure pitch-black base
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(0, 0, W, H);
+
+          // Clip artwork inside outer gold border
+          ctx.save();
+          roundRectPath(ctx, borderX + 2, borderY + 2, borderW - 4, borderH - 4, borderR - 2);
+          ctx.clip();
+
+          // 1. Poster artwork (blurred dark frame if landscape/square)
+          const srcRatio = img.width / (img.height || 1);
+          if (srcRatio > 0.92) {
+            ctx.save();
+            if ("filter" in ctx) ctx.filter = "blur(18px) brightness(0.38)";
+            drawCoverImage(ctx, img, borderX - 20, borderY - 20, borderW + 40, borderH + 40, 0.5);
+            if ("filter" in ctx) ctx.filter = "none";
+            ctx.restore();
+
+            ctx.fillStyle = "rgba(0,0,0,0.45)";
+            ctx.fillRect(borderX, borderY, borderW, borderH);
+
+            const frameMaxW = borderW - 44;
+            const frameMaxH = 520;
+            const scale = Math.min(frameMaxW / img.width, frameMaxH / img.height);
+            const dw = Math.round(img.width * scale);
+            const dh = Math.round(img.height * scale);
+            const dx = Math.round(borderX + (borderW - dw) / 2);
+            const dy = Math.round(borderY + 125 + (frameMaxH - dh) / 2);
+
+            ctx.save();
+            roundRectPath(ctx, dx, dy, dw, dh, 14);
+            ctx.clip();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+          } else {
+            drawCoverImage(ctx, img, borderX, borderY, borderW, borderH, 0.16);
+          }
+
+          // 2. Top dark fade for corner badge contrast
+          const topGrad = ctx.createLinearGradient(0, borderY, 0, borderY + 150);
+          topGrad.addColorStop(0, "rgba(0,0,0,0.72)");
+          topGrad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = topGrad;
+          ctx.fillRect(borderX, borderY, borderW, 150);
+
+          // 3. Smooth bottom fade into solid pitch black
+          const botGradStart = borderY + Math.round(borderH * 0.52);
+          const botGrad = ctx.createLinearGradient(0, botGradStart, 0, borderY + Math.round(borderH * 0.80));
+          botGrad.addColorStop(0, "rgba(0,0,0,0)");
+          botGrad.addColorStop(0.55, "rgba(0,0,0,0.86)");
+          botGrad.addColorStop(1, "rgba(0,0,0,1)");
+          ctx.fillStyle = botGrad;
+          ctx.fillRect(borderX, botGradStart, borderW, bottomBorderY - botGradStart);
+
+          // 4. Top-left bordered Quality pill
+          const qBadgeText = fitText(ctx, (movie.quality || "HQ HD").toUpperCase(), 240);
+          ctx.font = `900 18px ${FONT}`;
+          const qbPadX = 18;
+          const qbW = ctx.measureText(qBadgeText).width + qbPadX * 2;
+          const qbH = 40;
+          const qbX = borderX + 22;
+          const qbY = borderY + 22;
+          roundRectPath(ctx, qbX, qbY, qbW, qbH, 10);
+          ctx.fillStyle = "rgba(0,0,0,0.85)";
+          ctx.fill();
+          ctx.strokeStyle = GOLD;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = GOLD;
+          ctx.textBaseline = "middle";
+          ctx.fillText(qBadgeText, qbX + qbPadX, qbY + qbH / 2 + 1);
+
+          // 5. Top-right brand logo badge (uses logo.png, with clean Canvas fallback)
+          const logoSize = 68;
+          const lx = borderX + borderW - 22 - logoSize;
+          const ly = borderY + 20;
+          if (logoImg) {
+            ctx.save();
+            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14);
+            ctx.fillStyle = "#000000";
+            ctx.fill();
+            ctx.clip();
+            ctx.drawImage(logoImg, lx, ly, logoSize, logoSize);
+            ctx.restore();
+            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14);
+            ctx.strokeStyle = "rgba(255,215,0,0.55)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          } else {
+            const fbW = 104, fbH = 40;
+            const fx = borderX + borderW - 22 - fbW;
+            roundRectPath(ctx, fx, qbY, fbW, fbH, 10);
+            ctx.fillStyle = "rgba(0,0,0,0.85)";
+            ctx.fill();
+            ctx.strokeStyle = GOLD;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = `900 16px ${FONT}`;
+            ctx.textBaseline = "middle";
+            ctx.fillText("SKY HD", fx + 18, qbY + fbH / 2 + 1);
+          }
+
+          // 6. Bottom-up layout for Telegram-style bordered info pills
+          let cursorY = bottomBorderY - 40;
+
+          // Row 3: JOIN pill (+ optional IMDb pill side-by-side)
+          const joinText = `JOIN : ${CHANNEL_HANDLE}`;
+          const row3H = 42;
+          const row3Top = cursorY - row3H;
+          ctx.font = `800 17px ${FONT}`;
+          const joinW = ctx.measureText(joinText).width + 38;
+
+          if (movie.rating) {
+            const imdbText = `${movie.rating}/10`;
+            const starGap = 22;
+            const imdbW = ctx.measureText(imdbText).width + 30 + starGap;
+            const gap3 = 12;
+            const total3 = imdbW + gap3 + joinW;
+            const startX3 = (W - total3) / 2;
+
+            // IMDb pill
+            drawBorderedPill(ctx, startX3 + imdbW / 2, row3Top, imdbW, row3H, 11, GOLD, "#000000", 2);
+            drawStar(ctx, startX3 + 21, row3Top + row3H / 2, 7.5, 3.5);
+            ctx.fillStyle = GOLD;
+            ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.textBaseline = "middle";
+            ctx.fillText(imdbText, startX3 + 15 + starGap, row3Top + row3H / 2 + 1);
+
+            // JOIN pill
+            const jCx = startX3 + imdbW + gap3 + joinW / 2;
+            drawBorderedPill(ctx, jCx, row3Top, joinW, row3H, 11, GOLD, "#000000", 2);
+            ctx.fillStyle = GOLD;
+            ctx.textAlign = "center";
+            ctx.fillText(joinText, jCx, row3Top + row3H / 2 + 1);
+            ctx.textAlign = "left";
+          } else {
+            drawBorderedPill(ctx, W / 2, row3Top, Math.min(joinW, maxRowW), row3H, 11, GOLD, "#000000", 2);
+            ctx.fillStyle = GOLD;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(joinText, W / 2, row3Top + row3H / 2 + 1);
+            ctx.textAlign = "left";
+          }
+
+          cursorY = row3Top - 14;
+
+          // Row 2: AUDIO & QUALITY bordered pills (side-by-side, auto-scale or stack if long)
+          const audioText = `AUDIO : ${(movie.audio || "TAMIL").toUpperCase()}`;
+          const qualText = `QUALITY : ${(movie.quality || "HQ HD").toUpperCase()}`;
+          const sKeys = movie.seasons && typeof movie.seasons === "object"
+            ? Object.keys(movie.seasons).sort()
+            : [];
+          const rightRow2Text = sKeys.length
+            ? `${sKeys.length === 1 ? sKeys[0] : sKeys[0] + "-" + sKeys[sKeys.length - 1]} • ${(movie.quality || "HD").toUpperCase()}`
+            : qualText;
+
+          let r2Font = 16;
+          const r2Gap = 12;
+          const r2H = 42;
+          const r2PadX = 18;
+          ctx.font = `800 ${r2Font}px ${FONT}`;
+          let aW = ctx.measureText(audioText).width + r2PadX * 2;
+          let qW = ctx.measureText(rightRow2Text).width + r2PadX * 2;
+
+          if (aW + r2Gap + qW > maxRowW) {
+            r2Font = 14;
+            ctx.font = `800 ${r2Font}px ${FONT}`;
+            aW = ctx.measureText(audioText).width + 28;
+            qW = ctx.measureText(rightRow2Text).width + 28;
+          }
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          if (aW + r2Gap + qW <= maxRowW) {
+            const r2Top = cursorY - r2H;
+            const total2 = aW + r2Gap + qW;
+            const sx2 = (W - total2) / 2;
+
+            drawBorderedPill(ctx, sx2 + aW / 2, r2Top, aW, r2H, 10, GOLD, "#000000", 2);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(audioText, sx2 + aW / 2, r2Top + r2H / 2 + 1);
+
+            drawBorderedPill(ctx, sx2 + aW + r2Gap + qW / 2, r2Top, qW, r2H, 10, GOLD, "#000000", 2);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(rightRow2Text, sx2 + aW + r2Gap + qW / 2, r2Top + r2H / 2 + 1);
+
+            cursorY = r2Top - 14;
+          } else {
+            // Stack cleanly on 2 rows when audio list is very long
+            const qTop = cursorY - r2H;
+            const qFit = fitText(ctx, rightRow2Text, maxRowW - 32);
+            const qBoxW = Math.min(maxRowW, ctx.measureText(qFit).width + 34);
+            drawBorderedPill(ctx, W / 2, qTop, qBoxW, r2H, 10, GOLD, "#000000", 2);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(qFit, W / 2, qTop + r2H / 2 + 1);
+
+            const aTop = qTop - 10 - r2H;
+            const aFit = fitText(ctx, audioText, maxRowW - 32);
+            const aBoxW = Math.min(maxRowW, ctx.measureText(aFit).width + 34);
+            drawBorderedPill(ctx, W / 2, aTop, aBoxW, r2H, 10, GOLD, "#000000", 2);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(aFit, W / 2, aTop + r2H / 2 + 1);
+
+            cursorY = aTop - 14;
+          }
+
+          // Row 1: Main Title + Year bordered pill (auto-scales or wraps up to 2 lines)
+          const rawTitle = `${(movie.title || "MOVIE UPDATE").toUpperCase()} (${movie.year || "2026"})`;
+          let tFont = 30;
+          const tPadX = 28;
+          ctx.font = `900 ${tFont}px ${FONT}`;
+          let titleLines = [rawTitle];
+          if (ctx.measureText(rawTitle).width > maxRowW - tPadX * 2) {
+            tFont = 25;
+            ctx.font = `900 ${tFont}px ${FONT}`;
+            if (ctx.measureText(rawTitle).width > maxRowW - tPadX * 2) {
+              titleLines = wrapLines(ctx, rawTitle, maxRowW - tPadX * 2, 2);
+            }
+          }
+          const tLineH = tFont + 8;
+          const maxLineW = Math.max(...titleLines.map(l => ctx.measureText(l).width));
+          const tBoxW = Math.min(maxRowW, Math.max(260, maxLineW + tPadX * 2));
+          const tBoxH = titleLines.length * tLineH + 20;
+          const tTop = cursorY - tBoxH;
+
+          drawBorderedPill(ctx, W / 2, tTop, tBoxW, tBoxH, 14, GOLD, "#000000", 2.4);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = `900 ${tFont}px ${FONT}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const firstLineCenterY = tTop + (tBoxH - (titleLines.length - 1) * tLineH) / 2 + 1;
+          titleLines.forEach((line, idx) => {
+            ctx.fillText(line, W / 2, firstLineCenterY + idx * tLineH);
+          });
+          ctx.textAlign = "left";
+
+          ctx.restore();
+
+          // 7. Outer rounded bright gold frame border
+          roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR);
+          ctx.strokeStyle = GOLD;
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          // 8. Break bottom border line with centered "SKY HD LINKZ"
+          const brandLeft = "SKY HD ";
+          const brandRight = "LINKZ";
+          ctx.font = `900 31px ${FONT}`;
+          ctx.textBaseline = "middle";
+          const leftW = ctx.measureText(brandLeft).width;
+          const rightW = ctx.measureText(brandRight).width;
+          const totalBrandW = leftW + rightW;
+          const gapPad = 20;
+
+          ctx.fillStyle = "#000000";
+          ctx.fillRect((W - totalBrandW) / 2 - gapPad, bottomBorderY - 22, totalBrandW + gapPad * 2, 44);
+
+          const bx = (W - totalBrandW) / 2;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(brandLeft, bx, bottomBorderY + 1);
+          ctx.fillStyle = GOLD;
+          ctx.fillText(brandRight, bx + leftW, bottomBorderY + 1);
+
+          URL.revokeObjectURL(objectUrl);
+          canvas.toBlob((out) => resolve(out || blob), "image/jpeg", 0.92);
+        } catch {
+          URL.revokeObjectURL(objectUrl);
+          resolve(blob);
+        }
       };
-      badge("OUT NOW", 24, 24, "#facc15", "#000000");
-      const qText = (movie.quality || "HQ HD").toUpperCase();
-      ctx.font = "900 22px system-ui, sans-serif";
-      const qW = ctx.measureText(qText).width + 32;
-      badge(qText, W - qW - 24, 24, "#38bdf8", "#041016");
 
-      // 3. Bottom pure black gradient strip
-      const gradH = Math.max(210, H * 0.24);
-      const grad = ctx.createLinearGradient(0, H - gradH, 0, H);
-      grad.addColorStop(0, "rgba(0,0,0,0)");
-      grad.addColorStop(0.45, "rgba(0,0,0,0.82)");
-      grad.addColorStop(1, "rgba(0,0,0,0.98)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, H - gradH, W, gradH);
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(blob);
+      };
 
-      // 4. Movie Title & Meta
-      const titleText = `${(movie.title || "").toUpperCase()} (${movie.year || "2026"})`;
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 32px system-ui, sans-serif";
-      ctx.fillText(titleText.length > 30 ? titleText.slice(0, 28) + "…" : titleText, 28, H - 92);
-
-      const meta = [
-        movie.rating ? `⭐ ${movie.rating}` : "",
-        movie.audio || "Tamil",
-        movie.quality || "HQ HD"
-      ].filter(Boolean).join("  •  ");
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "700 22px system-ui, sans-serif";
-      ctx.fillText(meta, 28, H - 58);
-
-      // 5. Gold divider & SKY HD MOVIEZ brand footer
-      ctx.strokeStyle = "rgba(250,204,21,0.5)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(28, H - 42);
-      ctx.lineTo(W - 28, H - 42);
-      ctx.stroke();
-
-      ctx.fillStyle = "#facc15";
-      ctx.font = "900 22px system-ui, sans-serif";
-      ctx.fillText("SKY HD LINKZ", 28, H - 15);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 18px system-ui, sans-serif";
-      const handle = "@sky_hd_linkz";
-      ctx.fillText(handle, W - ctx.measureText(handle).width - 28, H - 16);
-
-      URL.revokeObjectURL(objectUrl);
-      canvas.toBlob((out) => resolve(out || blob), "image/jpeg", 0.92);
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(objectUrl);
-      resolve(blob);
-    };
-    img.src = objectUrl;
-  });
-}
-
+      img.src = objectUrl;
+    });
+  }
 
   init();
 </script>

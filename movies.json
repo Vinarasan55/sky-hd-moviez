@@ -3,8 +3,8 @@
     "id": "811625",
     "title": "Adhure Hum Adhure Tum",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
-    "quality": "HQ HD",
+    "audio": "Tamil + Telugu + Hindi + English",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "",
     "overview": "Former cricket star Raghav Dhawan scrambles to reclaim his life and estranged wife, only to find her dating the captain of the team he coaches.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "493.0MB": "https://filetolink.omgxserver1.workers.dev/watch/39868",
-      "1.3GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39867"
+      "1.3GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39867",
+      "3.4GB": "https://filetolink.omgxserver2.workers.dev/watch/39871"
     },
     "shortLinks": {
       "493.0MB": "https://vplink.in/lpzXs",
-      "1.3GB": "https://vplink.in/T9x0P"
+      "1.3GB": "https://vplink.in/T9x0P",
+      "3.4GB": "https://vplink.in/dmWib"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "shortUrl": "https://vplink.in/T9x0P"
       },
       {
+        "msgId": 446,
+        "size": "3.4GB",
+        "cleanName": "- Adhure Hum Adhure Tum (2026) HQ HDRip - 1080p - x264 - [Tam + Tel + Hin + Eng] - (DD+5 1 - 640Kbps) - 3 3GB - ESub",
+        "shortUrl": "https://vplink.in/dmWib"
+      },
+      {
         "msgId": 445,
         "size": "493.0MB",
         "cleanName": "- Adhure Hum Adhure Tum (2026) HQ HDRip - x264 - [Tam + Tel + Hin] - AAC - 500MB - ESub",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 267,
-    "updatedAt": 1798133816873,
+    "updatedAt": 1798133827134,
     "mainPostId": 82
   },
   {

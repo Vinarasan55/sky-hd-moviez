@@ -375,6 +375,7 @@ html, body {
   let movies = [];
   let settings = {
     verifyEnabled: true,
+    directEnabled: true,
     verifyUrl: "",
     howto: "",
     telegram: "https://t.me/sky_hd_moviez",
@@ -388,6 +389,12 @@ html, body {
   function openExternal(url) {
     if (!url) return;
     window.open(url, "_blank", "noopener,noreferrer");
+  }
+  function getDownloadUrl(rawUrl, movieId) {
+    if (settings.directEnabled === false) {
+      return `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(movieId)}`;
+    }
+    return rawUrl;
   }
   function todayIST() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
@@ -434,8 +441,8 @@ html, body {
   async function init() {
     try {
       const [mRes, sRes] = await Promise.all([
-        fetch("movies.json?v=" + Date.now()),
-        fetch("settings.json?v=" + Date.now()).catch(() => null)
+        fetch("movies.json?v=" + Date.now(), { cache: "no-store" }),
+        fetch("settings.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null)
       ]);
       movies = await mRes.json();
       if (sRes && sRes.ok) settings = { ...settings, ...(await sRes.json()) };
@@ -644,9 +651,13 @@ html, body {
     const vb = document.getElementById("verifyBox");
     vb.className = "verify-box" + (verified ? " ok" : "");
     document.getElementById("mHint").textContent = settings.verifyEnabled === false
-      ? "Direct downloads unlocked!"
+      ? (settings.directEnabled === false
+          ? "Direct links paused • Buttons open Telegram Bot"
+          : "Direct downloads unlocked!")
       : verified
-      ? "Verified for today • Resets 12:00 AM IST"
+      ? (settings.directEnabled === false
+          ? "Verified • Links open via Telegram Bot"
+          : "Verified for today • Resets 12:00 AM IST")
       : "Verify once/day • Unlocks all movies & Telegram files";
 
     const area = document.getElementById("actionArea");
@@ -688,7 +699,7 @@ html, body {
               const b = document.createElement("button");
               b.className = "ep-btn";
               b.textContent = size;
-              b.onclick = () => openExternal(url);
+              b.onclick = () => openExternal(getDownloadUrl(url, m.id));
               row.appendChild(b);
             }
             card.appendChild(t);
@@ -719,7 +730,7 @@ html, body {
             const b = document.createElement("button");
             b.className = "btn-full btn-accent";
             b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${size}`;
-            b.onclick = () => openExternal(url);
+            b.onclick = () => openExternal(getDownloadUrl(url, m.id));
             lg.appendChild(b);
           }
           area.appendChild(lg);

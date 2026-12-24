@@ -1,46 +1,46 @@
 [
   {
     "id": "015469",
-    "title": "G.O.A.T.",
+    "title": "G.O.A.T",
     "year": "2026",
     "audio": "Tamil",
     "quality": "Proper HD",
-    "category": "Web Series",
+    "category": "Tamil",
     "rating": "7.0",
-    "overview": "In a world of endless videos, this goat is searching for the greatest of all time! Full of trick-shots, special effects, and much more!",
+    "overview": "A small-time goon and his friends agree to stage a fake kidnapping for a bride-to-be in exchange for ransom money, but their plan backfires when their hostage proves more dominant than expected.",
     "cast": [
       {
-        "name": "Jake Paul",
-        "character": "Self",
-        "photo": "https://image.tmdb.org/t/p/w185/uyftSnnDhEJ0F7cFJH3a3D3H2dS.jpg"
+        "name": "Sudigali Sudheer",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/wF8pCBKXw8sihXJvaApsTglPzgu.jpg"
       },
       {
-        "name": "Dan Bilzerian",
-        "character": "Self",
-        "photo": "https://image.tmdb.org/t/p/w185/9UKqkVEVMaNa6RpfFKeoeuQILxw.jpg"
+        "name": "Divyabharathi",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/bjWI22YXVTRuqTwRlSUbvLazGvD.jpg"
       },
       {
-        "name": "Patrick Bet-David",
-        "character": "Self",
-        "photo": ""
+        "name": "Rajendran",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/jgIYDgHQVg1ZPbpK1P2r51W3G7M.jpg"
       },
       {
-        "name": "Josh King ‘JetSet’ Madrid",
-        "character": "Self",
-        "photo": "https://image.tmdb.org/t/p/w185/oz4So5C2oZvVss0C3Eb72QNZ9g3.jpg"
+        "name": "Ajay Ghosh",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/bvexSjSRhZM8ke753Sq1oZf5pxY.jpg"
       },
       {
-        "name": "Bedros Keuilian",
-        "character": "Self",
-        "photo": ""
+        "name": "Chammak Chandra",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/xEtdW0GJozV3rIi2ZLJo4na7piE.jpg"
       },
       {
-        "name": "Trevor Wallace",
-        "character": "Self",
-        "photo": "https://image.tmdb.org/t/p/w185/mAsSyI1Y64I4CTiOYjGPDy6PvDB.jpg"
+        "name": "Brahmaji",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/xDTE7POq1bkyjLINxdy7rW4wQlg.jpg"
       }
     ],
-    "poster": "https://image.tmdb.org/t/p/w500/cm7KvK6idNq95w3nrsyYmFN4RIC.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/egWyJwnff55sNXqKWciqs0z0hQI.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -106,9 +106,10 @@
         "shortUrl": "https://vplink.in/QBqH9y"
       }
     ],
-    "channelPostId": 322,
-    "updatedAt": 1798105056654,
-    "mainPostId": 72
+    "channelPostId": 265,
+    "updatedAt": 1798105319771,
+    "mainPostId": 72,
+    "imdbId": "tt27730178"
   },
   {
     "id": "845095",

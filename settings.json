@@ -7,5 +7,8 @@
   "whatsappRequestGroup": "https://chat.whatsapp.com/LMs9tEQfGfT683ZbeAPX4h",
   "whatsapp": "https://chat.whatsapp.com/GEBXELXFCwSJjacu3lhjeK",
   "directEnabled": true,
-  "deadDomains": []
+  "deadDomains": [],
+  "dbApiUrl": "https://basic-roseann-satheeshvin-4900bf11.koyeb.app",
+  "dbBotUsername": "File_StoreXZ_Bot"
+  
 }

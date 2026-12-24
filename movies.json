@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "280.87MB": "https://filetolink.omgxserver4.workers.dev/watch/39631"
+      "280.87MB": "https://filetolink.omgxserver4.workers.dev/watch/39631",
+      "439.27MB": "https://filetolink.omgxserver3.workers.dev/watch/39632"
     },
     "shortLinks": {
-      "280.87MB": "https://vplink.in/BGsMEo"
+      "280.87MB": "https://vplink.in/BGsMEo",
+      "439.27MB": "https://vplink.in/ZNbyt"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,10 +58,16 @@
         "size": "280.87MB",
         "cleanName": "- G O A T (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
         "shortUrl": "https://vplink.in/BGsMEo"
+      },
+      {
+        "msgId": 415,
+        "size": "439.27MB",
+        "cleanName": "- G O A T (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/ZNbyt"
       }
     ],
     "channelPostId": 322,
-    "updatedAt": 1798105015469,
+    "updatedAt": 1798105023246,
     "mainPostId": 72
   },
   {

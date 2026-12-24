@@ -39,10 +39,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "439.92MB": "https://filetolink.omgxserver4.workers.dev/watch/39654"
+      "439.92MB": "https://filetolink.omgxserver4.workers.dev/watch/39654",
+      "927.88MB": "https://filetolink.omgxserver2.workers.dev/watch/39655"
     },
     "shortLinks": {
-      "439.92MB": "https://vplink.in/ZQVW0"
+      "439.92MB": "https://vplink.in/ZQVW0",
+      "927.88MB": "https://vplink.in/9alC1"
     },
     "seasons": {},
     "fileMsgs": [
@@ -51,10 +53,16 @@
         "size": "439.92MB",
         "cleanName": "- Chitukurinji (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
         "shortUrl": "https://vplink.in/ZQVW0"
+      },
+      {
+        "msgId": 427,
+        "size": "927.88MB",
+        "cleanName": "- Chitukurinji (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 900MB - ESub",
+        "shortUrl": "https://vplink.in/9alC1"
       }
     ],
     "channelPostId": 264,
-    "updatedAt": 1798106199849,
+    "updatedAt": 1798106203791,
     "mainPostId": 78
   },
   {

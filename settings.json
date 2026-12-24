@@ -7,7 +7,5 @@
   "whatsappRequestGroup": "https://chat.whatsapp.com/LMs9tEQfGfT683ZbeAPX4h",
   "whatsapp": "https://chat.whatsapp.com/GEBXELXFCwSJjacu3lhjeK",
   "directEnabled": true,
-  "deadDomains": [
-    "omgxserver3.workers.dev"
-  ]
+  "deadDomains": []
 }

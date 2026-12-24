@@ -8,6 +8,7 @@
   "whatsapp": "https://chat.whatsapp.com/GEBXELXFCwSJjacu3lhjeK",
   "directEnabled": true,
   "deadDomains": [
-    "omgxserver3.workers.dev"
+    "omgxserver3.workers.dev",
+    "filetolink.omgxserver3.workers.dev"
   ]
 }

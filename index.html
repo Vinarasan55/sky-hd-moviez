@@ -20,6 +20,7 @@
       --muted: #94a3b8;
       --tg: #229ed9;
       --wa: #25d366;
+      --gold: #facc15;
     }
     * {
       box-sizing: border-box; margin: 0; padding: 0;
@@ -35,7 +36,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
     html, body {
       width: 100%;
@@ -91,12 +92,12 @@
     /* Content Sections */
     .container { max-width: 1100px; margin: 0 auto; padding: 12px 12px 0; }
     .section { margin-bottom: 22px; }
-    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
     .sec-title {
       font-size: 0.98rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
       background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .sec-more { font-size: 0.78rem; color: var(--sky); font-weight: 700; cursor: pointer; text-transform: uppercase; }
+    .sec-more { font-size: 0.78rem; color: var(--sky); font-weight: 700; cursor: pointer; text-transform: uppercase; white-space: nowrap; }
 
     /* Horizontal Scroll Row (Home View) */
     .row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -130,6 +131,193 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .c-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Database Search Card & Stats */
+    .db-card {
+      background: linear-gradient(145deg, rgba(15, 22, 32, 0.98), rgba(11, 17, 26, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .db-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .db-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .db-ico {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex; align-items: center; justify-content: center; color: var(--sky);
+    }
+    .db-heading { font-size: 0.92rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; }
+    .db-sub { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+    .db-pill {
+      font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
+      padding: 4px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(0, 224, 138, 0.14); color: var(--accent); border: 1px solid rgba(0, 224, 138, 0.38);
+    }
+    .db-pill.bot-mode {
+      background: rgba(56, 189, 248, 0.14); color: var(--sky); border-color: rgba(56, 189, 248, 0.38);
+    }
+    .pulse-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+      animation: dotPulse 1.8s infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 11px;
+    }
+    .stat-tile {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 6px; text-align: center; min-width: 0;
+    }
+    .stat-val {
+      font-size: 0.94rem; font-weight: 900; color: #fff; letter-spacing: 0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.sky { color: var(--sky); }
+    .stat-val.gold { color: var(--gold); }
+    .stat-lbl {
+      font-size: 0.62rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.3px; margin-top: 3px;
+    }
+
+    .storage-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px;
+    }
+    .storage-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; font-weight: 800; color: #e2e8f0; margin-bottom: 7px;
+    }
+    .storage-pct { color: var(--accent); font-weight: 900; }
+    .storage-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 7px;
+    }
+    .storage-fill {
+      height: 100%; border-radius: 999px; background: var(--grad);
+      transition: width 0.5s ease;
+    }
+    .storage-fill.warn { background: linear-gradient(90deg, #facc15, #f97316); }
+    .storage-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.68rem; color: var(--muted); font-weight: 700;
+    }
+    .storage-meta strong { color: #f8fafc; }
+
+    /* Dedicated In-Page Database Search Input */
+    .db-search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-radius: 14px; padding: 6px 10px 6px 14px; margin-bottom: 12px;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.12);
+    }
+    .db-search-box svg { color: var(--sky); flex-shrink: 0; }
+    .db-search-box input {
+      flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+      color: #fff; font-size: 0.92rem; padding: 7px 0;
+    }
+    .db-clear-btn {
+      width: 24px; height: 24px; border-radius: 50%; border: none;
+      background: var(--surface-2); color: var(--muted); cursor: pointer;
+      display: none; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 0.9rem; font-weight: 900;
+    }
+    .db-go-btn {
+      background: var(--grad); color: #041016; border: none; border-radius: 10px;
+      padding: 8px 13px; font-weight: 900; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Quick Tags */
+    .quick-tags { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px; }
+    .quick-tags::-webkit-scrollbar { display: none; }
+    .q-chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0;
+      border-radius: 999px; padding: 6px 13px; font-size: 0.72rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .q-chip:active { background: var(--grad); color: #041016; border-color: transparent; }
+
+    /* Line-by-Line Progress Loader & Staggered Results */
+    .db-loader-bar {
+      width: 100%; height: 3px; border-radius: 999px; overflow: hidden;
+      background: rgba(56, 189, 248, 0.14); margin-bottom: 10px; position: relative;
+    }
+    .db-loader-bar::after {
+      content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+      border-radius: 999px; background: var(--grad);
+      animation: barSlide 1.1s infinite ease-in-out;
+    }
+    @keyframes barSlide {
+      0% { left: -40%; }
+      100% { left: 100%; }
+    }
+
+    .db-list { display: flex; flex-direction: column; gap: 8px; }
+    .db-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--sky);
+      border-radius: 12px; padding: 11px 12px; cursor: pointer;
+      opacity: 0; transform: translateY(10px);
+      animation: lineReveal 0.28s ease forwards;
+    }
+    @keyframes lineReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .db-item:active { background: var(--surface-2); border-color: rgba(56, 189, 248, 0.45); }
+    .db-item-main { flex: 1; min-width: 0; }
+    .db-item-title {
+      font-size: 0.82rem; font-weight: 800; color: #f8fafc; line-height: 1.3;
+      word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .db-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .db-badge {
+      font-size: 0.62rem; font-weight: 900; padding: 2px 7px; border-radius: 5px;
+      text-transform: uppercase; letter-spacing: 0.3px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .db-badge.size { background: rgba(0, 224, 138, 0.14); color: var(--accent); border-color: rgba(0, 224, 138, 0.35); }
+    .db-badge.qual { background: rgba(56, 189, 248, 0.14); color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
+    .db-badge.lang { background: rgba(250, 204, 21, 0.12); color: var(--gold); border-color: rgba(250, 204, 21, 0.35); }
+    .db-go {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(34, 158, 217, 0.16); color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .db-skel-line {
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      opacity: 0; animation: lineReveal 0.25s ease forwards;
+    }
+    .skel-bar {
+      height: 11px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--surface-2) 25%, #1f2d40 50%, var(--surface-2) 75%);
+      background-size: 200% 100%; animation: skelShimmer 1.2s infinite linear;
+    }
+    .skel-bar.short { width: 48%; height: 9px; }
+    @keyframes skelShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .db-note {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 12px;
+      padding: 16px 14px; text-align: center; color: var(--muted); font-size: 0.8rem; line-height: 1.45;
+    }
+    .db-note strong { color: #e2e8f0; }
 
     /* Modals */
     .modal-bg {
@@ -220,7 +408,7 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Fixed Bottom Bar */
+    /* Fixed Bottom Bar — Center Floating Database Search Button */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -229,26 +417,39 @@
       z-index: 40;
       background: #0b111a;
       border-top: 1px solid rgba(56,189,248,0.15);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      padding: 8px 4px calc(10px + env(safe-area-inset-bottom));
     }
     .nav-item {
       background: none; border: none; color: var(--muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; min-width: 58px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; width: 100%;
     }
     .nav-item.active { color: var(--accent); }
-    .nav-join-btn {
-      width: 46px; height: 46px; border-radius: 50%; background: var(--grad); color: #041016;
-      border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
-      margin-top: -16px; box-shadow: 0 4px 18px rgba(56,189,248,0.35);
+    .nav-search-btn {
+      background: none; border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; color: var(--muted);
+      width: 100%;
+    }
+    .nav-search-circle {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--grad); color: #041016;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: -22px; box-shadow: 0 4px 18px rgba(56,189,248,0.38);
+      border: 2px solid #0b111a; transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .nav-search-btn:active .nav-search-circle { transform: scale(0.94); }
+    .nav-search-btn.active { color: var(--accent); }
+    .nav-search-btn.active .nav-search-circle {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 224, 138, 0.35), 0 6px 22px rgba(56, 189, 248, 0.45);
     }
 
-    .empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 0.9rem; }
+    .empty { text-align: center; color: var(--muted); padding: 34px 16px; font-size: 0.9rem; }
     .toast {
-      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
       background: var(--grad); color: #041016; padding: 8px 16px; border-radius: 999px;
       font-weight: 900; font-size: 0.8rem; display: none; z-index: 70;
     }
@@ -263,7 +464,7 @@
     </div>
     <div class="search-pill" style="flex: 1; min-width: 0; position: relative; z-index: 1; margin: 0;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-      <input id="searchInput" type="text" placeholder="Search movies, series, year..." style="min-width: 0;" />
+      <input id="searchInput" type="text" placeholder="Search movies, series, database..." style="min-width: 0;" />
       <button id="searchBtn">Search</button>
     </div>
   </div>
@@ -346,8 +547,11 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
     Series
   </button>
-  <button class="nav-join-btn" id="navJoin" aria-label="Join Channels">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  <button class="nav-search-btn" id="navDbSearch" aria-label="Database Search">
+    <span class="nav-search-circle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></svg>
+    </span>
+    Search
   </button>
   <button class="nav-item" id="navSaved">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -364,6 +568,19 @@
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
   const CHANNEL_HANDLE = "@SKY_HD_MOVIEZ";
+
+  // === Database Search Bot Config (edit here OR set in settings.json) ===
+  const DB_API_URL = "";        // e.g. "https://your-bot.koyeb.app" (empty = Telegram Bot redirect mode)
+  const DB_BOT_USERNAME = "";   // e.g. "YourAutoFilterBot" (without @)
+  const DB_GROUP_URL = "";      // e.g. "https://telegram.me/YourFilterGroup"
+
+  let dbStats = {
+    files: 410308,
+    users: 1839,
+    groups: 29,
+    usedMB: 207.98,
+    freeMB: 304.02
+  };
 
   // Anti-copy / right-click / devtools shortcuts block
   document.addEventListener("contextmenu", e => e.preventDefault());
@@ -385,18 +602,100 @@
     howto: "",
     telegram: "https://telegram.me/sky_hd_moviez",
     telegramGroup: "",
-    whatsapp: ""
+    whatsapp: "",
+    dbApiUrl: "",
+    dbBotUsername: "",
+    dbGroupUrl: "",
+    dbStats: null,
+    // backward compatibility keys
+    archiveApiUrl: "",
+    archiveBotUsername: "",
+    archiveGroupUrl: "",
+    archiveStats: null
   };
   let activeCat = "All";
   let showSaved = false;
+  let showDbSearch = false;
   let currentMovie = null;
 
+  let dbDebounceTimer = null;
+  let dbAbortCtrl = null;
+  let dbReqSeq = 0;
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
   function toTelegramMe(url) {
     return String(url || "").replace(/^https?:\/\/(?:www\.)?t\.me\//i, "https://telegram.me/");
   }
   function openExternal(url) {
     if (!url) return;
     window.open(toTelegramMe(url), "_blank", "noopener,noreferrer");
+  }
+  function formatIndianNumber(n) {
+    const num = Number(n);
+    return Number.isFinite(num) ? num.toLocaleString("en-IN") : String(n || "0");
+  }
+  function formatBytes(bytes) {
+    const b = Number(bytes);
+    if (!Number.isFinite(b) || b <= 0) return "";
+    const gb = b / (1024 * 1024 * 1024);
+    if (gb >= 1) return `${gb.toFixed(2)} GB`;
+    const mb = b / (1024 * 1024);
+    return `${mb.toFixed(1)} MB`;
+  }
+  function getDbApiBase() {
+    return String(settings.dbApiUrl || settings.archiveApiUrl || DB_API_URL || "").trim().replace(/\/+$/, "");
+  }
+  function getDbBotUsername() {
+    return String(settings.dbBotUsername || settings.archiveBotUsername || DB_BOT_USERNAME || "").trim().replace(/^@/, "");
+  }
+  function getDbFallbackTarget() {
+    const botUser = getDbBotUsername();
+    if (botUser) return { url: `https://telegram.me/${botUser}`, label: "Open Database Bot" };
+    const grp = settings.dbGroupUrl || settings.archiveGroupUrl || DB_GROUP_URL || settings.telegramGroup;
+    if (grp) return { url: toTelegramMe(grp), label: "Search in Telegram Group" };
+    return { url: toTelegramMe(settings.telegram || `https://telegram.me/${BOT_USERNAME}`), label: "Open Telegram Channel" };
+  }
+  function cleanDbFilename(raw) {
+    return String(raw || "")
+      .replace(/@[A-Za-z0-9_]+/g, "")
+      .replace(/\.(mkv|mp4|avi|mov|webm)$/i, "")
+      .replace(/[._]+/g, " ")
+      .replace(/[\[\]()]+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+  function parseDbTags(rawName) {
+    const s = String(rawName || "");
+    const qual = [];
+    if (/\b(2160p|4k|uhd)\b/i.test(s)) qual.push("4K");
+    else if (/\b1080p\b/i.test(s)) qual.push("1080p");
+    else if (/\b720p\b/i.test(s)) qual.push("720p");
+    else if (/\b480p\b/i.test(s)) qual.push("480p");
+    if (/\bweb[- .]?dl\b/i.test(s)) qual.push("WEB-DL");
+    else if (/\bbluray|brrip\b/i.test(s)) qual.push("BluRay");
+    else if (/\bhdrip\b/i.test(s)) qual.push("HDRip");
+    else if (/\bhdts|cam|hq\s*rip\b/i.test(s)) qual.push("Theatre");
+
+    const langs = [];
+    const langMap = [
+      ["TAM", /\b(tamil|tam)\b/i],
+      ["TEL", /\b(telugu|tel)\b/i],
+      ["HIN", /\b(hindi|hin)\b/i],
+      ["ENG", /\b(english|eng)\b/i],
+      ["MAL", /\b(malayalam|mal)\b/i],
+      ["KAN", /\b(kannada|kan)\b/i]
+    ];
+    for (const [code, re] of langMap) {
+      if (re.test(s)) langs.push(code);
+    }
+    return {
+      quality: qual.slice(0, 2).join(" • "),
+      audio: langs.slice(0, 4).join("+")
+    };
   }
   function extractHostname(raw) {
     const s = String(raw || "").trim().replace(/\/+$/, "");
@@ -487,7 +786,13 @@
         fetch("settings.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null)
       ]);
       movies = await mRes.json();
-      if (sRes && sRes.ok) settings = { ...settings, ...(await sRes.json()) };
+      if (sRes && sRes.ok) {
+        settings = { ...settings, ...(await sRes.json()) };
+        const loadedStats = settings.dbStats || settings.archiveStats;
+        if (loadedStats && typeof loadedStats === "object") {
+          dbStats = { ...dbStats, ...loadedStats };
+        }
+      }
     } catch { movies = []; }
 
     const params = new URLSearchParams(location.search);
@@ -505,12 +810,106 @@
 
     buildJoinPopup();
     render();
+    fetchLiveDbStats();
 
     const mid = params.get("movie");
     if (mid) {
       const found = movies.find(m => String(m.id) === String(mid));
       if (found) openModal(found);
     }
+  }
+
+  async function fetchLiveDbStats() {
+    const apiBase = getDbApiBase();
+    if (!apiBase) return;
+    try {
+      const res = await fetch(`${apiBase}/api/stats`, { cache: "no-store" });
+      if (!res.ok) return;
+      const d = await res.json();
+      const files = Number(d.total_files ?? d.files);
+      const users = Number(d.total_users ?? d.users);
+      const groups = Number(d.total_groups ?? d.groups);
+      const usedMB = Number(d.used_mb ?? d.usedMB);
+      const freeMB = Number(d.free_mb ?? d.freeMB);
+      if (Number.isFinite(files) && files > 0) dbStats.files = files;
+      if (Number.isFinite(users) && users >= 0) dbStats.users = users;
+      if (Number.isFinite(groups) && groups >= 0) dbStats.groups = groups;
+      if (Number.isFinite(usedMB) && usedMB >= 0) dbStats.usedMB = usedMB;
+      if (Number.isFinite(freeMB) && freeMB >= 0) dbStats.freeMB = freeMB;
+      document.querySelectorAll(".db-stats-slot").forEach(slot => {
+        const isCompact = slot.dataset.compact === "1";
+        slot.innerHTML = "";
+        slot.appendChild(createDbStatsCard(isCompact));
+      });
+    } catch {}
+  }
+
+  function createDbStatsCard(compact = false) {
+    const used = Number(dbStats.usedMB) || 0;
+    const free = Number(dbStats.freeMB) || 0;
+    const total = used + free > 0 ? used + free : 512;
+    const pct = Math.min(100, Math.max(0, (used / total) * 100));
+    const apiLive = Boolean(getDbApiBase());
+
+    const card = document.createElement("div");
+    card.className = "db-card";
+    card.innerHTML = `
+      <div class="db-top">
+        <div class="db-brand">
+          <div class="db-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="db-heading">Database Search 🔍</div>
+            <div class="db-sub">${apiLive ? "Live MongoDB • Fast Telegram Delivery" : "Indexed Files • Instant Telegram Bot"}</div>
+          </div>
+        </div>
+        <span class="db-pill ${apiLive ? "" : "bot-mode"}">
+          <span class="pulse-dot"></span>${apiLive ? "Live DB" : "Bot Mode"}
+        </span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-val accent">${formatIndianNumber(dbStats.files)}</div>
+          <div class="stat-lbl">Total Files</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val sky">${formatIndianNumber(dbStats.users)}</div>
+          <div class="stat-lbl">Total Users</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val gold">${formatIndianNumber(dbStats.groups)}</div>
+          <div class="stat-lbl">Total Groups</div>
+        </div>
+      </div>
+
+      <div class="storage-box">
+        <div class="storage-head">
+          <span>Database Storage (${total.toFixed(0)} MB)</span>
+          <span class="storage-pct">${pct.toFixed(1)}% used</span>
+        </div>
+        <div class="storage-track">
+          <div class="storage-fill ${pct > 85 ? "warn" : ""}" style="width:${pct.toFixed(1)}%;"></div>
+        </div>
+        <div class="storage-meta">
+          <span>Used: <strong>${used.toFixed(2)} MB</strong></span>
+          <span>Free: <strong>${free.toFixed(2)} MB</strong></span>
+        </div>
+      </div>
+    `;
+
+    if (compact) {
+      const btn = document.createElement("button");
+      btn.className = "btn-full btn-accent";
+      btn.style.marginTop = "12px";
+      btn.style.marginBottom = "0";
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Open Database Search`;
+      btn.onclick = openDbSearchPage;
+      card.appendChild(btn);
+    }
+
+    return card;
   }
 
   function buildJoinPopup() {
@@ -563,35 +962,141 @@
   function makeCard(m) {
     const c = document.createElement("div");
     c.className = "card";
-    const ratingBadge = m.rating ? `<div class="r-tag">⭐ ${m.rating}</div>` : "";
+    const ratingBadge = m.rating ? `<div class="r-tag">⭐ ${escapeHtml(m.rating)}</div>` : "";
     c.innerHTML = `
       <div class="poster-wrap">
-        <img loading="lazy" src="${m.poster || ""}" alt="${m.title || ""}" />
-        <div class="q-tag">${m.quality || "HD"}</div>
+        <img loading="lazy" src="${escapeHtml(m.poster || "")}" alt="${escapeHtml(m.title || "")}" />
+        <div class="q-tag">${escapeHtml(m.quality || "HD")}</div>
         ${ratingBadge}
       </div>
-      <div class="c-title">${m.title || ""}</div>
-      <div class="c-sub">${m.year || ""} • ${m.audio || "Tamil"}</div>
+      <div class="c-title">${escapeHtml(m.title || "")}</div>
+      <div class="c-sub">${escapeHtml(m.year || "")} • ${escapeHtml(m.audio || "Tamil")}</div>
     `;
     c.onclick = () => openModal(m);
     return c;
   }
 
+  function openDbSearchPage() {
+    showSaved = false;
+    showDbSearch = true;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    setNav("navDbSearch");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => {
+      const inp = document.getElementById("dbSearchInput");
+      if (inp && !inp.value) inp.focus({ preventScroll: true });
+    }, 120);
+  }
+
+  function syncSearchInputs(value, sourceId) {
+    const topInp = document.getElementById("searchInput");
+    const dbInp = document.getElementById("dbSearchInput");
+    if (sourceId !== "searchInput" && topInp) topInp.value = value;
+    if (sourceId !== "dbSearchInput" && dbInp) dbInp.value = value;
+    const clearBtn = document.getElementById("dbClearBtn");
+    if (clearBtn) clearBtn.style.display = value.trim() ? "flex" : "none";
+  }
+
   function render() {
     const main = document.getElementById("mainArea");
-    main.innerHTML = "";
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const q = document.getElementById("searchInput").value.trim();
+    const qLower = q.toLowerCase();
 
     if (showSaved) {
+      main.innerHTML = "";
       const saved = getMyList();
       const list = movies.filter(m => saved.includes(String(m.id)));
       renderGridSection(main, "Saved Movies", list, "No saved movies yet.");
       return;
     }
 
-    if (q) {
-      const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(q));
-      renderGridSection(main, `Results for "${q}"`, list, "No matching movies found.");
+    if (showDbSearch) {
+      let dbResWrap = document.getElementById("dbResultsWrap");
+      if (!dbResWrap) {
+        main.innerHTML = "";
+
+        const statsSlot = document.createElement("div");
+        statsSlot.className = "db-stats-slot";
+        statsSlot.dataset.compact = "0";
+        statsSlot.appendChild(createDbStatsCard(false));
+        main.appendChild(statsSlot);
+
+        const sBox = document.createElement("div");
+        sBox.className = "db-search-box";
+        sBox.innerHTML = `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="dbSearchInput" type="text" placeholder="Type movie or series name..." value="${escapeHtml(q)}" autocomplete="off" />
+          <button type="button" class="db-clear-btn" id="dbClearBtn" aria-label="Clear" style="display:${q ? "flex" : "none"};">×</button>
+          <button type="button" class="db-go-btn" id="dbGoBtn">Search</button>
+        `;
+        main.appendChild(sBox);
+
+        const dbInp = sBox.querySelector("#dbSearchInput");
+        const dbClear = sBox.querySelector("#dbClearBtn");
+        const dbGo = sBox.querySelector("#dbGoBtn");
+        dbInp.oninput = () => {
+          syncSearchInputs(dbInp.value, "dbSearchInput");
+          updateDbResults(dbInp.value);
+        };
+        dbInp.onkeydown = e => {
+          if (e.key === "Enter") {
+            dbInp.blur();
+            updateDbResults(dbInp.value, true);
+          }
+        };
+        dbClear.onclick = () => {
+          syncSearchInputs("", "");
+          updateDbResults("");
+          dbInp.focus();
+        };
+        dbGo.onclick = () => updateDbResults(dbInp.value, true);
+
+        const tagsRow = document.createElement("div");
+        tagsRow.className = "quick-tags";
+        ["2026", "2025", "1080p", "720p", "4K", "Tamil", "Dual Audio"].forEach(tag => {
+          const btn = document.createElement("button");
+          btn.className = "q-chip";
+          btn.textContent = tag;
+          btn.onclick = () => {
+            syncSearchInputs(tag, "");
+            updateDbResults(tag, true);
+          };
+          tagsRow.appendChild(btn);
+        });
+        main.appendChild(tagsRow);
+
+        const sec = document.createElement("section");
+        sec.className = "section";
+        sec.innerHTML = `<div class="sec-head"><div class="sec-title">Database Results</div><div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div></div>`;
+        dbResWrap = document.createElement("div");
+        dbResWrap.id = "dbResultsWrap";
+        sec.appendChild(dbResWrap);
+        main.appendChild(sec);
+      }
+      updateDbResults(q);
+      return;
+    }
+
+    main.innerHTML = "";
+
+    if (qLower) {
+      const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(qLower));
+      renderGridSection(main, `Results for "${q}"`, list, "No matching movies in latest catalog.");
+
+      const dbSec = document.createElement("section");
+      dbSec.className = "section";
+      dbSec.innerHTML = `
+        <div class="sec-head">
+          <div class="sec-title">Database Search 🔍</div>
+          <div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div>
+        </div>
+      `;
+      const dbWrap = document.createElement("div");
+      dbWrap.id = "dbResultsWrap";
+      dbSec.appendChild(dbWrap);
+      main.appendChild(dbSec);
+      updateDbResults(q);
       return;
     }
 
@@ -606,6 +1111,183 @@
       const list = movies.filter(m => (m.category || "Tamil") === cat).slice(0, 12);
       if (list.length) renderRowSection(main, cat, list, cat);
     }
+
+    const homeStatsSlot = document.createElement("section");
+    homeStatsSlot.className = "section db-stats-slot";
+    homeStatsSlot.dataset.compact = "1";
+    homeStatsSlot.appendChild(createDbStatsCard(true));
+    main.appendChild(homeStatsSlot);
+  }
+
+  function renderDbFallbackBox(container, query, noteHtml) {
+    const target = getDbFallbackTarget();
+    container.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "db-note";
+    box.innerHTML = `<div>${noteHtml}</div>`;
+    const btn = document.createElement("button");
+    btn.className = "btn-full btn-tg";
+    btn.style.marginTop = "12px";
+    btn.style.marginBottom = "0";
+    btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>${escapeHtml(query ? `Search "${query}" on Telegram` : target.label)}`;
+    btn.onclick = () => openExternal(target.url);
+    box.appendChild(btn);
+    container.appendChild(box);
+  }
+
+  function buildDbItemRow(item, delayIdx) {
+    const botUser = getDbBotUsername();
+    const fallback = getDbFallbackTarget();
+    const rawName = item.file_name || item.name || item.title || "Movie File";
+    const cleanName = cleanDbFilename(rawName) || rawName;
+    const tags = parseDbTags(rawName);
+    const sizeLabel = item.file_size_text || item.size || formatBytes(item.file_size);
+    const startParam = item.start_param || item.file_id || "";
+    const rawLink = item.url || item.bot_url || (botUser && startParam ? `https://telegram.me/${botUser}?start=${encodeURIComponent(startParam)}` : fallback.url);
+
+    const row = document.createElement("div");
+    row.className = "db-item";
+    row.style.animationDelay = `${Math.min(delayIdx * 45, 450)}ms`;
+    row.innerHTML = `
+      <div class="db-item-main">
+        <div class="db-item-title">${escapeHtml(cleanName)}</div>
+        <div class="db-badges">
+          ${tags.quality ? `<span class="db-badge qual">${escapeHtml(tags.quality)}</span>` : ""}
+          ${tags.audio ? `<span class="db-badge lang">${escapeHtml(tags.audio)}</span>` : ""}
+          ${sizeLabel ? `<span class="db-badge size">${escapeHtml(sizeLabel)}</span>` : ""}
+        </div>
+      </div>
+      <div class="db-go" aria-label="Open in Telegram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </div>
+    `;
+    row.onclick = () => openExternal(rawLink);
+    return row;
+  }
+
+  function updateDbResults(rawQuery, immediate = false) {
+    const wrap = document.getElementById("dbResultsWrap");
+    const countTag = document.getElementById("dbCountTag");
+    if (!wrap) return;
+
+    const query = String(rawQuery || "").trim();
+    if (dbDebounceTimer) clearTimeout(dbDebounceTimer);
+    if (dbAbortCtrl) { dbAbortCtrl.abort(); dbAbortCtrl = null; }
+    const reqId = ++dbReqSeq;
+
+    const apiBase = getDbApiBase();
+
+    if (!query) {
+      if (countTag) countTag.textContent = `${formatIndianNumber(dbStats.files)} files`;
+      renderDbFallbackBox(
+        wrap,
+        "",
+        apiBase
+          ? `Type a movie or series name above to search all <strong>${formatIndianNumber(dbStats.files)}</strong> indexed files.`
+          : `Type a movie name above or open our Telegram bot directly to browse <strong>${formatIndianNumber(dbStats.files)}</strong> indexed files.`
+      );
+      return;
+    }
+
+    if (!apiBase) {
+      if (countTag) countTag.textContent = "Telegram Bot";
+      renderDbFallbackBox(
+        wrap,
+        query,
+        `Live web search API isn't connected yet. Tap below to get <strong>"${escapeHtml(query)}"</strong> directly from our <strong>${formatIndianNumber(dbStats.files)}</strong>-file Telegram bot.`
+      );
+      return;
+    }
+
+    if (query.length < 2) {
+      if (countTag) countTag.textContent = "";
+      wrap.innerHTML = `<div class="db-note">Type at least <strong>2 letters</strong> to run Database Search.</div>`;
+      return;
+    }
+
+    if (countTag) countTag.textContent = "Loading...";
+    let skels = "";
+    for (let i = 0; i < 5; i++) {
+      skels += `<div class="db-skel-line" style="animation-delay:${i * 70}ms;"><div class="skel-bar" style="width:${88 - i * 6}%;"></div><div class="skel-bar short"></div></div>`;
+    }
+    wrap.innerHTML = `
+      <div class="db-loader-bar"></div>
+      <div class="db-list">${skels}</div>
+      <div style="text-align:center;color:var(--muted);font-size:0.7rem;margin-top:9px;">Searching database line by line…</div>
+    `;
+
+    dbDebounceTimer = setTimeout(async () => {
+      const ctrl = new AbortController();
+      dbAbortCtrl = ctrl;
+      const timeoutId = setTimeout(() => ctrl.abort(), 12000);
+
+      try {
+        const res = await fetch(`${apiBase}/api/search?q=${encodeURIComponent(query)}`, {
+          signal: ctrl.signal,
+          cache: "no-store"
+        });
+        clearTimeout(timeoutId);
+        if (reqId !== dbReqSeq) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const payload = await res.json();
+        const items = Array.isArray(payload)
+          ? payload
+          : (payload.results || payload.files || []);
+
+        if (countTag) countTag.textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
+
+        if (!items.length) {
+          renderDbFallbackBox(
+            wrap,
+            query,
+            `No exact files found for <strong>"${escapeHtml(query)}"</strong>. Try a shorter keyword or search in Telegram.`
+          );
+          return;
+        }
+
+        const listEl = document.createElement("div");
+        listEl.className = "db-list";
+        const PAGE_SIZE = 12;
+        let shown = 0;
+
+        const appendBatch = () => {
+          const batch = items.slice(shown, shown + PAGE_SIZE);
+          batch.forEach((item, idx) => listEl.appendChild(buildDbItemRow(item, idx)));
+          shown += batch.length;
+        };
+
+        wrap.innerHTML = "";
+        wrap.appendChild(listEl);
+        appendBatch();
+
+        if (shown < items.length) {
+          const moreBtn = document.createElement("button");
+          moreBtn.className = "btn-full btn-dark";
+          moreBtn.style.marginTop = "10px";
+          moreBtn.style.marginBottom = "0";
+          const updateLabel = () => {
+            moreBtn.textContent = `Load More (${items.length - shown} remaining)`;
+          };
+          updateLabel();
+          moreBtn.onclick = () => {
+            appendBatch();
+            if (shown >= items.length) moreBtn.remove();
+            else updateLabel();
+          };
+          wrap.appendChild(moreBtn);
+        }
+      } catch {
+        clearTimeout(timeoutId);
+        if (reqId !== dbReqSeq) return;
+        if (countTag) countTag.textContent = "Offline";
+        renderDbFallbackBox(
+          wrap,
+          query,
+          `Database server is waking up or unreachable right now. Tap below to get <strong>"${escapeHtml(query)}"</strong> on Telegram.`
+        );
+      }
+    }, immediate ? 0 : 420);
   }
 
   function renderRowSection(parent, title, list, catKey) {
@@ -613,7 +1295,7 @@
     sec.className = "section";
     const head = document.createElement("div");
     head.className = "sec-head";
-    head.innerHTML = `<div class="sec-title">${title}</div>`;
+    head.innerHTML = `<div class="sec-title">${escapeHtml(title)}</div>`;
     if (catKey) {
       const more = document.createElement("div");
       more.className = "sec-more";
@@ -632,7 +1314,7 @@
   function renderGridSection(parent, title, list, emptyMsg) {
     const sec = document.createElement("section");
     sec.className = "section";
-    sec.innerHTML = `<div class="sec-head"><div class="sec-title">${title}</div><div class="sec-more" style="color:var(--muted)">${list.length} items</div></div>`;
+    sec.innerHTML = `<div class="sec-head"><div class="sec-title">${escapeHtml(title)}</div><div class="sec-more" style="color:var(--muted)">${list.length} items</div></div>`;
     if (!list.length) {
       const e = document.createElement("div");
       e.className = "empty"; e.textContent = emptyMsg;
@@ -681,7 +1363,7 @@
         const item = document.createElement("div");
         item.className = "cast-item";
         const avatar = c.photo || `https://via.placeholder.com/100x100/16202e/38bdf8?text=${encodeURIComponent((c.name || "?")[0])}`;
-        item.innerHTML = `<img src="${avatar}" alt="" /><div class="cast-name">${c.name || ""}</div>`;
+        item.innerHTML = `<img src="${escapeHtml(avatar)}" alt="" /><div class="cast-name">${escapeHtml(c.name || "")}</div>`;
         castRow.appendChild(item);
       });
       castSec.style.display = "block";
@@ -779,8 +1461,8 @@
             const b = document.createElement("button");
             b.className = "btn-full " + (isBot ? "btn-tg" : "btn-accent");
             b.innerHTML = isBot
-              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>${size}`
-              : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${size}`;
+              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>${escapeHtml(size)}`
+              : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${escapeHtml(size)}`;
             b.onclick = () => openExternal(getDownloadUrl(url, m.id));
             lg.appendChild(b);
           }
@@ -803,6 +1485,7 @@
 
   function selectCat(cat) {
     showSaved = false;
+    showDbSearch = false;
     activeCat = cat;
     document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
     setNav(cat === "Web Series" ? "navSeries" : "navHome");
@@ -810,13 +1493,22 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function setNav(id) {
-    document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.id === id));
+    document.querySelectorAll(".nav-item, .nav-search-btn").forEach(n => n.classList.toggle("active", n.id === id));
   }
 
   document.querySelectorAll(".tab").forEach(t => { t.onclick = () => selectCat(t.dataset.cat); });
-  document.getElementById("searchInput").oninput = render;
-  document.getElementById("searchBtn").onclick = render;
-  document.getElementById("logoBtn").onclick = () => { document.getElementById("searchInput").value = ""; selectCat("All"); };
+  document.getElementById("searchInput").oninput = () => {
+    const val = document.getElementById("searchInput").value;
+    syncSearchInputs(val, "searchInput");
+    render();
+  };
+  document.getElementById("searchBtn").onclick = () => {
+    const val = document.getElementById("searchInput").value;
+    syncSearchInputs(val, "searchInput");
+    if (showDbSearch) updateDbResults(val, true);
+    else render();
+  };
+  document.getElementById("logoBtn").onclick = () => { syncSearchInputs("", ""); selectCat("All"); };
   document.getElementById("mFavBtn").onclick = () => currentMovie && toggleMyList(currentMovie.id);
   document.getElementById("waShareBtn").onclick = () => currentMovie && shareMovieWithPoster(currentMovie);
   document.getElementById("closeModal").onclick = closeModalSafe;
@@ -824,33 +1516,38 @@
   document.getElementById("modalBg").onclick = e => { if (e.target.id === "modalBg") closeModalSafe(); };
   document.getElementById("joinBg").onclick = e => { if (e.target.id === "joinBg") closeModalSafe(); };
 
-  document.getElementById("navHome").onclick = () => { document.getElementById("searchInput").value = ""; selectCat("All"); };
+  document.getElementById("navHome").onclick = () => { syncSearchInputs("", ""); selectCat("All"); };
   document.getElementById("navSeries").onclick = () => selectCat("Web Series");
-  document.getElementById("navSaved").onclick = () => { showSaved = true; setNav("navSaved"); render(); };
-  document.getElementById("navJoin").onclick = openJoinPopup;
+  document.getElementById("navDbSearch").onclick = openDbSearchPage;
+  document.getElementById("navSaved").onclick = () => { showSaved = true; showDbSearch = false; setNav("navSaved"); render(); };
   document.getElementById("navGroups").onclick = openJoinPopup;
 
   async function shareMovieWithPoster(movie) {
     const siteUrl = `${location.origin}${location.pathname}?movie=${movie.id}`;
     const verifyUrl = toTelegramMe(settings.howto || "https://wro3awo.s.gy/Verify");
-    const catLabel = String(movie.category || "MOVIE").toUpperCase();
+    const channelsUrl = "https://wro3awo.s.gy/SkyMovies-Network";
+    const catLabel = String(movie.category || "MOVIE").replace(/\*/g, "").toUpperCase();
+    const safeTitle = String(movie.title || "Movie").replace(/\*/g, "").trim();
+    const safeYear = String(movie.year || "2026").replace(/\*/g, "").trim();
+    const safeAudio = String(movie.audio || "Tamil").replace(/\*/g, "").trim();
+    const safeQuality = String(movie.quality || "HQ HD").replace(/\*/g, "").trim();
 
-    const rows = [
-      `▸ *Title* : ${movie.title || "Movie"}`,
-      `▸ *Year* : ${movie.year || "2026"}`,
-      `▸ *Audio* : ${movie.audio || "Tamil"}`,
-      `▸ *Quality* : ${movie.quality || "HQ HD"}`,
-      movie.rating ? `▸ *IMDb* : ${movie.rating}/10` : ""
+    const details = [
+      `*▸ Title : ${safeTitle}*`,
+      `*▸ Year : ${safeYear}*`,
+      `*▸ Audio : ${safeAudio}*`,
+      `*▸ Quality : ${safeQuality}*`,
+      movie.rating ? `*▸ IMDb : ${String(movie.rating).replace(/\*/g, "").trim()}/10*` : ""
     ].filter(Boolean).join("\n");
 
     const text =
-      `🍿 *${catLabel} UPDATE*\n\n` +
-      `${rows}\n\n` +
-      `🔗 *Open Movie Page:*\n` +
-      `${siteUrl}\n\n` +
-      `🔓 _1-time daily verify unlocks full site (24 hrs)_\n` +
-      `❓ *Verify Guide:* ${verifyUrl}\n` +
-      `🔥 *All Channels:* https://wro3awo.s.gy/SkyMovies-Network`;
+      `🍿 *${catLabel} UPDATE* 🍿\n\n` +
+      `${details}\n\n` +
+      `📥 *Download & Watch* 📥\n` +
+      `*${siteUrl}*\n\n` +
+      `🤔 *1-time daily verify unlocks full site (24 hrs)* 👇🏻\n` +
+      `⁉️ *Verify Guide:* *${verifyUrl}*\n\n` +
+      `⚠️ *Join:* *${channelsUrl}*`;
 
     try {
       let files = [];
@@ -1073,7 +1770,7 @@
           ctx.textBaseline = "middle";
           ctx.fillText(qBadgeText, qbX + qbPadX, qbY + qbH / 2 + 1);
 
-          // 5. Top-right brand logo badge (uses logo.png, with clean Canvas fallback)
+          // 5. Top-right brand logo badge
           const logoSize = 68;
           const lx = borderX + borderW - 22 - logoSize;
           const ly = borderY + 20;
@@ -1122,7 +1819,6 @@
             const total3 = imdbW + gap3 + joinW;
             const startX3 = (W - total3) / 2;
 
-            // IMDb pill
             drawBorderedPill(ctx, startX3 + imdbW / 2, row3Top, imdbW, row3H, 11, GOLD, "#000000", 2);
             drawStar(ctx, startX3 + 21, row3Top + row3H / 2, 7.5, 3.5);
             ctx.fillStyle = GOLD;
@@ -1131,7 +1827,6 @@
             ctx.textBaseline = "middle";
             ctx.fillText(imdbText, startX3 + 15 + starGap, row3Top + row3H / 2 + 1);
 
-            // JOIN pill
             const jCx = startX3 + imdbW + gap3 + joinW / 2;
             drawBorderedPill(ctx, jCx, row3Top, joinW, row3H, 11, GOLD, "#000000", 2);
             ctx.fillStyle = GOLD;
@@ -1149,7 +1844,7 @@
 
           cursorY = row3Top - 14;
 
-          // Row 2: AUDIO & QUALITY bordered pills (side-by-side, auto-scale or stack if long)
+          // Row 2: AUDIO & QUALITY bordered pills
           const audioText = `AUDIO : ${(movie.audio || "TAMIL").toUpperCase()}`;
           const qualText = `QUALITY : ${(movie.quality || "HQ HD").toUpperCase()}`;
           const sKeys = movie.seasons && typeof movie.seasons === "object"
@@ -1192,7 +1887,6 @@
 
             cursorY = r2Top - 14;
           } else {
-            // Stack cleanly on 2 rows when audio list is very long
             const qTop = cursorY - r2H;
             const qFit = fitText(ctx, rightRow2Text, maxRowW - 32);
             const qBoxW = Math.min(maxRowW, ctx.measureText(qFit).width + 34);
@@ -1210,7 +1904,7 @@
             cursorY = aTop - 14;
           }
 
-          // Row 1: Main Title + Year bordered pill (auto-scales or wraps up to 2 lines)
+          // Row 1: Main Title + Year bordered pill
           const rawTitle = `${(movie.title || "MOVIE UPDATE").toUpperCase()} (${movie.year || "2026"})`;
           let tFont = 30;
           const tPadX = 28;

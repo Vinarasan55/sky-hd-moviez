@@ -3,7 +3,7 @@
     "id": "882647",
     "title": "Fall 2: Deadpoint",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English",
     "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "7.1",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "454.99MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39719"
+      "454.99MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39719",
+      "1.26GB": "https://filetolink.omgxserver2.workers.dev/watch/39724"
     },
     "shortLinks": {
-      "454.99MB": "https://vplink.in/8CzUO"
+      "454.99MB": "https://vplink.in/8CzUO",
+      "1.26GB": "https://vplink.in/aGp6c"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 442,
+        "size": "1.26GB",
+        "cleanName": "- Fall 2 Deadpoint (2026) BluRay - 720p - x264 - [Tam + Tel + Hin + Eng] - AAC - 1 2GB - ESub",
+        "shortUrl": "https://vplink.in/aGp6c"
+      },
       {
         "msgId": 441,
         "size": "454.99MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1568,
-    "updatedAt": 1798106882647,
+    "updatedAt": 1798106886634,
     "mainPostId": 81
   },
   {

@@ -49,7 +49,8 @@
       "728.62MB": "https://filetolink.omgxserver1.workers.dev/watch/39633",
       "963.75MB": "https://filetolink.omgxserver3.workers.dev/watch/39630",
       "1.41GB": "https://filetolink.omgxserver1.workers.dev/watch/39639",
-      "1.66GB": "https://filetolink.omgxserver4.workers.dev/watch/39642"
+      "1.66GB": "https://filetolink.omgxserver4.workers.dev/watch/39642",
+      "3.13GB": "https://filetolink.omgxserver2.workers.dev/watch/39638"
     },
     "shortLinks": {
       "280.87MB": "https://vplink.in/BGsMEo",
@@ -57,7 +58,8 @@
       "728.62MB": "https://vplink.in/6AaV0",
       "963.75MB": "https://vplink.in/QBqH9y",
       "1.41GB": "https://vplink.in/cwijM",
-      "1.66GB": "https://vplink.in/KZPVi"
+      "1.66GB": "https://vplink.in/KZPVi",
+      "3.13GB": "https://vplink.in/X618"
     },
     "seasons": {},
     "fileMsgs": [
@@ -80,6 +82,12 @@
         "shortUrl": "https://vplink.in/BGsMEo"
       },
       {
+        "msgId": 420,
+        "size": "3.13GB",
+        "cleanName": "- G O A T (2026) Tamil TRUE WEB-DL - 1080p - AVC - (DD+5 1 - 640Kbps & AAC) - 3GB - ESub",
+        "shortUrl": "https://vplink.in/X618"
+      },
+      {
         "msgId": 415,
         "size": "439.27MB",
         "cleanName": "- G O A T (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
@@ -99,7 +107,7 @@
       }
     ],
     "channelPostId": 322,
-    "updatedAt": 1798105052125,
+    "updatedAt": 1798105056654,
     "mainPostId": 72
   },
   {

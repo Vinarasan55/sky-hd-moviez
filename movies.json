@@ -4,7 +4,7 @@
     "title": "Project Hail Mary",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Hollywood",
     "rating": "8.6",
     "overview": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "282.92MB": "https://filetolink.omgxserver3.workers.dev/watch/39459",
+      "431.56MB": "https://filetolink.omgxserver2.workers.dev/watch/39481",
       "1021.0MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39461",
       "3.14GB": "https://filetolink.omgxserver1.workers.dev/watch/39473"
     },
     "shortLinks": {
       "282.92MB": "https://vplink.in/RegbO",
+      "431.56MB": "https://vplink.in/05mTX8",
       "1021.0MB": "https://vplink.in/UfoR",
       "3.14GB": "https://vplink.in/TYt7Vr"
     },
@@ -72,10 +74,16 @@
         "size": "3.14GB",
         "cleanName": "- Hail Mary (2026) Tamil HQ HDRip - 1080p - x264 - (DD+5 1 - 640Kbps & AAC) - 2 9GB - ESub",
         "shortUrl": "https://vplink.in/TYt7Vr"
+      },
+      {
+        "msgId": 413,
+        "size": "431.56MB",
+        "cleanName": "- Hail Mary (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/05mTX8"
       }
     ],
     "channelPostId": 1567,
-    "updatedAt": 1798091870077,
+    "updatedAt": 1798091878796,
     "mainPostId": 71
   },
   {

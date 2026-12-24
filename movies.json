@@ -1,5 +1,68 @@
 [
   {
+    "id": "092879",
+    "title": "DNK",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "6.3",
+    "overview": "A young man with a compulsive stealing habit brings trouble upon his family, who must deal with the consequences of his actions.",
+    "cast": [
+      {
+        "name": "Mouli",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/xziRbfJac97k5mp0vg1B96LkdV2.jpg"
+      },
+      {
+        "name": "Sushmita Shetty",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/b1CQ3cppwIsNy1qsbGOEnsORIqO.jpg"
+      },
+      {
+        "name": "Ali",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/xAlsMcBNmkBS2KT6jqMUjGirvLq.jpg"
+      },
+      {
+        "name": "Raghu Babu",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/9aE6s9wqHgRcBY7wiUfkEZMgJNK.jpg"
+      },
+      {
+        "name": "Rajitha",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/hJboXrXGnLff4Prqut67stRJNml.jpg"
+      },
+      {
+        "name": "Bhadram",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/6QHbHMBTsysO1vO2liDF25NRQzT.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/3KrtkdQJa8QHnydwBOaaQ9oW3Lk.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "274.36MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39435"
+    },
+    "shortLinks": {
+      "274.36MB": "https://vplink.in/FFMOcs"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 393,
+        "size": "274.36MB",
+        "cleanName": "- DNK (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
+        "shortUrl": "https://vplink.in/FFMOcs"
+      }
+    ],
+    "channelPostId": 259,
+    "updatedAt": 1798091092879,
+    "mainPostId": 67
+  },
+  {
     "id": "539466",
     "title": "Haiku",
     "year": "2026",

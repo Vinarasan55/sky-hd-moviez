@@ -4,7 +4,7 @@
     "title": "Chitukurinji",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Tamil",
     "rating": "",
     "overview": "Set against the rich cultural landscapes of South India, Chitukurinji follows a male research scholar from Cochin and a female doctor from Nellore, whose lives intertwine through extraordinary events that shape their destinies.As their journeys unfold, they discover profound connections, timeless love, and remarkable stories that bridge generations. Guided by nature and the power of destiny, their paths lead to an extraordinary revelation where love transcends time, hearts unite across generations, and nature illuminates the beautiful truth that connects them all.",
@@ -40,11 +40,13 @@
     "posterFileId": null,
     "links": {
       "439.92MB": "https://filetolink.omgxserver4.workers.dev/watch/39654",
+      "718.92MB": "https://filetolink.omgxserver1.workers.dev/watch/39656",
       "927.88MB": "https://filetolink.omgxserver2.workers.dev/watch/39655",
       "1.6GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39657"
     },
     "shortLinks": {
       "439.92MB": "https://vplink.in/ZQVW0",
+      "718.92MB": "https://vplink.in/LekViV",
       "927.88MB": "https://vplink.in/9alC1",
       "1.6GB": "https://vplink.in/HJR2gV"
     },
@@ -63,6 +65,12 @@
         "shortUrl": "https://vplink.in/ZQVW0"
       },
       {
+        "msgId": 429,
+        "size": "718.92MB",
+        "cleanName": "- Chitukurinji (2026) Tamil HQ HDRip - x264 - AAC - 700MB - ESub",
+        "shortUrl": "https://vplink.in/LekViV"
+      },
+      {
         "msgId": 427,
         "size": "927.88MB",
         "cleanName": "- Chitukurinji (2026) Tamil HQ HDRip - 720p - HEVC - x265 - (DD+5 1 - 192Kbps & AAC) - 900MB - ESub",
@@ -70,7 +78,7 @@
       }
     ],
     "channelPostId": 264,
-    "updatedAt": 1798106208213,
+    "updatedAt": 1798106212390,
     "mainPostId": 78
   },
   {

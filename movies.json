@@ -93,42 +93,42 @@
     "year": "2026",
     "audio": "Tamil",
     "quality": "Proper HD",
-    "category": "Hollywood",
+    "category": "Tamil",
     "rating": "7.9",
     "overview": "101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later. A young Rose boards the ship with her mother and fiancé. Meanwhile, Jack Dawson and Fabrizio De Rossi win third-class tickets aboard the ship. Rose tells the whole story from Titanic's departure through to its death—on its first and last voyage—on April 15, 1912.",
     "cast": [
       {
-        "name": "Leonardo DiCaprio",
-        "character": "Jack Dawson",
-        "photo": "https://image.tmdb.org/t/p/w185/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg"
+        "name": "Kalaiyarasan",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/4xaAqc7EFfcJXIS23yVJb6vZhLt.jpg"
       },
       {
-        "name": "Kate Winslet",
-        "character": "Rose DeWitt Bukater",
-        "photo": "https://image.tmdb.org/t/p/w185/cPRq7uH3PIFcHilP15BrMKunink.jpg"
+        "name": "Anandhi",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/gxWzJ3WM2zN1XrEWOZLQf1JyrME.jpg"
       },
       {
-        "name": "Billy Zane",
-        "character": "Cal Hockley",
-        "photo": "https://image.tmdb.org/t/p/w185/wr4fuwLzQvW1G0MS7cmQ3ObFjvL.jpg"
+        "name": "Ashna Zaveri",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/cK0TZsLMwBL9Jjcl3xl8jGN7rnc.jpg"
       },
       {
-        "name": "Kathy Bates",
-        "character": "Molly Brown",
-        "photo": "https://image.tmdb.org/t/p/w185/3MsayDvY73uXGVbCFHyy1ABTacV.jpg"
+        "name": "Kaali Venkat",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/rVE4bpHHge27xyzRnWwSboW4Lsy.jpg"
       },
       {
-        "name": "Frances Fisher",
-        "character": "Ruth DeWitt Bukater",
-        "photo": "https://image.tmdb.org/t/p/w185/3iNDgd54IIj8g8hGqhhUjM6TeWd.jpg"
+        "name": "Jangiri Madhumitha",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/62c1TdbMUmvHGl7RACZBdZuOi8C.jpg"
       },
       {
-        "name": "Gloria Stuart",
-        "character": "Old Rose",
-        "photo": "https://image.tmdb.org/t/p/w185/9aG7UUX3PWIGGf1KRY5TsBSoNz9.jpg"
+        "name": "Chetan",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/jE66LoKC6ctmSLitdtIQUOrpTkI.jpg"
       }
     ],
-    "poster": "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/96HzElhMpJ1FxMNwWFULRiE49kX.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -171,8 +171,9 @@
       }
     ],
     "channelPostId": 1566,
-    "updatedAt": 1798091863567,
-    "mainPostId": 70
+    "updatedAt": 1798092240692,
+    "mainPostId": 70,
+    "imdbId": "tt7852926"
   },
   {
     "id": "811474",

@@ -47,13 +47,15 @@
       "264.63MB": "https://filetolink.omgxserver1.workers.dev/watch/39278",
       "415.46MB": "https://filetolink.omgxserver2.workers.dev/watch/39279",
       "715.12MB": "https://filetolink.omgxserver3.workers.dev/watch/39277",
-      "1.09GB": "https://filetolink.omgxserver3.workers.dev/watch/39280"
+      "1.09GB": "https://filetolink.omgxserver3.workers.dev/watch/39280",
+      "1.53GB": "https://filetolink.omgxserver2.workers.dev/watch/39285"
     },
     "shortLinks": {
       "264.63MB": "https://vplink.in/g5rhj",
       "415.46MB": "https://vplink.in/eq83",
       "715.12MB": "https://vplink.in/MzjS84",
-      "1.09GB": "https://vplink.in/mQiQFa"
+      "1.09GB": "https://vplink.in/mQiQFa",
+      "1.53GB": "https://vplink.in/0ESVLx"
     },
     "seasons": {},
     "fileMsgs": [
@@ -62,6 +64,12 @@
         "size": "1.09GB",
         "cleanName": "Haiku (2026) Tamil HQ HDRip - 720p - x265 - HEVC - (DD+5 1 - 192Kbps & AAC) - 950MB - ESub",
         "shortUrl": "https://vplink.in/mQiQFa"
+      },
+      {
+        "msgId": 390,
+        "size": "1.53GB",
+        "cleanName": "Haiku (2026) Tamil HQ HDRip - 720p - x264 - (DD+5 1 - 192Kbps & AAC) - 1 4GB - ESub",
+        "shortUrl": "https://vplink.in/0ESVLx"
       },
       {
         "msgId": 387,
@@ -83,7 +91,7 @@
       }
     ],
     "channelPostId": 258,
-    "updatedAt": 1798075551090,
+    "updatedAt": 1798075554126,
     "mainPostId": 66
   },
   {

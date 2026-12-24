@@ -3,7 +3,7 @@
     "id": "811625",
     "title": "Adhure Hum Adhure Tum",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi + English",
+    "audio": "Tamil + Telugu + Hindi",
     "quality": "HQ HD",
     "category": "Tamil",
     "rating": "",
@@ -44,9 +44,11 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "493.0MB": "https://filetolink.omgxserver1.workers.dev/watch/39868",
       "1.3GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39867"
     },
     "shortLinks": {
+      "493.0MB": "https://vplink.in/lpzXs",
       "1.3GB": "https://vplink.in/T9x0P"
     },
     "seasons": {},
@@ -56,10 +58,16 @@
         "size": "1.3GB",
         "cleanName": "- Adhure Hum Adhure Tum (2026) HQ HDRip - 720p - x264 - [Tam + Tel + Hin + Eng] - (DD+5 1 - 192Kbps) - 1 3GB - ESub",
         "shortUrl": "https://vplink.in/T9x0P"
+      },
+      {
+        "msgId": 445,
+        "size": "493.0MB",
+        "cleanName": "- Adhure Hum Adhure Tum (2026) HQ HDRip - x264 - [Tam + Tel + Hin] - AAC - 500MB - ESub",
+        "shortUrl": "https://vplink.in/lpzXs"
       }
     ],
     "channelPostId": 267,
-    "updatedAt": 1798133811625,
+    "updatedAt": 1798133816873,
     "mainPostId": 82
   },
   {

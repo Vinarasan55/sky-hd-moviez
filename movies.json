@@ -4,7 +4,7 @@
     "title": "DNK",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "6.3",
     "overview": "A young man with a compulsive stealing habit brings trouble upon his family, who must deal with the consequences of his actions.",
@@ -49,7 +49,8 @@
       "720.89MB": "https://filetolink.omgxserver2.workers.dev/watch/39438",
       "1.03GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39447",
       "1.42GB": "https://filetolink.omgxserver3.workers.dev/watch/39436",
-      "1.73GB": "https://filetolink.omgxserver4.workers.dev/watch/39443"
+      "1.73GB": "https://filetolink.omgxserver4.workers.dev/watch/39443",
+      "2.83GB": "https://filetolink.omgxserver1.workers.dev/watch/39444"
     },
     "shortLinks": {
       "274.36MB": "https://vplink.in/FFMOcs",
@@ -57,7 +58,8 @@
       "720.89MB": "https://vplink.in/Rrh0",
       "1.03GB": "https://vplink.in/BQIPi",
       "1.42GB": "https://vplink.in/nvYYw",
-      "1.73GB": "https://vplink.in/hUfVl"
+      "1.73GB": "https://vplink.in/hUfVl",
+      "2.83GB": "https://vplink.in/Hfq81"
     },
     "seasons": {},
     "fileMsgs": [
@@ -80,6 +82,12 @@
         "shortUrl": "https://vplink.in/hUfVl"
       },
       {
+        "msgId": 399,
+        "size": "2.83GB",
+        "cleanName": "- DNK (2026) Tamil HQ HDRip - 1080p - x264 - (DD+5 1 - 640Kbps & AAC 2 0) - 2 8GB - ESub",
+        "shortUrl": "https://vplink.in/Hfq81"
+      },
+      {
         "msgId": 393,
         "size": "274.36MB",
         "cleanName": "- DNK (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
@@ -99,7 +107,7 @@
       }
     ],
     "channelPostId": 259,
-    "updatedAt": 1798091128881,
+    "updatedAt": 1798091154643,
     "mainPostId": 67
   },
   {

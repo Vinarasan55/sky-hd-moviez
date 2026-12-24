@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "274.36MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39435"
+      "274.36MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/39435",
+      "1.42GB": "https://filetolink.omgxserver3.workers.dev/watch/39436"
     },
     "shortLinks": {
-      "274.36MB": "https://vplink.in/FFMOcs"
+      "274.36MB": "https://vplink.in/FFMOcs",
+      "1.42GB": "https://vplink.in/nvYYw"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 394,
+        "size": "1.42GB",
+        "cleanName": "- DNK (2026) Tamil HQ HDRip - 720p - x264 - (DD+5 1 - 192Kbps & AAC 2 0) - 1 4GB - ESub",
+        "shortUrl": "https://vplink.in/nvYYw"
+      },
       {
         "msgId": 393,
         "size": "274.36MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 259,
-    "updatedAt": 1798091092879,
+    "updatedAt": 1798091098831,
     "mainPostId": 67
   },
   {

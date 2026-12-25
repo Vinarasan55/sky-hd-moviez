@@ -3,7 +3,7 @@
     "id": "222715",
     "title": "Lockbox",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English",
     "quality": "HQ HD",
     "category": "Hollywood",
     "rating": "6.6",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "478.67MB": "https://filetolink.omgxserver4.workers.dev/watch/40029"
+      "478.67MB": "https://filetolink.omgxserver4.workers.dev/watch/40029",
+      "1.22GB": "https://filetolink.omgxserver2.workers.dev/watch/40031"
     },
     "shortLinks": {
-      "478.67MB": "https://vplink.in/lihZ"
+      "478.67MB": "https://vplink.in/lihZ",
+      "1.22GB": "https://vplink.in/gYSpDV"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 484,
+        "size": "1.22GB",
+        "cleanName": "Lockbox 2026 HQ HDRip - 720p - x264 - Tam + Tel + Hin + Eng - AAC - 1 2GB - ESub",
+        "shortUrl": "https://vplink.in/gYSpDV"
+      },
       {
         "msgId": 483,
         "size": "478.67MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 1576,
-    "updatedAt": 1798195222715,
+    "updatedAt": 1798195239456,
     "mainPostId": 109
   },
   {

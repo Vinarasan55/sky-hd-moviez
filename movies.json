@@ -151,15 +151,46 @@
   },
   {
     "id": "058547",
-    "title": "Aagayathil Oru Thaaragai 2026 Tamil HQ HDRip - 720p - x264 - DD+5 1 - 192Kbps & AAC - 1 5GB - ESub",
+    "title": "Aakasamlo Oka Tara",
     "year": "2026",
     "audio": "Tamil",
     "quality": "HQ HD",
     "category": "Tamil",
-    "rating": "",
-    "overview": "",
-    "cast": [],
-    "poster": "https://via.placeholder.com/400x600/0b121b/00e08a?text=Aagayathil%20Oru%20Thaaragai%202026%20Tamil%20HQ%20HDRip%20-%20720p%20-%20x264%20-%20DD%2B5%201%20-%20192Kbps%20%26%20AAC%20-%201%205GB%20-%20ESub",
+    "rating": "9.3",
+    "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
+    "cast": [
+      {
+        "name": "Dulquer Salmaan",
+        "character": "Krishna 'Kannan'",
+        "photo": "https://image.tmdb.org/t/p/w185/cKngC3leAnZRXTzg0N8N2DYn4HY.jpg"
+      },
+      {
+        "name": "Satvika Veeravalli",
+        "character": "Kalpana 'Ammu'",
+        "photo": "https://image.tmdb.org/t/p/w185/1XfbOSUiCwjuniHTc0hk4pylW7d.jpg"
+      },
+      {
+        "name": "Shruti Haasan",
+        "character": "Rohini Cariappa",
+        "photo": "https://image.tmdb.org/t/p/w185/1zYJuSccSA45VVBdgozpRcL99Rd.jpg"
+      },
+      {
+        "name": "Ruhani Sharma",
+        "character": "Bijili",
+        "photo": "https://image.tmdb.org/t/p/w185/qHqcCQuchi6GmeNYubE9VhDRptz.jpg"
+      },
+      {
+        "name": "Swasika",
+        "character": "Saraswati",
+        "photo": "https://image.tmdb.org/t/p/w185/8yK9hU5mHsDZykKwwefuo1ZvgWd.jpg"
+      },
+      {
+        "name": "Murali Sharma",
+        "character": "Shankar Narayan",
+        "photo": "https://image.tmdb.org/t/p/w185/8m4L7L9lK4Z2YK4Jg97pMbA0Le5.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -210,8 +241,9 @@
       }
     ],
     "channelPostId": 269,
-    "updatedAt": 1798181533407,
-    "mainPostId": 89
+    "updatedAt": 1798181791524,
+    "mainPostId": 89,
+    "imdbId": "tt33044571"
   },
   {
     "id": "043721",

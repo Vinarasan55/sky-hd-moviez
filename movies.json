@@ -4,7 +4,7 @@
     "title": "Harry Potter",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Web Series",
     "rating": "6.9",
     "overview": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
@@ -53,7 +53,8 @@
           "1.81GB": "https://filetolink.omgxserver2.workers.dev/watch/40542"
         },
         "E02": {
-          "399.68MB": "https://filetolink.omgxserver1.workers.dev/watch/40543"
+          "399.68MB": "https://filetolink.omgxserver1.workers.dev/watch/40543",
+          "1.83GB": "https://filetolink.omgxserver2.workers.dev/watch/40547"
         }
       }
     },
@@ -77,6 +78,12 @@
         "shortUrl": "https://vplink.in/BJgDU"
       },
       {
+        "msgId": 517,
+        "size": "S01E02 1.83GB",
+        "cleanName": "- Harry Potter and the Philosophers Stone S01E02 The Sorting Hat 1080p HS WEB-DL DUAL AAC2 0 H 264-GangRipZ",
+        "shortUrl": "https://vplink.in/XvDbS0"
+      },
+      {
         "msgId": 516,
         "size": "S01E02 399.68MB",
         "cleanName": "- Harry Potter and the Philosophers Stone S01E02 The Sorting Hat 480p HS WEB-DL DUAL AAC2 0 H 264-GangRipZ",
@@ -84,7 +91,7 @@
       }
     ],
     "channelPostId": 326,
-    "updatedAt": 1798215745306,
+    "updatedAt": 1798215753611,
     "mainPostId": 115
   },
   {

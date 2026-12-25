@@ -461,6 +461,16 @@
       font-size: 1.2rem; font-weight: 800; cursor: pointer;
       padding: 2px 4px; flex-shrink: 0;
     }
+    .db-actions {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .db-copy {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: var(--surface-2); color: var(--accent);
+      border: 1px solid rgba(0, 224, 138, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
 
   </style>
 </head>
@@ -1078,7 +1088,7 @@
     container.appendChild(box);
   }
 
-  function buildDbItemRow(item, delayIdx) {
+    function buildDbItemRow(item, delayIdx) {
     const botUser = getDbBotUsername();
     const fallback = getDbFallbackTarget();
     const rawName = item.file_name || item.name || item.title || "Movie File";
@@ -1100,10 +1110,35 @@
           ${sizeLabel ? `<span class="db-badge size">${escapeHtml(sizeLabel)}</span>` : ""}
         </div>
       </div>
-      <div class="db-go" aria-label="Open in Telegram">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      <div class="db-actions">
+        <button type="button" class="db-copy" aria-label="Share link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <div class="db-go" aria-label="Open in Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
       </div>
     `;
+
+    row.querySelector(".db-copy").onclick = async (e) => {
+      e.stopPropagation();
+      const shareText = `${cleanName}${sizeLabel ? ` (${sizeLabel})` : ""}\n${toTelegramMe(rawLink)}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: cleanName, text: shareText });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(toTelegramMe(rawLink));
+        showToast("Bot link copied!");
+      } catch {
+        showToast("Copy failed");
+      }
+    };
+
     row.onclick = () => {
       if (!isVerified()) {
         if (settings.verifyUrl) {
@@ -1117,6 +1152,7 @@
     };
     return row;
   }
+
 
   function updateDbResults(rawQuery, immediate = false) {
     const wrap = document.getElementById("dbResultsWrap");

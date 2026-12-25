@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "366.2MB": "https://filetolink.omgxserver2.workers.dev/watch/40489"
+      "366.2MB": "https://filetolink.omgxserver2.workers.dev/watch/40489",
+      "462.67MB": "https://filetolink.omgxserver1.workers.dev/watch/40490"
     },
     "shortLinks": {
-      "366.2MB": "https://vplink.in/syvXk"
+      "366.2MB": "https://vplink.in/syvXk",
+      "462.67MB": "https://vplink.in/yMJo"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,10 +58,16 @@
         "size": "366.2MB",
         "cleanName": "- Signal at 11 30 (2026) Tamil HQ HDRip - x264 - AAC - 300MB - ESub",
         "shortUrl": "https://vplink.in/syvXk"
+      },
+      {
+        "msgId": 509,
+        "size": "462.67MB",
+        "cleanName": "- Signal at 11 30 (2026) Tamil HQ HDRip - x264 - AAC - 450MB - ESub",
+        "shortUrl": "https://vplink.in/yMJo"
       }
     ],
     "channelPostId": 292,
-    "updatedAt": 1798207385048,
+    "updatedAt": 1798207393368,
     "mainPostId": 114
   },
   {

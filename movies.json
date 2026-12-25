@@ -4,7 +4,7 @@
     "title": "Haiwaan",
     "year": "2026",
     "audio": "Tamil + Telugu + Hindi + Malayalam",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "4.0",
     "overview": "A retired judge faces difficulty keeping his daughter safe from a convict he imprisoned. Later, when he gets murdered, a man with visual impairment who was loyal to him tries to defend his daughter.",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "497.62MB": "https://filetolink.omgxserver3.workers.dev/watch/40487"
+      "497.62MB": "https://filetolink.omgxserver3.workers.dev/watch/40487",
+      "2.42GB": "https://filetolink.omgxserver2.workers.dev/watch/40482"
     },
     "shortLinks": {
-      "497.62MB": "https://vplink.in/ALNg6h"
+      "497.62MB": "https://vplink.in/ALNg6h",
+      "2.42GB": "https://vplink.in/k1n0H"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 505,
+        "size": "2.42GB",
+        "cleanName": "- Haiwaan (2026) TRUE WEB-DL - 1080p - AVC - [Tam + Tel + Hin + Mal] - (DD+5 1 - 256Kbps & AAC) - 2 4GB - ESub",
+        "shortUrl": "https://vplink.in/k1n0H"
+      },
       {
         "msgId": 504,
         "size": "497.62MB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 291,
-    "updatedAt": 1798207307127,
+    "updatedAt": 1798207311732,
     "mainPostId": 113
   },
   {

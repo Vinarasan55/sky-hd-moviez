@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "728.35MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40184",
       "1.34GB": "https://filetolink.omgxserver4.workers.dev/watch/40189",
       "1.44GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40187"
     },
     "shortLinks": {
+      "728.35MB": "https://vplink.in/sn7d",
       "1.34GB": "https://vplink.in/Yq62p",
       "1.44GB": "https://vplink.in/uuBZmq"
     },
@@ -64,10 +66,16 @@
         "size": "1.44GB",
         "cleanName": "Bachelor Party D'eux (2026) Tamil HQ HDRip - 720p - x264 - (DD+5 1 - 192Kbps & AAC 2 0) - 1 4GB - ESub",
         "shortUrl": "https://vplink.in/uuBZmq"
+      },
+      {
+        "msgId": 481,
+        "size": "728.35MB",
+        "cleanName": "Bachelor Party D'eux (2026) Tamil HQ HDRip - x264 - AAC - 700MB - ESub",
+        "shortUrl": "https://vplink.in/sn7d"
       }
     ],
     "channelPostId": 288,
-    "updatedAt": 1798195166755,
+    "updatedAt": 1798195171745,
     "mainPostId": 108
   },
   {

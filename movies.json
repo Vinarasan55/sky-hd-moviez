@@ -4,7 +4,7 @@
     "title": "Tony Awards",
     "year": "2026",
     "audio": "Tamil + Telugu + Hindi + English",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Web Series",
     "rating": "",
     "overview": "The Antoinette Perry Award for Excellence in Theatre, more commonly known as a Tony Award, recognizes achievement in live Broadway theatre. The awards are presented by the American Theatre Wing and The Broadway League at an annual ceremony in New York City. The awards are given for Broadway productions and performances, and an award is given for regional theatre.",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "1.38GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40425",
       "2.39GB": "https://filetolink.omgxserver3.workers.dev/watch/40423"
     },
     "shortLinks": {
+      "1.38GB": "https://vplink.in/kZA12",
       "2.39GB": "https://vplink.in/sElEE"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 501,
+        "size": "1.38GB",
+        "cleanName": "- Tony (2026) HQ HDRip - 720p - x264 - [Tam + Tel + Hin + Eng] - (DD+5 1 - 192Kbps) - 1 3GB - ESub",
+        "shortUrl": "https://vplink.in/kZA12"
+      },
       {
         "msgId": 500,
         "size": "2.39GB",
@@ -59,7 +67,7 @@
       }
     ],
     "channelPostId": 325,
-    "updatedAt": 1798200035540,
+    "updatedAt": 1798200040135,
     "mainPostId": 112
   },
   {

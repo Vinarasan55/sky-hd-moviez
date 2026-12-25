@@ -4,7 +4,7 @@
     "title": "Harry Potter",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Web Series",
     "rating": "6.9",
     "overview": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
@@ -49,11 +49,18 @@
       "S01": {
         "E01": {
           "394.43MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40541",
+          "1.0GB": "https://filetolink.omgxserver2.workers.dev/watch/40551",
           "1.81GB": "https://filetolink.omgxserver2.workers.dev/watch/40542"
         }
       }
     },
     "fileMsgs": [
+      {
+        "msgId": 515,
+        "size": "S01E01 1.0GB",
+        "cleanName": "- Harry Potter and the Philosophers Stone S01E01 The Boy Who Lived 720p JioHotStar WEB-DL MULTi AAC2 0 H 264-GangRipz",
+        "shortUrl": "https://vplink.in/AlC3e"
+      },
       {
         "msgId": 514,
         "size": "S01E01 1.81GB",
@@ -68,7 +75,7 @@
       }
     ],
     "channelPostId": 326,
-    "updatedAt": 1798215726531,
+    "updatedAt": 1798215735086,
     "mainPostId": 115
   },
   {

@@ -51,6 +51,9 @@
           "394.43MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40541",
           "1.0GB": "https://filetolink.omgxserver2.workers.dev/watch/40551",
           "1.81GB": "https://filetolink.omgxserver2.workers.dev/watch/40542"
+        },
+        "E02": {
+          "399.68MB": "https://filetolink.omgxserver1.workers.dev/watch/40543"
         }
       }
     },
@@ -72,10 +75,16 @@
         "size": "S01E01 394.43MB",
         "cleanName": "- Harry Potter and the Philosophers Stone S01E01 The Boy Who Lived 480p HS WEB-DL DUAL AAC2 0 H 264-GangRipZ",
         "shortUrl": "https://vplink.in/BJgDU"
+      },
+      {
+        "msgId": 516,
+        "size": "S01E02 399.68MB",
+        "cleanName": "- Harry Potter and the Philosophers Stone S01E02 The Sorting Hat 480p HS WEB-DL DUAL AAC2 0 H 264-GangRipZ",
+        "shortUrl": "https://vplink.in/Dd0ZT9"
       }
     ],
     "channelPostId": 326,
-    "updatedAt": 1798215735086,
+    "updatedAt": 1798215745306,
     "mainPostId": 115
   },
   {

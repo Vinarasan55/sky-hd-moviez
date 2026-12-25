@@ -471,6 +471,28 @@
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
+    /* Quality / Language Filter Chips */
+    .db-filters {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+      margin-bottom: 10px; padding-bottom: 2px;
+    }
+    .db-filters::-webkit-scrollbar { display: none; }
+    .db-fchip {
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; cursor: pointer; white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .db-fchip.active {
+      background: var(--grad); color: #041016; border-color: transparent;
+    }
+
+    /* Live Stats Badge */
+    .db-stats-line {
+      font-size: 0.7rem; font-weight: 800; color: var(--sky);
+      letter-spacing: 0.3px; margin-bottom: 8px; display: none;
+    }
 
   </style>
 </head>
@@ -1063,6 +1085,12 @@
       renderGridSection(main, activeCat, list, "No items in this category.");
       return;
     }
+    // Recently Viewed Row
+    try {
+      const rIds = JSON.parse(localStorage.getItem("sky_recent") || "[]");
+      const rList = rIds.map(id => movies.find(m => String(m.id) === String(id))).filter(Boolean);
+      if (rList.length) renderRowSection(main, "Recently Viewed", rList, null);
+    } catch {}
 
     renderRowSection(main, "Latest Updates", movies.slice(0, 12), null);
     for (const cat of ["Tamil", "Hollywood", "Web Series", "Theatre"]) {
@@ -1085,6 +1113,18 @@
     btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>${escapeHtml(query ? `Search "${query}" on Telegram` : target.label)}`;
     btn.onclick = () => openExternal(target.url);
     box.appendChild(btn);
+    const reqUrl = settings.whatsappRequestGroup || settings.telegramGroup || "";
+    if (query && reqUrl) {
+      const rBtn = document.createElement("button");
+      rBtn.type = "button";
+      rBtn.className = "btn-full btn-wa";
+      rBtn.style.marginTop = "8px";
+      rBtn.style.marginBottom = "0";
+      rBtn.textContent = `Request "${query}"`;
+      rBtn.onclick = () => openExternal(reqUrl);
+      box.appendChild(rBtn);
+    }
+
     container.appendChild(box);
   }
 
@@ -1311,6 +1351,14 @@
 
   function openModal(m) {
     currentMovie = m;
+        // Save to Recently Viewed (max 10)
+    try {
+      let recent = JSON.parse(localStorage.getItem("sky_recent") || "[]");
+      const sid = String(m.id);
+      recent = [sid, ...recent.filter(x => x !== sid)].slice(0, 10);
+      localStorage.setItem("sky_recent", JSON.stringify(recent));
+    } catch {}
+
     document.getElementById("mPoster").src = m.poster || "";
     document.getElementById("mTitle").textContent = m.title || "";
     document.getElementById("mYear").textContent = m.year || "";

@@ -4,7 +4,7 @@
     "title": "Signal at 11:30",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Tamil",
     "rating": "",
     "overview": "A late night commute turns into a nightmare when a sudden road encounter triggers pure chaos. Santhosh Prathap and Bhavya Trikha race across dark city streets to escape deadly pursuers in the dark shadows before dawn breaks.",
@@ -46,12 +46,14 @@
     "links": {
       "366.2MB": "https://filetolink.omgxserver2.workers.dev/watch/40489",
       "462.67MB": "https://filetolink.omgxserver1.workers.dev/watch/40490",
-      "603.85MB": "https://filetolink.omgxserver4.workers.dev/watch/40492"
+      "603.85MB": "https://filetolink.omgxserver4.workers.dev/watch/40492",
+      "886.57MB": "https://filetolink.omgxserver4.workers.dev/watch/40491"
     },
     "shortLinks": {
       "366.2MB": "https://vplink.in/syvXk",
       "462.67MB": "https://vplink.in/yMJo",
-      "603.85MB": "https://vplink.in/AI3Bf7"
+      "603.85MB": "https://vplink.in/AI3Bf7",
+      "886.57MB": "https://vplink.in/pXQ2"
     },
     "seasons": {},
     "fileMsgs": [
@@ -72,10 +74,16 @@
         "size": "603.85MB",
         "cleanName": "- Signal at 11 30 (2026) Tamil HQ HDRip - 1080p - HEVC - x265 - (AAC 2 0) - 600MB - ESub",
         "shortUrl": "https://vplink.in/AI3Bf7"
+      },
+      {
+        "msgId": 511,
+        "size": "886.57MB",
+        "cleanName": "- Signal at 11 30 (2026) Tamil HQ HDRip - 720p - x264 - (AAC 2 0) - 850MB - ESub",
+        "shortUrl": "https://vplink.in/pXQ2"
       }
     ],
     "channelPostId": 292,
-    "updatedAt": 1798207398805,
+    "updatedAt": 1798207403181,
     "mainPostId": 114
   },
   {

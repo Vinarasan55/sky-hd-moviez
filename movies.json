@@ -4,7 +4,7 @@
     "title": "Lockbox",
     "year": "2026",
     "audio": "Tamil + Telugu + Hindi + English",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Hollywood",
     "rating": "6.6",
     "overview": "A woman puts her life on the line to protect her troubled and enigmatic cousin, who has been targeted and hunted by a powerful supernatural force.",
@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "478.67MB": "https://filetolink.omgxserver4.workers.dev/watch/40029",
-      "1.22GB": "https://filetolink.omgxserver2.workers.dev/watch/40031"
+      "1.22GB": "https://filetolink.omgxserver2.workers.dev/watch/40031",
+      "2.21GB": "https://filetolink.omgxserver1.workers.dev/watch/40032"
     },
     "shortLinks": {
       "478.67MB": "https://vplink.in/lihZ",
-      "1.22GB": "https://vplink.in/gYSpDV"
+      "1.22GB": "https://vplink.in/gYSpDV",
+      "2.21GB": "https://vplink.in/Gjon"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "shortUrl": "https://vplink.in/gYSpDV"
       },
       {
+        "msgId": 485,
+        "size": "2.21GB",
+        "cleanName": "Lockbox 2026 HQ HDRip - 1080p - x264 - Tam + Tel + Hin + Eng - AAC - 2 2GB - ESub",
+        "shortUrl": "https://vplink.in/Gjon"
+      },
+      {
         "msgId": 483,
         "size": "478.67MB",
         "cleanName": "Lockbox 2026 HQ HDRip - x264 - Tam + Tel + Hin - AAC - 450MB - ESub",
@@ -67,7 +75,7 @@
       }
     ],
     "channelPostId": 1576,
-    "updatedAt": 1798195239456,
+    "updatedAt": 1798195249813,
     "mainPostId": 109
   },
   {

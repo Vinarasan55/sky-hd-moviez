@@ -61,6 +61,7 @@
     .search-row {
       display: flex; align-items: center; gap: 10px;
       max-width: 1100px; margin: 0 auto; width: 100%;
+      position: relative;
     }
     .logo-mark {
       width: 38px; height: 38px; min-width: 38px; border-radius: 10px;
@@ -70,8 +71,11 @@
     }
     .logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    .search-pill-wrap {
+      flex: 1; min-width: 0; position: relative;
+    }
     .search-pill {
-      flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+      width: 100%; display: flex; align-items: center; gap: 6px;
       background: var(--surface-2); border-radius: 999px;
       padding: 4px 12px 4px 13px; border: 1px solid var(--border);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -96,6 +100,33 @@
       padding: 4px 0 4px 4px; text-transform: uppercase; letter-spacing: 0.4px;
       flex-shrink: 0;
     }
+
+    /* IMDb Live Suggestion Dropdown */
+    .suggest-box {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: #0d141e; border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px; overflow: hidden; z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+    .suggest-box.open { display: block; }
+    .suggest-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; cursor: pointer;
+      border-bottom: 1px solid rgba(34, 48, 68, 0.6);
+    }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:active, .suggest-item:hover { background: var(--surface-2); }
+    .suggest-item img {
+      width: 30px; height: 42px; border-radius: 5px; object-fit: cover;
+      background: var(--surface-2); flex-shrink: 0;
+    }
+    .suggest-meta { min-width: 0; flex: 1; }
+    .suggest-title {
+      font-size: 0.84rem; font-weight: 800; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .suggest-year { font-size: 0.72rem; color: var(--sky); font-weight: 700; }
 
     /* Horizontal Text Tabs */
     .tabs {
@@ -124,7 +155,7 @@
     }
     .sec-more { font-size: 0.76rem; color: var(--sky); font-weight: 700; cursor: pointer; text-transform: uppercase; white-space: nowrap; }
 
-    /* Horizontal Scroll Row (Home View) */
+    /* Horizontal Scroll Row */
     .row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
     .row::-webkit-scrollbar { display: none; }
     .row .card { min-width: 116px; max-width: 116px; flex-shrink: 0; }
@@ -157,18 +188,22 @@
     }
     .c-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Normal Search -> Database Search Prompt Card */
-    .db-prompt-box {
-      background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.26);
-      border-radius: 14px; padding: 14px; text-align: center;
-      margin-top: 14px;
+    /* Search Instruction Banner */
+    .search-tip-box {
+      background: rgba(15, 22, 32, 0.9); border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
+      display: flex; flex-direction: column; gap: 3px;
     }
-    .db-prompt-text {
-      font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4;
+    .search-tip-top {
+      font-size: 0.74rem; font-weight: 800; color: var(--accent);
+      letter-spacing: 0.3px; text-transform: uppercase;
     }
-    .db-prompt-text strong { color: #f8fafc; }
+    .search-tip-sub {
+      font-size: 0.76rem; color: var(--muted); line-height: 1.35;
+    }
+    .search-tip-sub strong { color: #f8fafc; }
 
-    /* Clean Database Search Page Header Bar (No Big Stats Box) */
+    /* Clean Database Search Page Header Bar */
     .db-head-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 10px;
@@ -190,21 +225,6 @@
     @keyframes dotPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    /* Quick Tags */
-    .quick-tags {
-      display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
-      margin-bottom: 14px; padding-bottom: 2px;
-    }
-    .quick-tags::-webkit-scrollbar { display: none; }
-    .q-chip {
-      background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0;
-      border-radius: 999px; padding: 6px 13px; font-size: 0.72rem; font-weight: 800;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    .q-chip.active, .q-chip:active {
-      background: var(--grad); color: #041016; border-color: transparent;
     }
 
     /* Line-by-Line Progress Loader & Staggered Results */
@@ -366,17 +386,13 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Fixed Bottom Bar — Center Floating Database Search Button */
+    /* Fixed Bottom Bar */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
+      bottom: 0; left: 0; right: 0; z-index: 40;
       background: #0b111a;
       border-top: 1px solid rgba(56,189,248,0.15);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       align-items: end;
       padding: 8px 4px calc(10px + env(safe-area-inset-bottom));
     }
@@ -420,11 +436,14 @@
     <div class="logo-mark" id="logoBtn">
       <img src="logo.png" alt="Sky HD Linkz">
     </div>
-    <div class="search-pill">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-      <input id="searchInput" type="text" placeholder="Search movies..." autocomplete="off" />
-      <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear">×</button>
-      <button type="button" class="search-go" id="searchBtn">Search</button>
+    <div class="search-pill-wrap">
+      <div class="search-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input id="searchInput" type="text" placeholder="Movie name + year (e.g. Master 2021)" autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear">×</button>
+        <button type="button" class="search-go" id="searchBtn">Search</button>
+      </div>
+      <div class="suggest-box" id="suggestBox"></div>
     </div>
   </div>
 
@@ -496,7 +515,7 @@
   </div>
 </div>
 
-<!-- Bottom Navigation — Center Floating Database Search Button -->
+<!-- Bottom Navigation -->
 <nav class="bottom-nav">
   <button class="nav-item active" id="navHome">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -527,13 +546,12 @@
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
   const CHANNEL_HANDLE = "@SKY_HD_MOVIEZ";
+  const SUGGEST_API = "https://sky-hd-bot.skyhd.workers.dev/api/suggest";
 
-  // === Database Search Bot Config (edit here OR set in settings.json) ===
-  const DB_API_URL = "";        // e.g. "https://your-bot.koyeb.app" (empty = Telegram Bot redirect mode)
-  const DB_BOT_USERNAME = "";   // e.g. "YourAutoFilterBot" (without @)
-  const DB_GROUP_URL = "";      // e.g. "https://telegram.me/YourFilterGroup"
+  const DB_API_URL = "";
+  const DB_BOT_USERNAME = "";
+  const DB_GROUP_URL = "";
 
-  // Anti-copy / right-click / devtools shortcuts block
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("copy", e => e.preventDefault());
   document.addEventListener("cut", e => e.preventDefault());
@@ -557,7 +575,6 @@
     dbApiUrl: "",
     dbBotUsername: "",
     dbGroupUrl: "",
-    // backward compatibility keys
     archiveApiUrl: "",
     archiveBotUsername: "",
     archiveGroupUrl: ""
@@ -570,6 +587,9 @@
   let dbDebounceTimer = null;
   let dbAbortCtrl = null;
   let dbReqSeq = 0;
+
+  let suggestTimer = null;
+  let suggestAbort = null;
 
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({
@@ -588,8 +608,7 @@
     if (!Number.isFinite(b) || b <= 0) return "";
     const gb = b / (1024 * 1024 * 1024);
     if (gb >= 1) return `${gb.toFixed(2)} GB`;
-    const mb = b / (1024 * 1024);
-    return `${mb.toFixed(1)} MB`;
+    return `${(b / (1024 * 1024)).toFixed(1)} MB`;
   }
   function getDbApiBase() {
     return String(settings.dbApiUrl || settings.archiveApiUrl || DB_API_URL || "").trim().replace(/\/+$/, "");
@@ -637,21 +656,15 @@
     for (const [code, re] of langMap) {
       if (re.test(s)) langs.push(code);
     }
-    return {
-      quality: qual.slice(0, 2).join(" • "),
-      audio: langs.slice(0, 4).join("+")
-    };
+    return { quality: qual.slice(0, 2).join(" • "), audio: langs.slice(0, 4).join("+") };
   }
   function extractHostname(raw) {
     const s = String(raw || "").trim().replace(/\/+$/, "");
     if (!s) return "";
     try {
-      const withProto = /^https?:\/\//i.test(s) ? s : `https://${s}`;
-      const host = new URL(withProto).hostname.toLowerCase().replace(/^www\./, "");
+      const host = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`).hostname.toLowerCase().replace(/^www\./, "");
       return host.includes(".") ? host : "";
-    } catch {
-      return "";
-    }
+    } catch { return ""; }
   }
   function isDeadDomain(rawUrl) {
     if (!rawUrl || !Array.isArray(settings.deadDomains) || !settings.deadDomains.length) return false;
@@ -718,18 +731,61 @@
     const inp = document.getElementById("searchInput");
     const clearBtn = document.getElementById("searchClearBtn");
     header.classList.toggle("db-mode", showDbSearch);
-    inp.placeholder = showDbSearch ? "Search database files..." : "Search movies...";
+    inp.placeholder = showDbSearch ? "Movie name + year (e.g. Master 2021)" : "Search movies...";
     clearBtn.style.display = inp.value.trim() ? "flex" : "none";
   }
 
-  function updateActiveQuickChip(val) {
-    const norm = String(val || "").trim().toLowerCase();
-    document.querySelectorAll(".q-chip").forEach(chip => {
-      chip.classList.toggle("active", norm && chip.textContent.toLowerCase() === norm);
-    });
+  /* IMDb Live Autocomplete */
+  function hideSuggestions() {
+    const box = document.getElementById("suggestBox");
+    box.classList.remove("open");
+    box.innerHTML = "";
   }
+  function fetchImdbSuggestions(rawQ) {
+    const q = String(rawQ || "").trim();
+    if (suggestTimer) clearTimeout(suggestTimer);
+    if (suggestAbort) { suggestAbort.abort(); suggestAbort = null; }
+    if (q.length < 2) { hideSuggestions(); return; }
 
-  // Phone Back button closes modal instead of exiting website
+    suggestTimer = setTimeout(async () => {
+      const ctrl = new AbortController();
+      suggestAbort = ctrl;
+      try {
+        const res = await fetch(`${SUGGEST_API}?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        if (!res.ok) return;
+        const list = await res.json();
+        const box = document.getElementById("suggestBox");
+        if (!Array.isArray(list) || !list.length) { hideSuggestions(); return; }
+        box.innerHTML = "";
+        list.forEach(item => {
+          const el = document.createElement("div");
+          el.className = "suggest-item";
+          const poster = item.poster || "logo.png";
+          const fullQuery = item.year ? `${item.title} ${item.year}` : item.title;
+          el.innerHTML = `
+            <img src="${escapeHtml(poster)}" alt="" />
+            <div class="suggest-meta">
+              <div class="suggest-title">${escapeHtml(item.title)}</div>
+              ${item.year ? `<div class="suggest-year">${escapeHtml(item.year)}</div>` : ""}
+            </div>
+          `;
+          el.onclick = () => {
+            const inp = document.getElementById("searchInput");
+            inp.value = fullQuery;
+            hideSuggestions();
+            updateHeaderMode();
+            render(true);
+          };
+          box.appendChild(el);
+        });
+        box.classList.add("open");
+      } catch {}
+    }, 280);
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".search-pill-wrap")) hideSuggestions();
+  });
+
   function hideModals() {
     document.getElementById("modalBg").classList.remove("open");
     document.getElementById("joinBg").classList.remove("open");
@@ -852,6 +908,16 @@
     }
   }
 
+  function renderSearchTipBox() {
+    const tip = document.createElement("div");
+    tip.className = "search-tip-box";
+    tip.innerHTML = `
+      <div class="search-tip-top">Direct TG File Provider • All Old &amp; New Movies</div>
+      <div class="search-tip-sub">Search with <strong>Movie Name + Year</strong> &amp; correct spelling (e.g. Master 2021).</div>
+    `;
+    return tip;
+  }
+
   function render(immediateDb = false) {
     const main = document.getElementById("mainArea");
     const q = document.getElementById("searchInput").value.trim();
@@ -884,24 +950,7 @@
           <div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div>
         `;
         main.appendChild(headBar);
-
-        const tagsRow = document.createElement("div");
-        tagsRow.className = "quick-tags";
-        ["2026", "2025", "1080p", "720p", "4K", "Tamil", "Dual Audio"].forEach(tag => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "q-chip";
-          btn.textContent = tag;
-          btn.onclick = () => {
-            const inp = document.getElementById("searchInput");
-            inp.value = tag;
-            updateHeaderMode();
-            updateActiveQuickChip(tag);
-            updateDbResults(tag, true);
-          };
-          tagsRow.appendChild(btn);
-        });
-        main.appendChild(tagsRow);
+        main.appendChild(renderSearchTipBox());
 
         const sec = document.createElement("section");
         sec.className = "section";
@@ -910,7 +959,6 @@
         sec.appendChild(dbResWrap);
         main.appendChild(sec);
       }
-      updateActiveQuickChip(q);
       updateDbResults(q, immediateDb);
       return;
     }
@@ -919,31 +967,34 @@
 
     if (qLower) {
       const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(qLower));
-      renderGridSection(
-        main,
-        `Results for "${q}"`,
-        list,
-        "No matching movie found in latest updates."
-      );
-
-      // Clean single button that switches to Database Search carrying the exact query
-      const prompt = document.createElement("div");
-      prompt.className = "db-prompt-box";
-      prompt.innerHTML = `
-        <div class="db-prompt-text">
-          ${list.length
-            ? `Want older prints or more qualities for <strong>"${escapeHtml(q)}"</strong>?`
-            : `Try searching our full file bot database for <strong>"${escapeHtml(q)}"</strong>.`}
+      if (list.length) {
+        renderGridSection(main, `Results for "${q}"`, list, "");
+      }
+      // Automatic Database Search right below (or immediately when 0 local cards found)
+      const headBar = document.createElement("div");
+      headBar.className = "db-head-bar";
+      headBar.style.marginTop = list.length ? "10px" : "0";
+      const apiLive = Boolean(getDbApiBase());
+      headBar.innerHTML = `
+        <div class="db-head-left">
+          <div class="sec-title">Database Results</div>
+          <span class="db-mode-badge ${apiLive ? "" : "bot-mode"}">
+            <span class="pulse-dot"></span>${apiLive ? "Live DB" : "Bot Mode"}
+          </span>
         </div>
+        <div class="sec-more" id="dbCountTag" style="color:var(--muted)"></div>
       `;
-      const dbBtn = document.createElement("button");
-      dbBtn.type = "button";
-      dbBtn.className = "btn-full btn-accent";
-      dbBtn.style.marginBottom = "0";
-      dbBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Database Search`;
-      dbBtn.onclick = () => openDbSearchPage(q);
-      prompt.appendChild(dbBtn);
-      main.appendChild(prompt);
+      main.appendChild(headBar);
+      main.appendChild(renderSearchTipBox());
+
+      const sec = document.createElement("section");
+      sec.className = "section";
+      const dbResWrap = document.createElement("div");
+      dbResWrap.id = "dbResultsWrap";
+      sec.appendChild(dbResWrap);
+      main.appendChild(sec);
+
+      updateDbResults(q, immediateDb);
       return;
     }
 
@@ -1052,10 +1103,7 @@
     for (let i = 0; i < 6; i++) {
       skels += `<div class="db-skel-line" style="animation-delay:${i * 65}ms;"><div class="skel-bar" style="width:${90 - i * 5}%;"></div><div class="skel-bar short"></div></div>`;
     }
-    wrap.innerHTML = `
-      <div class="db-loader-bar"></div>
-      <div class="db-list">${skels}</div>
-    `;
+    wrap.innerHTML = `<div class="db-loader-bar"></div><div class="db-list">${skels}</div>`;
 
     dbDebounceTimer = setTimeout(async () => {
       const ctrl = new AbortController();
@@ -1072,17 +1120,14 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const payload = await res.json();
-        const items = Array.isArray(payload)
-          ? payload
-          : (payload.results || payload.files || []);
-
+        const items = Array.isArray(payload) ? payload : (payload.results || payload.files || []);
         if (countTag) countTag.textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
 
         if (!items.length) {
           renderDbFallbackBox(
             wrap,
             query,
-            `No exact files found for <strong>"${escapeHtml(query)}"</strong>. Try a shorter keyword or search on Telegram.`
+            `No exact files found for <strong>"${escapeHtml(query)}"</strong>. Check spelling or try <strong>Movie Name + Year</strong>.`
           );
           return;
         }
@@ -1108,9 +1153,7 @@
           moreBtn.className = "btn-full btn-dark";
           moreBtn.style.marginTop = "10px";
           moreBtn.style.marginBottom = "0";
-          const updateLabel = () => {
-            moreBtn.textContent = `Load More (${items.length - shown} remaining)`;
-          };
+          const updateLabel = () => { moreBtn.textContent = `Load More (${items.length - shown} remaining)`; };
           updateLabel();
           moreBtn.onclick = () => {
             appendBatch();
@@ -1180,20 +1223,12 @@
     document.getElementById("mFavBtn").classList.toggle("saved", getMyList().includes(String(m.id)));
 
     const rEl = document.getElementById("mRating");
-    if (m.rating) {
-      rEl.textContent = `⭐ ${m.rating} IMDb`;
-      rEl.style.display = "inline-block";
-    } else {
-      rEl.style.display = "none";
-    }
+    if (m.rating) { rEl.textContent = `⭐ ${m.rating} IMDb`; rEl.style.display = "inline-block"; }
+    else { rEl.style.display = "none"; }
 
     const ovEl = document.getElementById("mOverview");
-    if (m.overview) {
-      ovEl.textContent = m.overview;
-      ovEl.style.display = "block";
-    } else {
-      ovEl.style.display = "none";
-    }
+    if (m.overview) { ovEl.textContent = m.overview; ovEl.style.display = "block"; }
+    else { ovEl.style.display = "none"; }
 
     const castSec = document.getElementById("castSection");
     const castRow = document.getElementById("castRow");
@@ -1216,17 +1251,9 @@
     const vb = document.getElementById("verifyBox");
     vb.className = "verify-box" + (verified ? " ok" : "");
     document.getElementById("mHint").textContent = settings.verifyEnabled === false
-      ? (settings.directEnabled === false
-          ? "Direct links paused • Buttons open Telegram Bot"
-          : deadPresent
-          ? "Old server links open via Telegram Bot"
-          : "Direct downloads unlocked!")
+      ? (settings.directEnabled === false ? "Direct links paused • Buttons open Telegram Bot" : deadPresent ? "Old server links open via Telegram Bot" : "Direct downloads unlocked!")
       : verified
-      ? (settings.directEnabled === false
-          ? "Verified • Links open via Telegram Bot"
-          : deadPresent
-          ? "Verified • Blue buttons open via Telegram Bot"
-          : "Verified for today • Resets 12:00 AM IST")
+      ? (settings.directEnabled === false ? "Verified • Links open via Telegram Bot" : deadPresent ? "Verified • Blue buttons open via Telegram Bot" : "Verified for today • Resets 12:00 AM IST")
       : "Verify once/day • Unlocks all movies & Telegram files";
 
     const area = document.getElementById("actionArea");
@@ -1238,11 +1265,7 @@
       vbBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Verify to Unlock Links`;
       vbBtn.onclick = () => {
         if (settings.verifyUrl) location.href = settings.verifyUrl;
-        else {
-          localStorage.setItem("sky_verified_day", todayIST());
-          showToast("Verified for today!");
-          openModal(m);
-        }
+        else { localStorage.setItem("sky_verified_day", todayIST()); showToast("Verified for today!"); openModal(m); }
       };
       area.appendChild(vbBtn);
     } else {
@@ -1252,7 +1275,6 @@
         const sTabs = document.createElement("div");
         sTabs.className = "season-tabs";
         const epWrap = document.createElement("div");
-
         function renderSeason(sKey) {
           epWrap.innerHTML = "";
           const eps = m.seasons[sKey] || {};
@@ -1272,24 +1294,16 @@
               b.onclick = () => openExternal(getDownloadUrl(url, m.id));
               row.appendChild(b);
             }
-            card.appendChild(t);
-            card.appendChild(row);
-            epWrap.appendChild(card);
+            card.appendChild(t); card.appendChild(row); epWrap.appendChild(card);
           }
           sTabs.querySelectorAll(".s-tab").forEach(el => el.classList.toggle("active", el.dataset.s === sKey));
         }
-
         for (const sKey of sKeys) {
           const btn = document.createElement("button");
-          btn.className = "s-tab";
-          btn.dataset.s = sKey;
-          btn.textContent = sKey;
-          btn.onclick = () => renderSeason(sKey);
-          sTabs.appendChild(btn);
+          btn.className = "s-tab"; btn.dataset.s = sKey; btn.textContent = sKey;
+          btn.onclick = () => renderSeason(sKey); sTabs.appendChild(btn);
         }
-        area.appendChild(sTabs);
-        area.appendChild(epWrap);
-        renderSeason(sKeys[0]);
+        area.appendChild(sTabs); area.appendChild(epWrap); renderSeason(sKeys[0]);
       } else {
         const linksObj = (m.links && Object.keys(m.links).length) ? m.links : (m.shortLinks || {});
         const entries = Object.entries(linksObj);
@@ -1339,31 +1353,32 @@
   const searchInputEl = document.getElementById("searchInput");
   searchInputEl.oninput = () => {
     updateHeaderMode();
-    if (showDbSearch) {
-      updateActiveQuickChip(searchInputEl.value);
-      updateDbResults(searchInputEl.value);
-    } else {
-      render();
-    }
+    fetchImdbSuggestions(searchInputEl.value);
+    if (showDbSearch) updateDbResults(searchInputEl.value);
+    else render();
   };
   searchInputEl.onkeydown = e => {
     if (e.key === "Enter") {
+      hideSuggestions();
       searchInputEl.blur();
       render(true);
     }
   };
   document.getElementById("searchClearBtn").onclick = () => {
     searchInputEl.value = "";
+    hideSuggestions();
     updateHeaderMode();
-    updateActiveQuickChip("");
     if (showDbSearch) updateDbResults("");
     else render();
     searchInputEl.focus();
   };
-  document.getElementById("searchBtn").onclick = () => render(true);
+  document.getElementById("searchBtn").onclick = () => {
+    hideSuggestions();
+    render(true);
+  };
 
   document.querySelectorAll(".tab").forEach(t => { t.onclick = () => selectCat(t.dataset.cat); });
-  document.getElementById("logoBtn").onclick = () => { searchInputEl.value = ""; selectCat("All"); };
+  document.getElementById("logoBtn").onclick = () => { searchInputEl.value = ""; hideSuggestions(); selectCat("All"); };
   document.getElementById("mFavBtn").onclick = () => currentMovie && toggleMyList(currentMovie.id);
   document.getElementById("waShareBtn").onclick = () => currentMovie && shareMovieWithPoster(currentMovie);
   document.getElementById("closeModal").onclick = closeModalSafe;
@@ -1371,7 +1386,7 @@
   document.getElementById("modalBg").onclick = e => { if (e.target.id === "modalBg") closeModalSafe(); };
   document.getElementById("joinBg").onclick = e => { if (e.target.id === "joinBg") closeModalSafe(); };
 
-  document.getElementById("navHome").onclick = () => { searchInputEl.value = ""; selectCat("All"); };
+  document.getElementById("navHome").onclick = () => { searchInputEl.value = ""; hideSuggestions(); selectCat("All"); };
   document.getElementById("navSeries").onclick = () => selectCat("Web Series");
   document.getElementById("navDbSearch").onclick = () => openDbSearchPage(null);
   document.getElementById("navSaved").onclick = () => { showSaved = true; showDbSearch = false; setNav("navSaved"); render(); };
@@ -1413,34 +1428,22 @@
           const rawBlob = await res.blob();
           const brandedBlob = await createBrandedPoster(rawBlob, movie);
           const file = new File([brandedBlob], "skyhd-poster.jpg", { type: "image/jpeg" });
-          if (navigator.canShare({ files: [file] })) {
-            files = [file];
-          }
+          if (navigator.canShare({ files: [file] })) files = [file];
         }
       }
-
       if (navigator.share) {
-        await navigator.share({
-          title: `${movie.title} (${movie.year || ""})`,
-          text,
-          ...(files.length ? { files } : {})
-        });
+        await navigator.share({ title: `${movie.title} (${movie.year || ""})`, text, ...(files.length ? { files } : {}) });
       } else {
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
       }
     } catch (err) {
-      if (err.name !== "AbortError") {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-      }
+      if (err.name !== "AbortError") window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
   }
 
   function loadLocalImage(src) {
     return new Promise((resolve) => {
-      if (location.protocol === "file:") {
-        resolve(null);
-        return;
-      }
+      if (location.protocol === "file:") { resolve(null); return; }
       const im = new Image();
       im.onload = () => resolve(im);
       im.onerror = () => resolve(null);
@@ -1456,53 +1459,38 @@
 
       function roundRectPath(ctx, x, y, w, h, r) {
         const rr = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + rr, y);
-        ctx.arcTo(x + w, y, x + w, y + h, rr);
-        ctx.arcTo(x + w, y + h, x, y + h, rr);
-        ctx.arcTo(x, y + h, x, y, rr);
-        ctx.arcTo(x, y, x + w, y, rr);
-        ctx.closePath();
+        ctx.beginPath(); ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath();
       }
-
       function drawStar(ctx, cx, cy, outerR, innerR) {
         ctx.beginPath();
         for (let i = 0; i < 10; i++) {
           const angle = -Math.PI / 2 + (i * Math.PI) / 5;
           const r = i % 2 === 0 ? outerR : innerR;
-          const x = cx + Math.cos(angle) * r;
-          const y = cy + Math.sin(angle) * r;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          const x = cx + Math.cos(angle) * r, y = cy + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.closePath();
       }
-
       function fitText(ctx, text, maxWidth) {
         const s = String(text || "");
         if (ctx.measureText(s).width <= maxWidth) return s;
         let out = s;
-        while (out.length > 1 && ctx.measureText(out + "…").width > maxWidth) {
-          out = out.slice(0, -1);
-        }
+        while (out.length > 1 && ctx.measureText(out + "…").width > maxWidth) out = out.slice(0, -1);
         return out.trimEnd() + "…";
       }
-
       function wrapLines(ctx, text, maxWidth, maxLines) {
         const words = String(text || "").trim().split(/\s+/).filter(Boolean);
         if (!words.length) return [];
-        const lines = [];
-        let current = words[0];
+        const lines = []; let current = words[0];
         for (let i = 1; i < words.length; i++) {
           const test = `${current} ${words[i]}`;
-          if (ctx.measureText(test).width <= maxWidth) {
-            current = test;
-          } else {
-            lines.push(current);
-            current = words[i];
+          if (ctx.measureText(test).width <= maxWidth) current = test;
+          else {
+            lines.push(current); current = words[i];
             if (lines.length === maxLines - 1) {
-              const rest = [current, ...words.slice(i + 1)].join(" ");
-              lines.push(fitText(ctx, rest, maxWidth));
+              lines.push(fitText(ctx, [current, ...words.slice(i + 1)].join(" "), maxWidth));
               return lines;
             }
           }
@@ -1510,320 +1498,102 @@
         lines.push(fitText(ctx, current, maxWidth));
         return lines;
       }
-
       function drawCoverImage(ctx, image, x, y, w, h, alignY = 0.2) {
-        const srcRatio = image.width / (image.height || 1);
-        const dstRatio = w / h;
+        const srcRatio = image.width / (image.height || 1), dstRatio = w / h;
         let sx = 0, sy = 0, sw = image.width, sh = image.height;
-        if (srcRatio > dstRatio) {
-          sw = image.height * dstRatio;
-          sx = (image.width - sw) / 2;
-        } else {
-          sh = image.width / dstRatio;
-          sy = (image.height - sh) * alignY;
-        }
+        if (srcRatio > dstRatio) { sw = image.height * dstRatio; sx = (image.width - sw) / 2; }
+        else { sh = image.width / dstRatio; sy = (image.height - sh) * alignY; }
         ctx.drawImage(image, sx, sy, sw, sh, x, y, w, h);
       }
-
       function drawBorderedPill(ctx, cx, y, w, h, r, strokeColor, fillColor, lineWidth = 2) {
         roundRectPath(ctx, cx - w / 2, y, w, h, r);
-        ctx.fillStyle = fillColor;
-        ctx.fill();
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
+        ctx.fillStyle = fillColor; ctx.fill(); ctx.strokeStyle = strokeColor; ctx.lineWidth = lineWidth; ctx.stroke();
       }
 
       img.onload = () => {
         try {
-          const W = 720;
-          const H = 1080;
-          const borderX = 24;
-          const borderY = 24;
-          const borderW = W - 48;
-          const borderH = H - 48;
-          const borderR = 26;
-          const bottomBorderY = borderY + borderH;
-          const maxRowW = borderW - 44;
-          const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-          const GOLD = "#FFD700";
-
-          const canvas = document.createElement("canvas");
-          canvas.width = W;
-          canvas.height = H;
+          const W = 720, H = 1080, borderX = 24, borderY = 24, borderW = W - 48, borderH = H - 48, borderR = 26, bottomBorderY = borderY + borderH, maxRowW = borderW - 44;
+          const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", GOLD = "#FFD700";
+          const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
           const ctx = canvas.getContext("2d");
-
-          ctx.fillStyle = "#000000";
-          ctx.fillRect(0, 0, W, H);
-
-          ctx.save();
-          roundRectPath(ctx, borderX + 2, borderY + 2, borderW - 4, borderH - 4, borderR - 2);
-          ctx.clip();
-
-          // 1. Poster artwork
+          ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H);
+          ctx.save(); roundRectPath(ctx, borderX + 2, borderY + 2, borderW - 4, borderH - 4, borderR - 2); ctx.clip();
           const srcRatio = img.width / (img.height || 1);
           if (srcRatio > 0.92) {
-            ctx.save();
-            if ("filter" in ctx) ctx.filter = "blur(18px) brightness(0.38)";
+            ctx.save(); if ("filter" in ctx) ctx.filter = "blur(18px) brightness(0.38)";
             drawCoverImage(ctx, img, borderX - 20, borderY - 20, borderW + 40, borderH + 40, 0.5);
-            if ("filter" in ctx) ctx.filter = "none";
-            ctx.restore();
-
-            ctx.fillStyle = "rgba(0,0,0,0.45)";
-            ctx.fillRect(borderX, borderY, borderW, borderH);
-
-            const frameMaxW = borderW - 44;
-            const frameMaxH = 520;
-            const scale = Math.min(frameMaxW / img.width, frameMaxH / img.height);
-            const dw = Math.round(img.width * scale);
-            const dh = Math.round(img.height * scale);
-            const dx = Math.round(borderX + (borderW - dw) / 2);
-            const dy = Math.round(borderY + 125 + (frameMaxH - dh) / 2);
-
-            ctx.save();
-            roundRectPath(ctx, dx, dy, dw, dh, 14);
-            ctx.clip();
-            ctx.drawImage(img, dx, dy, dw, dh);
-            ctx.restore();
-          } else {
-            drawCoverImage(ctx, img, borderX, borderY, borderW, borderH, 0.16);
-          }
-
-          // 2. Top dark fade
+            if ("filter" in ctx) ctx.filter = "none"; ctx.restore();
+            ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(borderX, borderY, borderW, borderH);
+            const scale = Math.min((borderW - 44) / img.width, 520 / img.height);
+            const dw = Math.round(img.width * scale), dh = Math.round(img.height * scale);
+            const dx = Math.round(borderX + (borderW - dw) / 2), dy = Math.round(borderY + 125 + (520 - dh) / 2);
+            ctx.save(); roundRectPath(ctx, dx, dy, dw, dh, 14); ctx.clip(); ctx.drawImage(img, dx, dy, dw, dh); ctx.restore();
+          } else { drawCoverImage(ctx, img, borderX, borderY, borderW, borderH, 0.16); }
           const topGrad = ctx.createLinearGradient(0, borderY, 0, borderY + 150);
-          topGrad.addColorStop(0, "rgba(0,0,0,0.72)");
-          topGrad.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = topGrad;
-          ctx.fillRect(borderX, borderY, borderW, 150);
-
-          // 3. Bottom fade to solid pitch black
+          topGrad.addColorStop(0, "rgba(0,0,0,0.72)"); topGrad.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = topGrad; ctx.fillRect(borderX, borderY, borderW, 150);
           const botGradStart = borderY + Math.round(borderH * 0.52);
           const botGrad = ctx.createLinearGradient(0, botGradStart, 0, borderY + Math.round(borderH * 0.80));
-          botGrad.addColorStop(0, "rgba(0,0,0,0)");
-          botGrad.addColorStop(0.55, "rgba(0,0,0,0.86)");
-          botGrad.addColorStop(1, "rgba(0,0,0,1)");
-          ctx.fillStyle = botGrad;
-          ctx.fillRect(borderX, botGradStart, borderW, bottomBorderY - botGradStart);
-
-          // 4. Top-left Quality pill
+          botGrad.addColorStop(0, "rgba(0,0,0,0)"); botGrad.addColorStop(0.55, "rgba(0,0,0,0.86)"); botGrad.addColorStop(1, "rgba(0,0,0,1)");
+          ctx.fillStyle = botGrad; ctx.fillRect(borderX, botGradStart, borderW, bottomBorderY - botGradStart);
           const qBadgeText = fitText(ctx, (movie.quality || "HQ HD").toUpperCase(), 240);
           ctx.font = `900 18px ${FONT}`;
-          const qbPadX = 18;
-          const qbW = ctx.measureText(qBadgeText).width + qbPadX * 2;
-          const qbH = 40;
-          const qbX = borderX + 22;
-          const qbY = borderY + 22;
-          roundRectPath(ctx, qbX, qbY, qbW, qbH, 10);
-          ctx.fillStyle = "rgba(0,0,0,0.85)";
-          ctx.fill();
-          ctx.strokeStyle = GOLD;
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.fillStyle = GOLD;
-          ctx.textBaseline = "middle";
-          ctx.fillText(qBadgeText, qbX + qbPadX, qbY + qbH / 2 + 1);
-
-          // 5. Top-right brand logo badge
-          const logoSize = 68;
-          const lx = borderX + borderW - 22 - logoSize;
-          const ly = borderY + 20;
+          const qbW = ctx.measureText(qBadgeText).width + 36, qbH = 40, qbX = borderX + 22, qbY = borderY + 22;
+          roundRectPath(ctx, qbX, qbY, qbW, qbH, 10); ctx.fillStyle = "rgba(0,0,0,0.85)"; ctx.fill(); ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = GOLD; ctx.textBaseline = "middle"; ctx.fillText(qBadgeText, qbX + 18, qbY + qbH / 2 + 1);
+          const logoSize = 68, lx = borderX + borderW - 22 - logoSize, ly = borderY + 20;
           if (logoImg) {
-            ctx.save();
-            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14);
-            ctx.fillStyle = "#000000";
-            ctx.fill();
-            ctx.clip();
-            ctx.drawImage(logoImg, lx, ly, logoSize, logoSize);
-            ctx.restore();
-            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14);
-            ctx.strokeStyle = "rgba(255,215,0,0.55)";
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          } else {
-            const fbW = 104, fbH = 40;
-            const fx = borderX + borderW - 22 - fbW;
-            roundRectPath(ctx, fx, qbY, fbW, fbH, 10);
-            ctx.fillStyle = "rgba(0,0,0,0.85)";
-            ctx.fill();
-            ctx.strokeStyle = GOLD;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.fillStyle = "#FFFFFF";
-            ctx.font = `900 16px ${FONT}`;
-            ctx.textBaseline = "middle";
-            ctx.fillText("SKY HD", fx + 18, qbY + fbH / 2 + 1);
+            ctx.save(); roundRectPath(ctx, lx, ly, logoSize, logoSize, 14); ctx.fillStyle = "#000000"; ctx.fill(); ctx.clip(); ctx.drawImage(logoImg, lx, ly, logoSize, logoSize); ctx.restore();
+            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14); ctx.strokeStyle = "rgba(255,215,0,0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
           }
-
-          // 6. Telegram-style bordered info pills
           let cursorY = bottomBorderY - 40;
-
-          const joinText = `JOIN : ${CHANNEL_HANDLE}`;
-          const row3H = 42;
-          const row3Top = cursorY - row3H;
-          ctx.font = `800 17px ${FONT}`;
-          const joinW = ctx.measureText(joinText).width + 38;
-
+          const joinText = `JOIN : ${CHANNEL_HANDLE}`, row3H = 42, row3Top = cursorY - row3H;
+          ctx.font = `800 17px ${FONT}`; const joinW = ctx.measureText(joinText).width + 38;
           if (movie.rating) {
-            const imdbText = `${movie.rating}/10`;
-            const starGap = 22;
-            const imdbW = ctx.measureText(imdbText).width + 30 + starGap;
-            const gap3 = 12;
-            const total3 = imdbW + gap3 + joinW;
-            const startX3 = (W - total3) / 2;
-
+            const imdbText = `${movie.rating}/10`, imdbW = ctx.measureText(imdbText).width + 52, total3 = imdbW + 12 + joinW, startX3 = (W - total3) / 2;
             drawBorderedPill(ctx, startX3 + imdbW / 2, row3Top, imdbW, row3H, 11, GOLD, "#000000", 2);
-            drawStar(ctx, startX3 + 21, row3Top + row3H / 2, 7.5, 3.5);
-            ctx.fillStyle = GOLD;
-            ctx.fill();
-            ctx.fillStyle = "#FFFFFF";
-            ctx.textBaseline = "middle";
-            ctx.fillText(imdbText, startX3 + 15 + starGap, row3Top + row3H / 2 + 1);
-
-            const jCx = startX3 + imdbW + gap3 + joinW / 2;
+            drawStar(ctx, startX3 + 21, row3Top + row3H / 2, 7.5, 3.5); ctx.fillStyle = GOLD; ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.textBaseline = "middle"; ctx.fillText(imdbText, startX3 + 37, row3Top + row3H / 2 + 1);
+            const jCx = startX3 + imdbW + 12 + joinW / 2;
             drawBorderedPill(ctx, jCx, row3Top, joinW, row3H, 11, GOLD, "#000000", 2);
-            ctx.fillStyle = GOLD;
-            ctx.textAlign = "center";
-            ctx.fillText(joinText, jCx, row3Top + row3H / 2 + 1);
-            ctx.textAlign = "left";
+            ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.fillText(joinText, jCx, row3Top + row3H / 2 + 1); ctx.textAlign = "left";
           } else {
             drawBorderedPill(ctx, W / 2, row3Top, Math.min(joinW, maxRowW), row3H, 11, GOLD, "#000000", 2);
-            ctx.fillStyle = GOLD;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(joinText, W / 2, row3Top + row3H / 2 + 1);
-            ctx.textAlign = "left";
+            ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(joinText, W / 2, row3Top + row3H / 2 + 1); ctx.textAlign = "left";
           }
-
           cursorY = row3Top - 14;
-
-          const audioText = `AUDIO : ${(movie.audio || "TAMIL").toUpperCase()}`;
-          const qualText = `QUALITY : ${(movie.quality || "HQ HD").toUpperCase()}`;
-          const sKeys = movie.seasons && typeof movie.seasons === "object"
-            ? Object.keys(movie.seasons).sort()
-            : [];
-          const rightRow2Text = sKeys.length
-            ? `${sKeys.length === 1 ? sKeys[0] : sKeys[0] + "-" + sKeys[sKeys.length - 1]} • ${(movie.quality || "HD").toUpperCase()}`
-            : qualText;
-
-          let r2Font = 16;
-          const r2Gap = 12;
-          const r2H = 42;
-          const r2PadX = 18;
-          ctx.font = `800 ${r2Font}px ${FONT}`;
-          let aW = ctx.measureText(audioText).width + r2PadX * 2;
-          let qW = ctx.measureText(rightRow2Text).width + r2PadX * 2;
-
-          if (aW + r2Gap + qW > maxRowW) {
-            r2Font = 14;
-            ctx.font = `800 ${r2Font}px ${FONT}`;
-            aW = ctx.measureText(audioText).width + 28;
-            qW = ctx.measureText(rightRow2Text).width + 28;
-          }
-
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-
-          if (aW + r2Gap + qW <= maxRowW) {
-            const r2Top = cursorY - r2H;
-            const total2 = aW + r2Gap + qW;
-            const sx2 = (W - total2) / 2;
-
-            drawBorderedPill(ctx, sx2 + aW / 2, r2Top, aW, r2H, 10, GOLD, "#000000", 2);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillText(audioText, sx2 + aW / 2, r2Top + r2H / 2 + 1);
-
-            drawBorderedPill(ctx, sx2 + aW + r2Gap + qW / 2, r2Top, qW, r2H, 10, GOLD, "#000000", 2);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillText(rightRow2Text, sx2 + aW + r2Gap + qW / 2, r2Top + r2H / 2 + 1);
-
-            cursorY = r2Top - 14;
-          } else {
-            const qTop = cursorY - r2H;
-            const qFit = fitText(ctx, rightRow2Text, maxRowW - 32);
-            const qBoxW = Math.min(maxRowW, ctx.measureText(qFit).width + 34);
-            drawBorderedPill(ctx, W / 2, qTop, qBoxW, r2H, 10, GOLD, "#000000", 2);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillText(qFit, W / 2, qTop + r2H / 2 + 1);
-
-            const aTop = qTop - 10 - r2H;
-            const aFit = fitText(ctx, audioText, maxRowW - 32);
-            const aBoxW = Math.min(maxRowW, ctx.measureText(aFit).width + 34);
-            drawBorderedPill(ctx, W / 2, aTop, aBoxW, r2H, 10, GOLD, "#000000", 2);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillText(aFit, W / 2, aTop + r2H / 2 + 1);
-
-            cursorY = aTop - 14;
-          }
-
+          const audioText = `AUDIO : ${(movie.audio || "TAMIL").toUpperCase()}`, qualText = `QUALITY : ${(movie.quality || "HQ HD").toUpperCase()}`;
+          ctx.font = `800 16px ${FONT}`;
+          let aW = ctx.measureText(audioText).width + 36, qW = ctx.measureText(qualText).width + 36;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          const r2Top = cursorY - 42, sx2 = (W - (aW + 12 + qW)) / 2;
+          drawBorderedPill(ctx, sx2 + aW / 2, r2Top, aW, 42, 10, GOLD, "#000000", 2);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillText(audioText, sx2 + aW / 2, r2Top + 22);
+          drawBorderedPill(ctx, sx2 + aW + 12 + qW / 2, r2Top, qW, 42, 10, GOLD, "#000000", 2);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillText(qualText, sx2 + aW + 12 + qW / 2, r2Top + 22);
+          cursorY = r2Top - 14;
           const rawTitle = `${(movie.title || "MOVIE UPDATE").toUpperCase()} (${movie.year || "2026"})`;
-          let tFont = 30;
-          const tPadX = 28;
-          ctx.font = `900 ${tFont}px ${FONT}`;
-          let titleLines = [rawTitle];
-          if (ctx.measureText(rawTitle).width > maxRowW - tPadX * 2) {
-            tFont = 25;
-            ctx.font = `900 ${tFont}px ${FONT}`;
-            if (ctx.measureText(rawTitle).width > maxRowW - tPadX * 2) {
-              titleLines = wrapLines(ctx, rawTitle, maxRowW - tPadX * 2, 2);
-            }
-          }
-          const tLineH = tFont + 8;
-          const maxLineW = Math.max(...titleLines.map(l => ctx.measureText(l).width));
-          const tBoxW = Math.min(maxRowW, Math.max(260, maxLineW + tPadX * 2));
-          const tBoxH = titleLines.length * tLineH + 20;
-          const tTop = cursorY - tBoxH;
-
+          ctx.font = `900 28px ${FONT}`;
+          const titleLines = wrapLines(ctx, rawTitle, maxRowW - 56, 2);
+          const tLineH = 36, maxLineW = Math.max(...titleLines.map(l => ctx.measureText(l).width));
+          const tBoxW = Math.min(maxRowW, Math.max(260, maxLineW + 56)), tBoxH = titleLines.length * tLineH + 20, tTop = cursorY - tBoxH;
           drawBorderedPill(ctx, W / 2, tTop, tBoxW, tBoxH, 14, GOLD, "#000000", 2.4);
           ctx.fillStyle = "#FFFFFF";
-          ctx.font = `900 ${tFont}px ${FONT}`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          const firstLineCenterY = tTop + (tBoxH - (titleLines.length - 1) * tLineH) / 2 + 1;
-          titleLines.forEach((line, idx) => {
-            ctx.fillText(line, W / 2, firstLineCenterY + idx * tLineH);
-          });
-          ctx.textAlign = "left";
-
-          ctx.restore();
-
-          // 7. Outer rounded gold frame border
-          roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR);
-          ctx.strokeStyle = GOLD;
-          ctx.lineWidth = 3.5;
-          ctx.stroke();
-
-          // 8. Centered "SKY HD LINKZ" on bottom border line
-          const brandLeft = "SKY HD ";
-          const brandRight = "LINKZ";
-          ctx.font = `900 31px ${FONT}`;
-          ctx.textBaseline = "middle";
-          const leftW = ctx.measureText(brandLeft).width;
-          const rightW = ctx.measureText(brandRight).width;
-          const totalBrandW = leftW + rightW;
-          const gapPad = 20;
-
-          ctx.fillStyle = "#000000";
-          ctx.fillRect((W - totalBrandW) / 2 - gapPad, bottomBorderY - 22, totalBrandW + gapPad * 2, 44);
-
-          const bx = (W - totalBrandW) / 2;
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillText(brandLeft, bx, bottomBorderY + 1);
-          ctx.fillStyle = GOLD;
-          ctx.fillText(brandRight, bx + leftW, bottomBorderY + 1);
-
+          const firstY = tTop + (tBoxH - (titleLines.length - 1) * tLineH) / 2 + 1;
+          titleLines.forEach((line, idx) => ctx.fillText(line, W / 2, firstY + idx * tLineH));
+          ctx.textAlign = "left"; ctx.restore();
+          roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR); ctx.strokeStyle = GOLD; ctx.lineWidth = 3.5; ctx.stroke();
+          const brandLeft = "SKY HD ", brandRight = "LINKZ";
+          ctx.font = `900 31px ${FONT}`; ctx.textBaseline = "middle";
+          const leftW = ctx.measureText(brandLeft).width, rightW = ctx.measureText(brandRight).width, totalBrandW = leftW + rightW;
+          ctx.fillStyle = "#000000"; ctx.fillRect((W - totalBrandW) / 2 - 20, bottomBorderY - 22, totalBrandW + 40, 44);
+          ctx.fillStyle = "#FFFFFF"; ctx.fillText(brandLeft, (W - totalBrandW) / 2, bottomBorderY + 1);
+          ctx.fillStyle = GOLD; ctx.fillText(brandRight, (W - totalBrandW) / 2 + leftW, bottomBorderY + 1);
           URL.revokeObjectURL(objectUrl);
           canvas.toBlob((out) => resolve(out || blob), "image/jpeg", 0.92);
-        } catch {
-          URL.revokeObjectURL(objectUrl);
-          resolve(blob);
-        }
+        } catch { URL.revokeObjectURL(objectUrl); resolve(blob); }
       };
-
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        resolve(blob);
-      };
-
+      img.onerror = () => { URL.revokeObjectURL(objectUrl); resolve(blob); };
       img.src = objectUrl;
     });
   }

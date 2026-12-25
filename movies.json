@@ -1,5 +1,68 @@
 [
   {
+    "id": "886141",
+    "title": "Cosmic Samson",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "6.9",
+    "overview": "Samson Joseph is an aspiring filmmaker, who fails to find a breakthrough in his career. One day, an unexpected event takes place in his life, completely changing his destiny.",
+    "cast": [
+      {
+        "name": "Sandeep Pradeep",
+        "character": "Samson Joseph",
+        "photo": "https://image.tmdb.org/t/p/w185/l7hFGLQH35HLf317K8RnvzHO4TW.jpg"
+      },
+      {
+        "name": "Govind Krishna",
+        "character": "Savio",
+        "photo": "https://image.tmdb.org/t/p/w185/e4zF8j94a25Cal5r8ztTei9E6C4.jpg"
+      },
+      {
+        "name": "Anuraj OB",
+        "character": "Jaimon",
+        "photo": "https://image.tmdb.org/t/p/w185/3sOaLataDZ8o9mIGTcv7HxaawLt.jpg"
+      },
+      {
+        "name": "Riyaa Jithu",
+        "character": "Ann",
+        "photo": ""
+      },
+      {
+        "name": "Mukesh",
+        "character": "Joseph",
+        "photo": "https://image.tmdb.org/t/p/w185/pr71Cnvv2ouNKGDRmfPoMnSgWlh.jpg"
+      },
+      {
+        "name": "Miya George",
+        "character": "Sherin Sebastian",
+        "photo": "https://image.tmdb.org/t/p/w185/uO6GaN8qNLM5FRu6KGDeooVu6LL.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/bLZt3m1itByeC8PubRkRQ3Lmqey.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "417.14MB": "https://filetolink.omgxserver3.workers.dev/watch/40409"
+    },
+    "shortLinks": {
+      "417.14MB": "https://vplink.in/KeIPam"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 493,
+        "size": "417.14MB",
+        "cleanName": "- Cosmic Samson (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/KeIPam"
+      }
+    ],
+    "channelPostId": 290,
+    "updatedAt": 1798199886141,
+    "mainPostId": 111
+  },
+  {
     "id": "260276",
     "title": "Aagayathil Oru Thaaragai",
     "year": "2026",

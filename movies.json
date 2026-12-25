@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "497.62MB": "https://filetolink.omgxserver3.workers.dev/watch/40487",
+      "788.47MB": "https://filetolink.omgxserver3.workers.dev/watch/40480",
       "1.66GB": "https://filetolink.omgxserver4.workers.dev/watch/40481",
       "2.42GB": "https://filetolink.omgxserver2.workers.dev/watch/40482"
     },
     "shortLinks": {
       "497.62MB": "https://vplink.in/ALNg6h",
+      "788.47MB": "https://vplink.in/z0WxCd",
       "1.66GB": "https://vplink.in/GNgj0",
       "2.42GB": "https://vplink.in/k1n0H"
     },
@@ -72,10 +74,16 @@
         "size": "497.62MB",
         "cleanName": "- Haiwaan (2026) HQ HDRip - x264 - [Tam + Tel + Hin + Mal] - AAC - 500MB - ESub",
         "shortUrl": "https://vplink.in/ALNg6h"
+      },
+      {
+        "msgId": 507,
+        "size": "788.47MB",
+        "cleanName": "- Haiwaan (2026) HQ HDRip - x264 - [Tam + Tel + Hin + Mal] - AAC - 800MB - ESub",
+        "shortUrl": "https://vplink.in/z0WxCd"
       }
     ],
     "channelPostId": 291,
-    "updatedAt": 1798207314917,
+    "updatedAt": 1798207319354,
     "mainPostId": 113
   },
   {

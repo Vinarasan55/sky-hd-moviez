@@ -4,7 +4,7 @@
     "title": "Signal at 11:30",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "",
     "overview": "A late night commute turns into a nightmare when a sudden road encounter triggers pure chaos. Santhosh Prathap and Bhavya Trikha race across dark city streets to escape deadly pursuers in the dark shadows before dawn breaks.",
@@ -47,16 +47,24 @@
       "366.2MB": "https://filetolink.omgxserver2.workers.dev/watch/40489",
       "462.67MB": "https://filetolink.omgxserver1.workers.dev/watch/40490",
       "603.85MB": "https://filetolink.omgxserver4.workers.dev/watch/40492",
-      "886.57MB": "https://filetolink.omgxserver4.workers.dev/watch/40491"
+      "886.57MB": "https://filetolink.omgxserver4.workers.dev/watch/40491",
+      "2.63GB": "https://filetolink.omgxserver1.workers.dev/watch/40497"
     },
     "shortLinks": {
       "366.2MB": "https://vplink.in/syvXk",
       "462.67MB": "https://vplink.in/yMJo",
       "603.85MB": "https://vplink.in/AI3Bf7",
-      "886.57MB": "https://vplink.in/pXQ2"
+      "886.57MB": "https://vplink.in/pXQ2",
+      "2.63GB": "https://vplink.in/IRNp8"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 512,
+        "size": "2.63GB",
+        "cleanName": "- Signal at 11 30 (2026) Tamil TRUE WEB-DL - 1080p - AVC - (DD+2 0 - 224Kbps & AAC 2 0) - 2 6GB - ESub",
+        "shortUrl": "https://vplink.in/IRNp8"
+      },
       {
         "msgId": 508,
         "size": "366.2MB",
@@ -83,7 +91,7 @@
       }
     ],
     "channelPostId": 292,
-    "updatedAt": 1798207403181,
+    "updatedAt": 1798207411010,
     "mainPostId": 114
   },
   {

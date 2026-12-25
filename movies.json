@@ -46,15 +46,23 @@
     "links": {
       "331.59MB": "https://filetolink.omgxserver3.workers.dev/watch/40315",
       "501.5MB": "https://filetolink.omgxserver1.workers.dev/watch/40312",
-      "800.5MB": "https://filetolink.omgxserver2.workers.dev/watch/40313"
+      "800.5MB": "https://filetolink.omgxserver2.workers.dev/watch/40313",
+      "1.76GB": "https://filetolink.omgxserver4.workers.dev/watch/40314"
     },
     "shortLinks": {
       "331.59MB": "https://vplink.in/BbpBFj",
       "501.5MB": "https://vplink.in/tABW6",
-      "800.5MB": "https://vplink.in/7wa95R"
+      "800.5MB": "https://vplink.in/7wa95R",
+      "1.76GB": "https://vplink.in/auzL"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 475,
+        "size": "1.76GB",
+        "cleanName": "- Vrushakarma (2026) Tamil HQ HDRip - 720p - x264 - (DD+5 1 - 192Kbps & AAC) - 1 5GB - ESub",
+        "shortUrl": "https://vplink.in/auzL"
+      },
       {
         "msgId": 474,
         "size": "331.59MB",
@@ -75,7 +83,7 @@
       }
     ],
     "channelPostId": 287,
-    "updatedAt": 1798195008096,
+    "updatedAt": 1798195012106,
     "mainPostId": 107
   },
   {

@@ -6,6 +6,8 @@
   <title>SKY HD LinkZ</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
+ <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070b10">
 
   <style>
     :root {
@@ -427,6 +429,39 @@
       background: var(--grad); color: #041016; padding: 8px 16px; border-radius: 999px;
       font-weight: 900; font-size: 0.8rem; display: none; z-index: 70;
     }
+        /* Install App Popup Banner */
+    .install-popup {
+      position: fixed;
+      left: 12px; right: 12px;
+      bottom: calc(78px + env(safe-area-inset-bottom));
+      max-width: 440px; margin: 0 auto;
+      background: #0f1620;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: none; align-items: center; gap: 12px;
+      z-index: 55;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+    }
+    .install-popup.show { display: flex; }
+    .install-popup img {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    }
+    .install-info { flex: 1; min-width: 0; }
+    .install-title { font-size: 0.86rem; font-weight: 900; color: #f8fafc; }
+    .install-sub { font-size: 0.72rem; color: #94a3b8; }
+    .install-btn {
+      background: linear-gradient(135deg, #38bdf8, #00e08a);
+      color: #041016; border: none; border-radius: 10px;
+      padding: 8px 14px; font-size: 0.78rem; font-weight: 900;
+      text-transform: uppercase; cursor: pointer; flex-shrink: 0;
+    }
+    .install-close {
+      background: none; border: none; color: #94a3b8;
+      font-size: 1.2rem; font-weight: 800; cursor: pointer;
+      padding: 2px 4px; flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -542,6 +577,16 @@
 </nav>
 
 <div class="toast" id="toast"></div>
+<!-- Install App Popup -->
+<div class="install-popup" id="installPopup">
+  <img src="logo.png" alt="SKY HD">
+  <div class="install-info">
+    <div class="install-title">Install SKY HD App</div>
+    <div class="install-sub">Faster search • Full-screen experience</div>
+  </div>
+  <button type="button" class="install-btn" id="installAppBtn">Install</button>
+  <button type="button" class="install-close" id="installCloseBtn" aria-label="Close">×</button>
+</div>
 
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
@@ -569,7 +614,7 @@
     deadDomains: [],
     verifyUrl: "",
     howto: "",
-    telegram: "https://telegram.me/sky_hd_moviez",
+    telegram: "https://telegram.me/sky_hd_linkz",
     telegramGroup: "",
     whatsapp: "",
     dbApiUrl: "",
@@ -1612,6 +1657,43 @@
       img.src = objectUrl;
     });
   }
+  // Service Worker Register
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  // Install App Popup (beforeinstallprompt)
+  let deferredPrompt = null;
+  const installPopup = document.getElementById("installPopup");
+  const installAppBtn = document.getElementById("installAppBtn");
+  const installCloseBtn = document.getElementById("installCloseBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (sessionStorage.getItem("sky_install_closed") !== "1") {
+      installPopup.classList.add("show");
+    }
+  });
+
+  installAppBtn.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installPopup.classList.remove("show");
+    if (outcome === "accepted") showToast("App installed!");
+  };
+
+  installCloseBtn.onclick = () => {
+    installPopup.classList.remove("show");
+    sessionStorage.setItem("sky_install_closed", "1");
+  };
+
+  window.addEventListener("appinstalled", () => {
+    installPopup.classList.remove("show");
+    deferredPrompt = null;
+  });
 
   init();
 </script>

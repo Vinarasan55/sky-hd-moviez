@@ -827,6 +827,11 @@
       const found = movies.find(m => String(m.id) === String(mid));
       if (found) openModal(found);
     }
+
+    if (params.get("search") === "1") {
+      openDbSearchPage("");
+      setTimeout(() => document.getElementById("searchInput").focus(), 200);
+    }
   }
 
   function buildJoinPopup() {
@@ -1054,7 +1059,17 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </div>
     `;
-    row.onclick = () => openExternal(rawLink);
+    row.onclick = () => {
+      if (!isVerified()) {
+        if (settings.verifyUrl) {
+          location.href = settings.verifyUrl;
+        } else {
+          showToast("Please verify first to unlock files!");
+        }
+        return;
+      }
+      openExternal(rawLink);
+    };
     return row;
   }
 

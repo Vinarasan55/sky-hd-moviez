@@ -901,6 +901,17 @@
 
     buildJoinPopup();
     render();
+        // Load Live DB Stats Badge
+    const apiBase = getDbApiBase();
+    if (apiBase) {
+      fetch(`${apiBase}/api/stats`).then(r => r.ok ? r.json() : null).then(st => {
+        if (st && st.total_files) {
+          const tip = document.querySelector(".search-tip-top");
+          if (tip) tip.textContent = `${Number(st.total_files).toLocaleString()} Files • Live DB`;
+        }
+      }).catch(() => {});
+    }
+
 
     const mid = params.get("movie");
     if (mid) {

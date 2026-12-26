@@ -4,7 +4,7 @@
     "title": "Aakasamlo Oka Tara",
     "year": "2026",
     "audio": "Malayalam",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Other Language",
     "rating": "9.3",
     "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
@@ -44,6 +44,7 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "282.9MB": "https://filetolink.omgxserver1.workers.dev/watch/40661",
       "431.32MB": "https://filetolink.omgxserver2.workers.dev/watch/40651",
       "736.66MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40652",
       "1.15GB": "https://filetolink.omgxserver1.workers.dev/watch/40653",
@@ -51,6 +52,7 @@
       "1.69GB": "https://filetolink.omgxserver2.workers.dev/watch/40659"
     },
     "shortLinks": {
+      "282.9MB": "https://vplink.in/RWhM2F",
       "431.32MB": "https://vplink.in/lu7B5z",
       "736.66MB": "https://vplink.in/f898y0",
       "1.15GB": "https://vplink.in/GDLiC",
@@ -78,6 +80,12 @@
         "shortUrl": "https://vplink.in/t7v8G"
       },
       {
+        "msgId": 525,
+        "size": "282.9MB",
+        "cleanName": "Aakasamlo Oka Tara 2026 Malayalam HQ HDRip - x264 - AAC",
+        "shortUrl": "https://vplink.in/RWhM2F"
+      },
+      {
         "msgId": 520,
         "size": "431.32MB",
         "cleanName": "Aakasamlo Oka Tara 2026 Malayalam HQ HDRip - x264 - AAC",
@@ -93,7 +101,7 @@
     "channelPostId": 293,
     "mainPostId": 119,
     "catChannel": null,
-    "updatedAt": 1798257285221
+    "updatedAt": 1798257290911
   },
   {
     "id": "702957",

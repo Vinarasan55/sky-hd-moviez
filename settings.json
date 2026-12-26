@@ -9,6 +9,8 @@
   "directEnabled": true,
   "deadDomains": [],
   "dbApiUrl": "https://basic-roseann-satheeshvin-4900bf11.koyeb.app",
-  "dbBotUsername": "File_StoreXZ_Bot"
+  "dbBotUsername": "File_StoreXZ_Bot",
+  "otherLangChannel": "https://telegram.me/other_lang"
+
   
 }

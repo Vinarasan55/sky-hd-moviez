@@ -6,7 +6,7 @@
   <title>SKY HD LinkZ</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
- <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#070b10">
 
   <style>
@@ -429,7 +429,8 @@
       background: var(--grad); color: #041016; padding: 8px 16px; border-radius: 999px;
       font-weight: 900; font-size: 0.8rem; display: none; z-index: 70;
     }
-        /* Install App Popup Banner */
+
+    /* Install App Popup Banner */
     .install-popup {
       position: fixed;
       left: 12px; right: 12px;
@@ -461,16 +462,7 @@
       font-size: 1.2rem; font-weight: 800; cursor: pointer;
       padding: 2px 4px; flex-shrink: 0;
     }
-    .db-actions {
-      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-    }
-    .db-copy {
-      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      background: var(--surface-2); color: var(--accent);
-      border: 1px solid rgba(0, 224, 138, 0.35);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
+
     /* Quality / Language Filter Chips */
     .db-filters {
       display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
@@ -493,6 +485,7 @@
       font-size: 0.7rem; font-weight: 800; color: var(--sky);
       letter-spacing: 0.3px; margin-bottom: 8px; display: none;
     }
+
     /* Daily Verify Required Popup */
     .verify-popup-sheet {
       padding: 20px 16px 24px;
@@ -514,7 +507,6 @@
       font-size: 0.82rem; color: var(--muted); line-height: 1.45;
       margin-bottom: 16px;
     }
-
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -541,6 +533,7 @@
     <button class="tab" data-cat="Hollywood">Hollywood</button>
     <button class="tab" data-cat="Web Series">Web Series</button>
     <button class="tab" data-cat="Theatre">Theatre</button>
+    <button class="tab" data-cat="Other Language">Other Language</button>
   </div>
 </header>
 
@@ -628,6 +621,7 @@
     Groups
   </button>
 </nav>
+
 <!-- Daily Verify Popup -->
 <div class="modal-bg" id="verifyPopupBg">
   <div class="modal verify-popup-sheet">
@@ -635,16 +629,16 @@
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
     </div>
     <h3 class="vp-title">Daily Verification Required</h3>
-        <p class="vp-sub">
+    <p class="vp-sub">
       You haven't verified today. Verify once to unlock all movies &amp; direct Telegram files for <strong>today</strong> (resets at <strong>12:00 AM IST</strong>).
     </p>
-
     <button type="button" class="btn-full btn-accent" id="vpVerifyBtn">Verify to Unlock Links</button>
     <button type="button" class="btn-full btn-dark" id="vpCloseBtn" style="margin-bottom:0;">Cancel</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
+
 <!-- Install App Popup -->
 <div class="install-popup" id="installPopup">
   <img src="logo.png" alt="SKY HD">
@@ -658,7 +652,7 @@
 
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
-  const CHANNEL_HANDLE = "@SKY_HD_MOVIEZ";
+  const CHANNEL_HANDLE = "@SKY_HD_LINKZ";
   const SUGGEST_API = "https://sky-hd-bot.skyhd.workers.dev/api/suggest";
 
   const DB_API_URL = "";
@@ -700,9 +694,9 @@
   let dbDebounceTimer = null;
   let dbAbortCtrl = null;
   let dbReqSeq = 0;
+  let dbTotalFiles = 0;
   let activeDbFilter = "ALL";
   let lastDbItems = [];
-
 
   let suggestTimer = null;
   let suggestAbort = null;
@@ -734,7 +728,7 @@
   }
   function getDbFallbackTarget() {
     const botUser = getDbBotUsername();
-    if (botUser) return { url: `https://telegram.me/${botUser}`, label: "Open Database Bot" };
+    if (botUser) return { url: `https://telegram.me/${botUser}`, label: "Open Movie Provider Bot" };
     const grp = settings.dbGroupUrl || settings.archiveGroupUrl || DB_GROUP_URL || settings.telegramGroup;
     if (grp) return { url: toTelegramMe(grp), label: "Search in Telegram Group" };
     return { url: toTelegramMe(settings.telegram || `https://telegram.me/${BOT_USERNAME}`), label: "Open Telegram Channel" };
@@ -905,8 +899,7 @@
   function hideModals() {
     document.getElementById("modalBg").classList.remove("open");
     document.getElementById("joinBg").classList.remove("open");
-        document.getElementById("verifyPopupBg").classList.remove("open");
-
+    document.getElementById("verifyPopupBg").classList.remove("open");
   }
   window.addEventListener("popstate", hideModals);
   function closeModalSafe() {
@@ -939,17 +932,21 @@
 
     buildJoinPopup();
     render();
-        // Load Live DB Stats Badge
+
+    // Load Live DB Stats Badge
     const apiBase = getDbApiBase();
     if (apiBase) {
-      fetch(`${apiBase}/api/stats`).then(r => r.ok ? r.json() : null).then(st => {
-        if (st && st.total_files) {
-          const tip = document.querySelector(".search-tip-top");
-          if (tip) tip.textContent = `${Number(st.total_files).toLocaleString()} Files • Live DB`;
-        }
-      }).catch(() => {});
+      fetch(`${apiBase}/api/stats`)
+        .then(r => r.ok ? r.json() : null)
+        .then(st => {
+          if (st && st.total_files) {
+            dbTotalFiles = Number(st.total_files);
+            const tip = document.querySelector(".search-tip-top");
+            if (tip) tip.textContent = `${dbTotalFiles.toLocaleString("en-IN")} Files • Live DB`;
+          }
+        })
+        .catch(() => {});
     }
-
 
     const mid = params.get("movie");
     if (mid) {
@@ -1045,8 +1042,11 @@
   function renderSearchTipBox() {
     const tip = document.createElement("div");
     tip.className = "search-tip-box";
+    const topLabel = dbTotalFiles > 0
+      ? `${dbTotalFiles.toLocaleString("en-IN")} Files • Live DB`
+      : "Direct TG File Provider • All Old & New Movies";
     tip.innerHTML = `
-      <div class="search-tip-top">Direct TG File Provider • All Old &amp; New Movies</div>
+      <div class="search-tip-top">${escapeHtml(topLabel)}</div>
       <div class="search-tip-sub">Search with <strong>Movie Name + Year</strong> &amp; correct spelling (e.g. Master 2021).</div>
     `;
     return tip;
@@ -1104,7 +1104,6 @@
       if (list.length) {
         renderGridSection(main, `Results for "${q}"`, list, "");
       }
-      // Automatic Database Search right below (or immediately when 0 local cards found)
       const headBar = document.createElement("div");
       headBar.className = "db-head-bar";
       headBar.style.marginTop = list.length ? "10px" : "0";
@@ -1133,10 +1132,13 @@
     }
 
     if (activeCat !== "All") {
-      const list = movies.filter(m => (m.category || "Tamil") === activeCat);
+      const list = activeCat === "Other Language"
+        ? movies.filter(m => !/\btamil\b/i.test(String(m.audio || "")))
+        : movies.filter(m => (m.category || "Tamil") === activeCat);
       renderGridSection(main, activeCat, list, "No items in this category.");
       return;
     }
+
     // Recently Viewed Row
     try {
       const rIds = JSON.parse(localStorage.getItem("sky_recent") || "[]");
@@ -1149,6 +1151,8 @@
       const list = movies.filter(m => (m.category || "Tamil") === cat).slice(0, 12);
       if (list.length) renderRowSection(main, cat, list, cat);
     }
+    const otherLangList = movies.filter(m => !/\btamil\b/i.test(String(m.audio || ""))).slice(0, 12);
+    if (otherLangList.length) renderRowSection(main, "Other Language", otherLangList, "Other Language");
   }
 
   function renderDbFallbackBox(container, query, noteHtml) {
@@ -1176,11 +1180,10 @@
       rBtn.onclick = () => openExternal(reqUrl);
       box.appendChild(rBtn);
     }
-
     container.appendChild(box);
   }
 
-      function buildDbItemRow(item, delayIdx) {
+  function buildDbItemRow(item, delayIdx) {
     const botUser = getDbBotUsername();
     const fallback = getDbFallbackTarget();
     const rawName = item.file_name || item.name || item.title || "Movie File";
@@ -1216,7 +1219,6 @@
     return row;
   }
 
-
   function updateDbResults(rawQuery, immediate = false) {
     const wrap = document.getElementById("dbResultsWrap");
     const countTag = document.getElementById("dbCountTag");
@@ -1236,7 +1238,7 @@
         "",
         apiBase
           ? `Type a movie or series name in the search bar above. Tap any result to get the file directly on Telegram.`
-          : `Type a movie name above or tap below to open our Telegram database bot directly.`
+          : `Type a movie name above or tap below to open our Movie Provider Bot directly.`
       );
       return;
     }
@@ -1374,7 +1376,7 @@
 
   function openModal(m) {
     currentMovie = m;
-        // Save to Recently Viewed (max 10)
+    // Save to Recently Viewed (max 10)
     try {
       let recent = JSON.parse(localStorage.getItem("sky_recent") || "[]");
       const sid = String(m.id);
@@ -1582,7 +1584,7 @@
       `${details}\n\n` +
       `📥 *Download & Watch* 📥\n` +
       `*${siteUrl}*\n\n` +
-      `🤔 *1-time daily verify unlocks full site (24 hrs)* 👇🏻\n` +
+      `🤔 *1-time daily verify unlocks full site (resets 12:00 AM IST)* 👇🏻\n` +
       `⁉️ *Verify Guide:* *${verifyUrl}*\n\n` +
       `⚠️ *Join:* *${channelsUrl}*`;
 
@@ -1680,7 +1682,14 @@
       img.onload = () => {
         try {
           const W = 720, H = 1080, borderX = 24, borderY = 24, borderW = W - 48, borderH = H - 48, borderR = 26, bottomBorderY = borderY + borderH, maxRowW = borderW - 44;
-          const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", GOLD = "#FFD700";
+          const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+          const SKY = "#38bdf8", GREEN = "#00e08a", GOLD = SKY;
+          const brandGrad = (() => {
+            const c = document.createElement("canvas").getContext("2d");
+            const g = c.createLinearGradient(0, 0, W, 0);
+            g.addColorStop(0, SKY); g.addColorStop(1, GREEN);
+            return g;
+          })();
           const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
           const ctx = canvas.getContext("2d");
           ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H);
@@ -1711,7 +1720,7 @@
           const logoSize = 68, lx = borderX + borderW - 22 - logoSize, ly = borderY + 20;
           if (logoImg) {
             ctx.save(); roundRectPath(ctx, lx, ly, logoSize, logoSize, 14); ctx.fillStyle = "#000000"; ctx.fill(); ctx.clip(); ctx.drawImage(logoImg, lx, ly, logoSize, logoSize); ctx.restore();
-            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14); ctx.strokeStyle = "rgba(255,215,0,0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+            roundRectPath(ctx, lx, ly, logoSize, logoSize, 14); ctx.strokeStyle = "rgba(56,189,248,0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
           }
           let cursorY = bottomBorderY - 40;
           const joinText = `JOIN : ${CHANNEL_HANDLE}`, row3H = 42, row3Top = cursorY - row3H;
@@ -1723,10 +1732,10 @@
             ctx.fillStyle = "#FFFFFF"; ctx.textBaseline = "middle"; ctx.fillText(imdbText, startX3 + 37, row3Top + row3H / 2 + 1);
             const jCx = startX3 + imdbW + 12 + joinW / 2;
             drawBorderedPill(ctx, jCx, row3Top, joinW, row3H, 11, GOLD, "#000000", 2);
-            ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.fillText(joinText, jCx, row3Top + row3H / 2 + 1); ctx.textAlign = "left";
+            ctx.fillStyle = GREEN; ctx.textAlign = "center"; ctx.fillText(joinText, jCx, row3Top + row3H / 2 + 1); ctx.textAlign = "left";
           } else {
             drawBorderedPill(ctx, W / 2, row3Top, Math.min(joinW, maxRowW), row3H, 11, GOLD, "#000000", 2);
-            ctx.fillStyle = GOLD; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(joinText, W / 2, row3Top + row3H / 2 + 1); ctx.textAlign = "left";
+            ctx.fillStyle = GREEN; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(joinText, W / 2, row3Top + row3H / 2 + 1); ctx.textAlign = "left";
           }
           cursorY = row3Top - 14;
           const audioText = `AUDIO : ${(movie.audio || "TAMIL").toUpperCase()}`, qualText = `QUALITY : ${(movie.quality || "HQ HD").toUpperCase()}`;
@@ -1749,13 +1758,13 @@
           const firstY = tTop + (tBoxH - (titleLines.length - 1) * tLineH) / 2 + 1;
           titleLines.forEach((line, idx) => ctx.fillText(line, W / 2, firstY + idx * tLineH));
           ctx.textAlign = "left"; ctx.restore();
-          roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR); ctx.strokeStyle = GOLD; ctx.lineWidth = 3.5; ctx.stroke();
+          roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR); ctx.strokeStyle = brandGrad; ctx.lineWidth = 3.5; ctx.stroke();
           const brandLeft = "SKY HD ", brandRight = "LINKZ";
           ctx.font = `900 31px ${FONT}`; ctx.textBaseline = "middle";
           const leftW = ctx.measureText(brandLeft).width, rightW = ctx.measureText(brandRight).width, totalBrandW = leftW + rightW;
           ctx.fillStyle = "#000000"; ctx.fillRect((W - totalBrandW) / 2 - 20, bottomBorderY - 22, totalBrandW + 40, 44);
           ctx.fillStyle = "#FFFFFF"; ctx.fillText(brandLeft, (W - totalBrandW) / 2, bottomBorderY + 1);
-          ctx.fillStyle = GOLD; ctx.fillText(brandRight, (W - totalBrandW) / 2 + leftW, bottomBorderY + 1);
+          ctx.fillStyle = GREEN; ctx.fillText(brandRight, (W - totalBrandW) / 2 + leftW, bottomBorderY + 1);
           URL.revokeObjectURL(objectUrl);
           canvas.toBlob((out) => resolve(out || blob), "image/jpeg", 0.92);
         } catch { URL.revokeObjectURL(objectUrl); resolve(blob); }
@@ -1764,6 +1773,7 @@
       img.src = objectUrl;
     });
   }
+
   // Service Worker Register
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -1801,7 +1811,8 @@
     installPopup.classList.remove("show");
     deferredPrompt = null;
   });
-    function openVerifyPopup() {
+
+  function openVerifyPopup() {
     document.getElementById("verifyPopupBg").classList.add("open");
   }
   document.getElementById("vpVerifyBtn").onclick = () => {
@@ -1821,7 +1832,6 @@
       document.getElementById("verifyPopupBg").classList.remove("open");
     }
   };
-
 
   init();
 </script>

@@ -664,6 +664,9 @@
   let dbDebounceTimer = null;
   let dbAbortCtrl = null;
   let dbReqSeq = 0;
+  let activeDbFilter = "ALL";
+  let lastDbItems = [];
+
 
   let suggestTimer = null;
   let suggestAbort = null;

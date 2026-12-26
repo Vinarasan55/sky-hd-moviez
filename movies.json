@@ -46,12 +46,14 @@
     "links": {
       "431.32MB": "https://filetolink.omgxserver2.workers.dev/watch/40651",
       "736.66MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/40652",
-      "1.15GB": "https://filetolink.omgxserver1.workers.dev/watch/40653"
+      "1.15GB": "https://filetolink.omgxserver1.workers.dev/watch/40653",
+      "1.58GB": "https://filetolink.omgxserver4.workers.dev/watch/40654"
     },
     "shortLinks": {
       "431.32MB": "https://vplink.in/lu7B5z",
       "736.66MB": "https://vplink.in/f898y0",
-      "1.15GB": "https://vplink.in/GDLiC"
+      "1.15GB": "https://vplink.in/GDLiC",
+      "1.58GB": "https://vplink.in/WzTQod"
     },
     "seasons": {},
     "fileMsgs": [
@@ -60,6 +62,12 @@
         "size": "1.15GB",
         "cleanName": "Aakasamlo Oka Tara 2026 Malayalam HQ HDRip - 720p - HEVC",
         "shortUrl": "https://vplink.in/GDLiC"
+      },
+      {
+        "msgId": 523,
+        "size": "1.58GB",
+        "cleanName": "Aakasamlo Oka Tara 2026 Malayalam HQ HDRip - 720p - x264",
+        "shortUrl": "https://vplink.in/WzTQod"
       },
       {
         "msgId": 520,
@@ -77,7 +85,7 @@
     "channelPostId": 293,
     "mainPostId": 119,
     "catChannel": null,
-    "updatedAt": 1798257276635
+    "updatedAt": 1798257281211
   },
   {
     "id": "702957",

@@ -493,6 +493,27 @@
       font-size: 0.7rem; font-weight: 800; color: var(--sky);
       letter-spacing: 0.3px; margin-bottom: 8px; display: none;
     }
+    /* Daily Verify Required Popup */
+    .verify-popup-sheet {
+      padding: 20px 16px 24px;
+      text-align: center;
+    }
+    .vp-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--sky);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .vp-title {
+      font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
+      color: #f8fafc; margin-bottom: 6px;
+    }
+    .vp-sub {
+      font-size: 0.82rem; color: var(--muted); line-height: 1.45;
+      margin-bottom: 16px;
+    }
 
   </style>
 </head>
@@ -607,6 +628,21 @@
     Groups
   </button>
 </nav>
+<!-- Daily Verify Popup -->
+<div class="modal-bg" id="verifyPopupBg">
+  <div class="modal verify-popup-sheet">
+    <div class="vp-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h3 class="vp-title">Daily Verification Required</h3>
+        <p class="vp-sub">
+      You haven't verified today. Verify once to unlock all movies &amp; direct Telegram files for <strong>today</strong> (resets at <strong>12:00 AM IST</strong>).
+    </p>
+
+    <button type="button" class="btn-full btn-accent" id="vpVerifyBtn">Verify to Unlock Links</button>
+    <button type="button" class="btn-full btn-dark" id="vpCloseBtn" style="margin-bottom:0;">Cancel</button>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 <!-- Install App Popup -->
@@ -869,6 +905,8 @@
   function hideModals() {
     document.getElementById("modalBg").classList.remove("open");
     document.getElementById("joinBg").classList.remove("open");
+        document.getElementById("verifyPopupBg").classList.remove("open");
+
   }
   window.addEventListener("popstate", hideModals);
   function closeModalSafe() {
@@ -931,7 +969,7 @@
     if (settings.telegram) {
       const b = document.createElement("button");
       b.className = "btn-full btn-tg";
-      b.textContent = "📢 Telegram Main Channel";
+      b.textContent = "📢 Telegram Main Channel 📢";
       b.onclick = () => openExternal(settings.telegram);
       wrap.appendChild(b);
     }
@@ -952,7 +990,7 @@
     if (settings.whatsappRequestGroup) {
       const b = document.createElement("button");
       b.className = "btn-full btn-wa";
-      b.textContent = "📝 WhatsApp Request Group";
+      b.textContent = "📝 WhatsApp Request Group 📝";
       b.onclick = () => openExternal(settings.whatsappRequestGroup);
       wrap.appendChild(b);
     }
@@ -1142,7 +1180,7 @@
     container.appendChild(box);
   }
 
-    function buildDbItemRow(item, delayIdx) {
+      function buildDbItemRow(item, delayIdx) {
     const botUser = getDbBotUsername();
     const fallback = getDbFallbackTarget();
     const rawName = item.file_name || item.name || item.title || "Movie File";
@@ -1164,42 +1202,13 @@
           ${sizeLabel ? `<span class="db-badge size">${escapeHtml(sizeLabel)}</span>` : ""}
         </div>
       </div>
-      <div class="db-actions">
-        <button type="button" class="db-copy" aria-label="Share link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </button>
-        <div class="db-go" aria-label="Open in Telegram">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </div>
+      <div class="db-go" aria-label="Open in Telegram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </div>
     `;
-
-    row.querySelector(".db-copy").onclick = async (e) => {
-      e.stopPropagation();
-      const shareText = `${cleanName}${sizeLabel ? ` (${sizeLabel})` : ""}\n${toTelegramMe(rawLink)}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: cleanName, text: shareText });
-          return;
-        } catch (err) {
-          if (err.name === "AbortError") return;
-        }
-      }
-      try {
-        await navigator.clipboard.writeText(toTelegramMe(rawLink));
-        showToast("Bot link copied!");
-      } catch {
-        showToast("Copy failed");
-      }
-    };
-
     row.onclick = () => {
       if (!isVerified()) {
-        if (settings.verifyUrl) {
-          location.href = settings.verifyUrl;
-        } else {
-          showToast("Please verify first to unlock files!");
-        }
+        openVerifyPopup();
         return;
       }
       openExternal(rawLink);
@@ -1792,6 +1801,27 @@
     installPopup.classList.remove("show");
     deferredPrompt = null;
   });
+    function openVerifyPopup() {
+    document.getElementById("verifyPopupBg").classList.add("open");
+  }
+  document.getElementById("vpVerifyBtn").onclick = () => {
+    if (settings.verifyUrl) {
+      location.href = settings.verifyUrl;
+    } else {
+      localStorage.setItem("sky_verified_day", todayIST());
+      document.getElementById("verifyPopupBg").classList.remove("open");
+      showToast("Verified for today!");
+    }
+  };
+  document.getElementById("vpCloseBtn").onclick = () => {
+    document.getElementById("verifyPopupBg").classList.remove("open");
+  };
+  document.getElementById("verifyPopupBg").onclick = (e) => {
+    if (e.target.id === "verifyPopupBg") {
+      document.getElementById("verifyPopupBg").classList.remove("open");
+    }
+  };
+
 
   init();
 </script>

@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "431.32MB": "https://filetolink.omgxserver2.workers.dev/watch/40651"
+      "431.32MB": "https://filetolink.omgxserver2.workers.dev/watch/40651",
+      "1.15GB": "https://filetolink.omgxserver1.workers.dev/watch/40653"
     },
     "shortLinks": {
-      "431.32MB": "https://vplink.in/lu7B5z"
+      "431.32MB": "https://vplink.in/lu7B5z",
+      "1.15GB": "https://vplink.in/GDLiC"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 521,
+        "size": "1.15GB",
+        "cleanName": "Aakasamlo Oka Tara 2026 Malayalam HQ HDRip - 720p - HEVC",
+        "shortUrl": "https://vplink.in/GDLiC"
+      },
       {
         "msgId": 520,
         "size": "431.32MB",
@@ -61,7 +69,7 @@
     "channelPostId": 293,
     "mainPostId": 119,
     "catChannel": null,
-    "updatedAt": 1798257266243
+    "updatedAt": 1798257271600
   },
   {
     "id": "702957",

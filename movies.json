@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "269.4MB": "https://filetolink.omgxserver2.workers.dev/watch/41269"
+      "269.4MB": "https://filetolink.omgxserver2.workers.dev/watch/41269",
+      "417.57MB": "https://filetolink.omgxserver3.workers.dev/watch/41268"
     },
     "shortLinks": {
-      "269.4MB": "https://vplink.in/ZVC6Ub"
+      "269.4MB": "https://vplink.in/ZVC6Ub",
+      "417.57MB": "https://vplink.in/1kAX5"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,12 +58,18 @@
         "size": "269.4MB",
         "cleanName": "- Aazhi (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
         "shortUrl": "https://vplink.in/ZVC6Ub"
+      },
+      {
+        "msgId": 530,
+        "size": "417.57MB",
+        "cleanName": "- Aazhi (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/1kAX5"
       }
     ],
     "channelPostId": 294,
     "mainPostId": 124,
     "catChannel": "-1002251293782",
-    "updatedAt": 1798351905972
+    "updatedAt": 1798351914504
   },
   {
     "id": "887243",

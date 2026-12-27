@@ -39,12 +39,12 @@
       color: var(--text);
       min-height: 100vh;
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
-    html, body {
+    html {
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      touch-action: pan-y;
     }
 
     /* Single Sticky Top Search Header */
@@ -134,6 +134,7 @@
     .tabs {
       max-width: 1100px; margin: 8px auto 0; display: flex; gap: 18px;
       overflow-x: auto; scrollbar-width: none; padding: 4px 4px 6px;
+      touch-action: pan-x pan-y;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
@@ -147,8 +148,32 @@
       height: 3px; border-radius: 99px; background: var(--grad);
     }
 
-    /* Content Sections */
+    /* Content Sections & Swipeable Category Pager */
     .container { max-width: 1100px; margin: 0 auto; padding: 12px 12px 0; }
+    .container.pager-mode { padding: 0; }
+
+    .cat-pager {
+      display: flex;
+      align-items: flex-start;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      width: 100%;
+    }
+    .cat-pager::-webkit-scrollbar { display: none; }
+    .cat-page {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      padding: 12px 12px 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      min-height: 60vh;
+    }
+
     .section { margin-bottom: 22px; }
     .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
     .sec-title {
@@ -158,7 +183,10 @@
     .sec-more { font-size: 0.76rem; color: var(--sky); font-weight: 700; cursor: pointer; text-transform: uppercase; white-space: nowrap; }
 
     /* Horizontal Scroll Row */
-    .row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .row {
+      display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;
+      touch-action: pan-x pan-y;
+    }
     .row::-webkit-scrollbar { display: none; }
     .row .card { min-width: 116px; max-width: 116px; flex-shrink: 0; }
     @media (min-width: 640px) { .row .card { min-width: 148px; max-width: 148px; } }
@@ -331,14 +359,14 @@
 
     /* Cast Strip */
     .cast-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--sky); margin-bottom: 8px; letter-spacing: 0.5px; }
-    .cast-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; }
+    .cast-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; touch-action: pan-x pan-y; }
     .cast-row::-webkit-scrollbar { display: none; }
     .cast-item { min-width: 64px; max-width: 64px; text-align: center; }
     .cast-item img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); background: var(--surface-2); }
     .cast-name { font-size: 0.66rem; color: #e2e8f0; margin-top: 4px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    /* Web Series Season -> Episode -> Quality */
-    .season-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
+    /* Web Series Season -> Episode / Pack -> Quality & Split Parts */
+    .season-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; touch-action: pan-x pan-y; }
     .season-tabs::-webkit-scrollbar { display: none; }
     .s-tab {
       background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
@@ -346,16 +374,36 @@
     }
     .s-tab.active { background: var(--grad); color: #041016; border-color: transparent; }
     .ep-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-    .ep-title { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--sky); margin-bottom: 7px; }
+    .ep-title { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--sky); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .ep-title.pack { color: var(--accent); }
     .ep-links { display: flex; flex-wrap: wrap; gap: 6px; }
     .ep-btn {
       background: var(--grad); color: #041016; border: none; border-radius: 8px;
-      padding: 6px 11px; font-size: 0.76rem; font-weight: 900; cursor: pointer;
+      padding: 7px 11px; font-size: 0.76rem; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .ep-btn.ep-bot {
       background: rgba(34,158,217,0.18); color: #38bdf8;
       border: 1px solid rgba(56,189,248,0.45);
     }
+    .ep-btn.locked, .btn-full.locked {
+      background: var(--surface-2); color: #f8fafc;
+      border: 1px dashed rgba(56, 189, 248, 0.55);
+    }
+    .btn-tg.locked {
+      border-color: rgba(56, 189, 248, 0.6); color: #38bdf8;
+      background: rgba(34, 158, 217, 0.12);
+    }
+    .part-group {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(22, 32, 46, 0.75); border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .part-group-head {
+      font-size: 0.69rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px;
+    }
+    .part-group-head strong { color: var(--accent); }
+    .part-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .verify-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -466,7 +514,7 @@
     /* Quality / Language Filter Chips */
     .db-filters {
       display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-      margin-bottom: 10px; padding-bottom: 2px;
+      margin-bottom: 10px; padding-bottom: 2px; touch-action: pan-x pan-y;
     }
     .db-filters::-webkit-scrollbar { display: none; }
     .db-fchip {
@@ -568,7 +616,7 @@
 
       <div class="verify-box" id="verifyBox">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span id="mHint">Verify once/day • Unlocks all movies &amp; Telegram files</span>
+        <span id="mHint">Tap any link below to verify once/day &amp; unlock</span>
       </div>
       <div id="actionArea"></div>
       <button class="btn-full btn-dark" id="howtoBtn" style="display:none;">
@@ -653,11 +701,20 @@
 <script>
   const BOT_USERNAME = "SkyHDFiles_Bot";
   const CHANNEL_HANDLE = "@SKY_HD_LINKZ";
-  const SUGGEST_API = "https://sky-hd-bot.skyhd.workers.dev/api/suggest";
+  const WORKER_BASE = "https://sky-hd-bot.skyhd.workers.dev";
+  const SUGGEST_API = `${WORKER_BASE}/api/suggest`;
+  const TRACK_API = `${WORKER_BASE}/api/track`;
+  const CAT_LIST = ["All", "Tamil", "Hollywood", "Web Series", "Theatre", "Other Language"];
 
   const DB_API_URL = "";
   const DB_BOT_USERNAME = "";
   const DB_GROUP_URL = "";
+
+  function sendStat(type) {
+    try {
+      fetch(`${TRACK_API}?type=${encodeURIComponent(type)}`, { keepalive: true }).catch(() => {});
+    } catch {}
+  }
 
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("copy", e => e.preventDefault());
@@ -695,11 +752,13 @@
   let dbAbortCtrl = null;
   let dbReqSeq = 0;
   let dbTotalFiles = 0;
-  let activeDbFilter = "ALL";
-  let lastDbItems = [];
 
   let suggestTimer = null;
   let suggestAbort = null;
+
+  let pagerSyncTimer = null;
+  let isProgrammaticTabScroll = false;
+  let progScrollTimer = null;
 
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({
@@ -719,6 +778,52 @@
     const gb = b / (1024 * 1024 * 1024);
     if (gb >= 1) return `${gb.toFixed(2)} GB`;
     return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+  }
+  function sizeToMB(sizeStr) {
+    const m = String(sizeStr || "").match(/([0-9.]+)\s*(MB|GB)/i);
+    if (!m) return 999999;
+    const val = parseFloat(m[1]);
+    return m[2].toUpperCase() === "GB" ? val * 1024 : val;
+  }
+  function extractPartNum(key) {
+    const m = String(key || "").match(/\bpart\s*0*(\d+)\b/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function compareSizeKeys(a, b) {
+    const diff = sizeToMB(a) - sizeToMB(b);
+    if (diff !== 0) return diff;
+    return extractPartNum(a) - extractPartNum(b) || String(a).localeCompare(String(b));
+  }
+  function compareEpKeys(a, b) {
+    const getNum = k => {
+      const m = String(k || "").match(/\d+/);
+      return m ? parseInt(m[0], 10) : 999;
+    };
+    const isPackA = /^EP\d+-\d+$/i.test(a) ? 0 : 1;
+    const isPackB = /^EP\d+-\d+$/i.test(b) ? 0 : 1;
+    if (isPackA !== isPackB) return isPackA - isPackB;
+    return getNum(a) - getNum(b) || String(a).localeCompare(String(b));
+  }
+  function formatEpLabel(epKey) {
+    const s = String(epKey || "");
+    const range = s.match(/^EP?0*(\d+)\s*[-–]\s*0*(\d+)$/i);
+    if (range) {
+      return `Full Pack • EP ${String(range[1]).padStart(2, "0")}-${String(range[2]).padStart(2, "0")}`;
+    }
+    const single = s.match(/^EP?0*(\d+)$/i);
+    if (single) {
+      return `Episode ${String(single[1]).padStart(2, "0")}`;
+    }
+    return s;
+  }
+  function getCategoryMovies(cat) {
+    if (cat === "Other Language") {
+      return movies.filter(m =>
+        m.category === "Other Language" ||
+        (m.audio && !/\btamil\b/i.test(String(m.audio)))
+      );
+    }
+    return movies.filter(m => (m.category || "Tamil") === cat);
   }
   function getDbApiBase() {
     return String(settings.dbApiUrl || settings.archiveApiUrl || DB_API_URL || "").trim().replace(/\/+$/, "");
@@ -745,14 +850,17 @@
   function parseDbTags(rawName) {
     const s = String(rawName || "");
     const qual = [];
-    if (/\b(2160p|4k|uhd)\b/i.test(s)) qual.push("4K");
-    else if (/\b1080p\b/i.test(s)) qual.push("1080p");
-    else if (/\b720p\b/i.test(s)) qual.push("720p");
-    else if (/\b480p\b/i.test(s)) qual.push("480p");
-    if (/\bweb[- .]?dl\b/i.test(s)) qual.push("WEB-DL");
-    else if (/\bbluray|brrip\b/i.test(s)) qual.push("BluRay");
-    else if (/\bhdrip\b/i.test(s)) qual.push("HDRip");
-    else if (/\bhdts|cam|hq\s*rip\b/i.test(s)) qual.push("Theatre");
+    if (/\b(theatre\s*print|theater\s*print|pre\s*dvd|predvd|hd\s*cam|cam\s*rip|hd\s*ts|hd\s*tc|telesync|telecine|dvd\s*scr|hq\s*rip|cam)\b/i.test(s)) {
+      qual.push("Theatre");
+    } else {
+      if (/\b(2160p|4k|uhd)\b/i.test(s)) qual.push("4K");
+      else if (/\b1080p\b/i.test(s)) qual.push("1080p");
+      else if (/\b720p\b/i.test(s)) qual.push("720p");
+      else if (/\b480p\b/i.test(s)) qual.push("480p");
+      if (/\bweb[- .]?dl\b/i.test(s)) qual.push("WEB-DL");
+      else if (/\bbluray|brrip\b/i.test(s)) qual.push("BluRay");
+      else if (/\bhdrip\b/i.test(s)) qual.push("HDRip");
+    }
 
     const langs = [];
     const langMap = [
@@ -908,6 +1016,12 @@
   }
 
   async function init() {
+    // Daily visit counter (1 ping per tab session)
+    if (!sessionStorage.getItem("sky_visit_sent")) {
+      sendStat("visit");
+      sessionStorage.setItem("sky_visit_sent", "1");
+    }
+
     try {
       const [mRes, sRes] = await Promise.all([
         fetch("movies.json?v=" + Date.now(), { cache: "no-store" }),
@@ -919,7 +1033,10 @@
 
     const params = new URLSearchParams(location.search);
     if (params.get("verified") === "1") {
-      localStorage.setItem("sky_verified_day", todayIST());
+      const today = todayIST();
+      const wasVerified = localStorage.getItem("sky_verified_day") === today;
+      localStorage.setItem("sky_verified_day", today);
+      if (!wasVerified) sendStat("verify_complete");
       showToast("Verified for today!");
       history.replaceState({}, "", location.pathname);
     }
@@ -948,8 +1065,9 @@
         .catch(() => {});
     }
 
-    const mid = params.get("movie");
+    const mid = params.get("movie") || sessionStorage.getItem("sky_pending_movie");
     if (mid) {
+      sessionStorage.removeItem("sky_pending_movie");
       const found = movies.find(m => String(m.id) === String(mid));
       if (found) openModal(found);
     }
@@ -1052,6 +1170,97 @@
     return tip;
   }
 
+  /* Swipe Pager Helpers */
+  function syncActiveTabUI(cat) {
+    activeCat = cat;
+    document.querySelectorAll(".tab").forEach(t => {
+      const isAct = t.dataset.cat === cat;
+      t.classList.toggle("active", isAct);
+      if (isAct) {
+        t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+    setNav(cat === "Web Series" ? "navSeries" : "navHome");
+  }
+
+  function scrollPagerToCat(cat, instant = false) {
+    const pager = document.getElementById("catPager");
+    const idx = CAT_LIST.indexOf(cat);
+    if (!pager || idx < 0) return;
+    isProgrammaticTabScroll = true;
+    if (progScrollTimer) clearTimeout(progScrollTimer);
+    const left = idx * pager.clientWidth;
+    if (instant) {
+      pager.scrollLeft = left;
+    } else {
+      pager.scrollTo({ left, behavior: "smooth" });
+    }
+    progScrollTimer = setTimeout(() => { isProgrammaticTabScroll = false; }, instant ? 80 : 500);
+  }
+
+  function buildAllPageContent(container) {
+    try {
+      const rIds = JSON.parse(localStorage.getItem("sky_recent") || "[]");
+      const rList = rIds.map(id => movies.find(m => String(m.id) === String(id))).filter(Boolean);
+      if (rList.length) renderRowSection(container, "Recently Viewed", rList, null);
+    } catch {}
+
+    renderRowSection(container, "Latest Updates", movies.slice(0, 12), null);
+    for (const cat of ["Tamil", "Hollywood", "Web Series", "Theatre"]) {
+      const list = movies.filter(m => (m.category || "Tamil") === cat).slice(0, 12);
+      if (list.length) renderRowSection(container, cat, list, cat);
+    }
+    const otherLangList = getCategoryMovies("Other Language").slice(0, 12);
+    if (otherLangList.length) renderRowSection(container, "Other Language", otherLangList, "Other Language");
+  }
+
+  function renderCategoryPager(main) {
+    main.classList.add("pager-mode");
+    main.innerHTML = "";
+    const pager = document.createElement("div");
+    pager.className = "cat-pager";
+    pager.id = "catPager";
+
+    for (const cat of CAT_LIST) {
+      const page = document.createElement("div");
+      page.className = "cat-page";
+      page.dataset.cat = cat;
+      if (cat === "All") {
+        buildAllPageContent(page);
+      } else {
+        renderGridSection(page, cat, getCategoryMovies(cat), "No items in this category.");
+      }
+      pager.appendChild(page);
+    }
+
+    pager.addEventListener("scroll", () => {
+      if (isProgrammaticTabScroll) return;
+      if (pagerSyncTimer) clearTimeout(pagerSyncTimer);
+      pagerSyncTimer = setTimeout(() => {
+        const w = pager.clientWidth || 1;
+        const idx = Math.max(0, Math.min(CAT_LIST.length - 1, Math.round(pager.scrollLeft / w)));
+        const nextCat = CAT_LIST[idx];
+        if (nextCat !== activeCat) {
+          syncActiveTabUI(nextCat);
+          const activePage = pager.children[idx];
+          if (activePage && window.scrollY > Math.max(120, activePage.offsetHeight - window.innerHeight + 120)) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      }, 90);
+    }, { passive: true });
+
+    main.appendChild(pager);
+    syncActiveTabUI(activeCat);
+    requestAnimationFrame(() => scrollPagerToCat(activeCat, true));
+  }
+
+  window.addEventListener("resize", () => {
+    if (!showSaved && !showDbSearch && !document.getElementById("searchInput").value.trim()) {
+      scrollPagerToCat(activeCat, true);
+    }
+  });
+
   function render(immediateDb = false) {
     const main = document.getElementById("mainArea");
     const q = document.getElementById("searchInput").value.trim();
@@ -1059,6 +1268,7 @@
     updateHeaderMode();
 
     if (showSaved) {
+      main.classList.remove("pager-mode");
       main.innerHTML = "";
       const saved = getMyList();
       const list = movies.filter(m => saved.includes(String(m.id)));
@@ -1067,6 +1277,7 @@
     }
 
     if (showDbSearch) {
+      main.classList.remove("pager-mode");
       let dbResWrap = document.getElementById("dbResultsWrap");
       if (!dbResWrap) {
         main.innerHTML = "";
@@ -1097,9 +1308,9 @@
       return;
     }
 
-    main.innerHTML = "";
-
     if (qLower) {
+      main.classList.remove("pager-mode");
+      main.innerHTML = "";
       const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(qLower));
       if (list.length) {
         renderGridSection(main, `Results for "${q}"`, list, "");
@@ -1131,28 +1342,8 @@
       return;
     }
 
-    if (activeCat !== "All") {
-      const list = activeCat === "Other Language"
-        ? movies.filter(m => !/\btamil\b/i.test(String(m.audio || "")))
-        : movies.filter(m => (m.category || "Tamil") === activeCat);
-      renderGridSection(main, activeCat, list, "No items in this category.");
-      return;
-    }
-
-    // Recently Viewed Row
-    try {
-      const rIds = JSON.parse(localStorage.getItem("sky_recent") || "[]");
-      const rList = rIds.map(id => movies.find(m => String(m.id) === String(id))).filter(Boolean);
-      if (rList.length) renderRowSection(main, "Recently Viewed", rList, null);
-    } catch {}
-
-    renderRowSection(main, "Latest Updates", movies.slice(0, 12), null);
-    for (const cat of ["Tamil", "Hollywood", "Web Series", "Theatre"]) {
-      const list = movies.filter(m => (m.category || "Tamil") === cat).slice(0, 12);
-      if (list.length) renderRowSection(main, cat, list, cat);
-    }
-    const otherLangList = movies.filter(m => !/\btamil\b/i.test(String(m.audio || ""))).slice(0, 12);
-    if (otherLangList.length) renderRowSection(main, "Other Language", otherLangList, "Other Language");
+    // Normal Browse Mode: Horizontal Swipeable Category Pages
+    renderCategoryPager(main);
   }
 
   function renderDbFallbackBox(container, query, noteHtml) {
@@ -1374,6 +1565,85 @@
     parent.appendChild(sec);
   }
 
+  /* Renders Single Quality Buttons + Grouped Split Part Buttons (Always Visible, Click Unlocks) */
+  function renderLinksWithParts(container, entriesObj, movieId, verified, compact = false) {
+    const entries = Object.entries(entriesObj || {}).sort((a, b) => compareSizeKeys(a[0], b[0]));
+    const singles = [];
+    const partGroups = {};
+
+    for (const [label, url] of entries) {
+      const pMatch = label.match(/^(.+?)\s+part\s*0*(\d+)$/i);
+      if (pMatch) {
+        const base = pMatch[1].trim();
+        const partNum = parseInt(pMatch[2], 10);
+        if (!partGroups[base]) partGroups[base] = [];
+        partGroups[base].push({ label, base, partNum, url });
+      } else {
+        singles.push({ label, url });
+      }
+    }
+
+    const lockSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    const dlSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+    const tgSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+
+    const attachClick = (btn, url) => {
+      btn.onclick = () => {
+        if (!isVerified()) {
+          sessionStorage.setItem("sky_pending_movie", String(movieId));
+          openVerifyPopup();
+          return;
+        }
+        openExternal(getDownloadUrl(url, movieId));
+      };
+    };
+
+    if (singles.length) {
+      const wrap = document.createElement("div");
+      wrap.className = compact ? "ep-links" : "links-grid";
+      for (const item of singles) {
+        const isBot = settings.directEnabled === false || isDeadDomain(item.url);
+        const b = document.createElement("button");
+        b.type = "button";
+        if (compact) {
+          b.className = "ep-btn" + (isBot ? " ep-bot" : "") + (!verified ? " locked" : "");
+          b.innerHTML = !verified
+            ? `${lockSvg}<span>${escapeHtml(item.label)}</span>`
+            : escapeHtml(isBot ? `${item.label} ↗` : item.label);
+        } else {
+          b.className = "btn-full " + (isBot ? "btn-tg" : "btn-accent") + (!verified ? " locked" : "");
+          b.innerHTML = (!verified ? lockSvg : (isBot ? tgSvg : dlSvg)) + `<span>${escapeHtml(item.label)}</span>`;
+        }
+        attachClick(b, item.url);
+        wrap.appendChild(b);
+      }
+      container.appendChild(wrap);
+    }
+
+    const partBases = Object.keys(partGroups).sort((a, b) => sizeToMB(a) - sizeToMB(b));
+    for (const base of partBases) {
+      const group = partGroups[base].sort((a, b) => a.partNum - b.partNum);
+      const pBox = document.createElement("div");
+      pBox.className = "part-group";
+      pBox.innerHTML = `<div class="part-group-head"><strong>${escapeHtml(base)}</strong> • Split Files (${group.length} parts)</div>`;
+      const row = document.createElement("div");
+      row.className = "part-btns";
+      for (const p of group) {
+        const isBot = settings.directEnabled === false || isDeadDomain(p.url);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ep-btn" + (isBot ? " ep-bot" : "") + (!verified ? " locked" : "");
+        b.innerHTML = !verified
+          ? `${lockSvg}<span>Part ${p.partNum}</span>`
+          : escapeHtml(isBot ? `Part ${p.partNum} ↗` : `Part ${p.partNum}`);
+        attachClick(b, p.url);
+        row.appendChild(b);
+      }
+      pBox.appendChild(row);
+      container.appendChild(pBox);
+    }
+  }
+
   function openModal(m) {
     currentMovie = m;
     // Save to Recently Viewed (max 10)
@@ -1423,82 +1693,67 @@
       ? (settings.directEnabled === false ? "Direct links paused • Buttons open Telegram Bot" : deadPresent ? "Old server links open via Telegram Bot" : "Direct downloads unlocked!")
       : verified
       ? (settings.directEnabled === false ? "Verified • Links open via Telegram Bot" : deadPresent ? "Verified • Blue buttons open via Telegram Bot" : "Verified for today • Resets 12:00 AM IST")
-      : "Verify once/day • Unlocks all movies & Telegram files";
+      : "Links shown below • Tap any link to verify once/day & unlock";
 
     const area = document.getElementById("actionArea");
     area.innerHTML = "";
 
-    if (!verified) {
-      const vbBtn = document.createElement("button");
-      vbBtn.className = "btn-full btn-accent";
-      vbBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Verify to Unlock Links`;
-      vbBtn.onclick = () => {
-        if (settings.verifyUrl) location.href = settings.verifyUrl;
-        else { localStorage.setItem("sky_verified_day", todayIST()); showToast("Verified for today!"); openModal(m); }
-      };
-      area.appendChild(vbBtn);
-    } else {
-      const hasSeasons = m.seasons && Object.keys(m.seasons).length > 0;
-      if (hasSeasons) {
-        const sKeys = Object.keys(m.seasons).sort();
-        const sTabs = document.createElement("div");
-        sTabs.className = "season-tabs";
-        const epWrap = document.createElement("div");
-        function renderSeason(sKey) {
-          epWrap.innerHTML = "";
-          const eps = m.seasons[sKey] || {};
-          for (const epKey of Object.keys(eps).sort()) {
-            const card = document.createElement("div");
-            card.className = "ep-card";
-            const t = document.createElement("div");
-            t.className = "ep-title";
-            t.textContent = `Episode ${epKey.replace(/^E/i, "")}`;
-            const row = document.createElement("div");
-            row.className = "ep-links";
-            for (const [size, url] of Object.entries(eps[epKey])) {
-              const isBot = settings.directEnabled === false || isDeadDomain(url);
-              const b = document.createElement("button");
-              b.className = "ep-btn" + (isBot ? " ep-bot" : "");
-              b.textContent = isBot ? `${size} ↗` : size;
-              b.onclick = () => openExternal(getDownloadUrl(url, m.id));
-              row.appendChild(b);
-            }
-            card.appendChild(t); card.appendChild(row); epWrap.appendChild(card);
-          }
-          sTabs.querySelectorAll(".s-tab").forEach(el => el.classList.toggle("active", el.dataset.s === sKey));
+    // Always render all links first; clicking while unverified triggers Verify Popup
+    const hasSeasons = m.seasons && Object.keys(m.seasons).length > 0;
+    if (hasSeasons) {
+      const sKeys = Object.keys(m.seasons).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      const sTabs = document.createElement("div");
+      sTabs.className = "season-tabs";
+      const epWrap = document.createElement("div");
+
+      function renderSeason(sKey) {
+        epWrap.innerHTML = "";
+        const eps = m.seasons[sKey] || {};
+        const epKeys = Object.keys(eps).sort(compareEpKeys);
+        for (const epKey of epKeys) {
+          const card = document.createElement("div");
+          card.className = "ep-card";
+          const isPack = /^EP\d+-\d+$/i.test(epKey);
+          const t = document.createElement("div");
+          t.className = "ep-title" + (isPack ? " pack" : "");
+          t.textContent = formatEpLabel(epKey);
+          card.appendChild(t);
+          renderLinksWithParts(card, eps[epKey], m.id, verified, true);
+          epWrap.appendChild(card);
         }
-        for (const sKey of sKeys) {
-          const btn = document.createElement("button");
-          btn.className = "s-tab"; btn.dataset.s = sKey; btn.textContent = sKey;
-          btn.onclick = () => renderSeason(sKey); sTabs.appendChild(btn);
-        }
-        area.appendChild(sTabs); area.appendChild(epWrap); renderSeason(sKeys[0]);
-      } else {
-        const linksObj = (m.links && Object.keys(m.links).length) ? m.links : (m.shortLinks || {});
-        const entries = Object.entries(linksObj);
-        if (entries.length) {
-          const lg = document.createElement("div");
-          lg.className = "links-grid";
-          for (const [size, url] of entries) {
-            const isBot = settings.directEnabled === false || isDeadDomain(url);
-            const b = document.createElement("button");
-            b.className = "btn-full " + (isBot ? "btn-tg" : "btn-accent");
-            b.innerHTML = isBot
-              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>${escapeHtml(size)}`
-              : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${escapeHtml(size)}`;
-            b.onclick = () => openExternal(getDownloadUrl(url, m.id));
-            lg.appendChild(b);
-          }
-          area.appendChild(lg);
-        }
+        sTabs.querySelectorAll(".s-tab").forEach(el => el.classList.toggle("active", el.dataset.s === sKey));
       }
 
-      const tgBtn = document.createElement("button");
-      tgBtn.className = "btn-full btn-tg";
-      tgBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Get Files on Telegram Bot`;
-      tgBtn.onclick = () => openExternal(`https://telegram.me/${BOT_USERNAME}?start=${m.id}`);
-      area.appendChild(tgBtn);
+      for (const sKey of sKeys) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "s-tab"; btn.dataset.s = sKey; btn.textContent = sKey;
+        btn.onclick = () => renderSeason(sKey); sTabs.appendChild(btn);
+      }
+      area.appendChild(sTabs); area.appendChild(epWrap); renderSeason(sKeys[0]);
+    } else {
+      const linksObj = (m.links && Object.keys(m.links).length) ? m.links : (m.shortLinks || {});
+      if (Object.keys(linksObj).length) {
+        renderLinksWithParts(area, linksObj, m.id, verified, false);
+      }
     }
+
+    const tgBtn = document.createElement("button");
+    tgBtn.type = "button";
+    tgBtn.className = "btn-full btn-tg" + (!verified ? " locked" : "");
+    tgBtn.style.marginTop = "8px";
+    tgBtn.innerHTML = !verified
+      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Get Files on Telegram Bot`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Get Files on Telegram Bot`;
+    tgBtn.onclick = () => {
+      if (!isVerified()) {
+        sessionStorage.setItem("sky_pending_movie", String(m.id));
+        openVerifyPopup();
+        return;
+      }
+      openExternal(`https://telegram.me/${BOT_USERNAME}?start=${m.id}`);
+    };
+    area.appendChild(tgBtn);
 
     document.getElementById("modalBg").classList.add("open");
     if (!history.state || history.state.modal !== "movie") {
@@ -1507,13 +1762,20 @@
   }
 
   function selectCat(cat) {
+    const wasInBrowse = !showSaved && !showDbSearch && !document.getElementById("searchInput").value.trim() && Boolean(document.getElementById("catPager"));
     showSaved = false;
     showDbSearch = false;
     activeCat = cat;
-    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
-    setNav(cat === "Web Series" ? "navSeries" : "navHome");
-    render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    updateHeaderMode();
+    if (wasInBrowse) {
+      syncActiveTabUI(cat);
+      scrollPagerToCat(cat, false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      syncActiveTabUI(cat);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
   function setNav(id) {
     document.querySelectorAll(".nav-item, .nav-search-btn").forEach(n => n.classList.toggle("active", n.id === id));
@@ -1591,7 +1853,7 @@
     try {
       let files = [];
       if (movie.poster && navigator.canShare) {
-        const proxyUrl = `https://sky-hd-bot.skyhd.workers.dev/img?url=${encodeURIComponent(movie.poster)}`;
+        const proxyUrl = `${WORKER_BASE}/img?url=${encodeURIComponent(movie.poster)}`;
         const res = await fetch(proxyUrl);
         if (res.ok) {
           const rawBlob = await res.blob();
@@ -1816,12 +2078,19 @@
     document.getElementById("verifyPopupBg").classList.add("open");
   }
   document.getElementById("vpVerifyBtn").onclick = () => {
+    sendStat("verify_start");
     if (settings.verifyUrl) {
       location.href = settings.verifyUrl;
     } else {
-      localStorage.setItem("sky_verified_day", todayIST());
+      const today = todayIST();
+      const wasVerified = localStorage.getItem("sky_verified_day") === today;
+      localStorage.setItem("sky_verified_day", today);
+      if (!wasVerified) sendStat("verify_complete");
       document.getElementById("verifyPopupBg").classList.remove("open");
       showToast("Verified for today!");
+      if (currentMovie && document.getElementById("modalBg").classList.contains("open")) {
+        openModal(currentMovie);
+      }
     }
   };
   document.getElementById("vpCloseBtn").onclick = () => {

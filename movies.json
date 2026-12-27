@@ -44,9 +44,11 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "549.17MB": "https://filetolink.omgxserver1.workers.dev/watch/41346",
       "1.89GB": "https://filetolink.omgxserver4.workers.dev/watch/41344"
     },
     "shortLinks": {
+      "549.17MB": "https://vplink.in/ttWCWW",
       "1.89GB": "https://vplink.in/JtbrLR"
     },
     "seasons": {},
@@ -56,12 +58,18 @@
         "size": "1.89GB",
         "cleanName": "- King (2026) Tamil HQ PreDVD - 720p - x264 - HQ Clean - AAC - 1 7GB",
         "shortUrl": "https://vplink.in/JtbrLR"
+      },
+      {
+        "msgId": 541,
+        "size": "549.17MB",
+        "cleanName": "- King (2026) Tamil HQ PreDVD - x264 - HQ Clean - AAC - 500MB",
+        "shortUrl": "https://vplink.in/ttWCWW"
       }
     ],
     "channelPostId": 327,
     "mainPostId": 126,
     "catChannel": "-1001669515847",
-    "updatedAt": 1798354244386
+    "updatedAt": 1798354250995
   },
   {
     "id": "967373",

@@ -1,5 +1,69 @@
 [
   {
+    "id": "758468",
+    "title": "Mr. Bhaarath",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "Theatre Print",
+    "category": "Theatre",
+    "rating": "7.0",
+    "overview": "Two siblings share a unique bond where, according to their zodiac signs, any good fortune experienced by one is believed to be reflected in the other's life. Believing in this connection, they decide to get married at the same time. However, their plans take an unexpected turn when one sibling's childish behavior creates a series of complications, leading to emotional and family conflicts that put both weddings at risk.",
+    "cast": [
+      {
+        "name": "Bhaarath",
+        "character": "Bhaarath",
+        "photo": "https://image.tmdb.org/t/p/w185/5TBgXpfiNwsbXaFQtZwpN6BWpb8.jpg"
+      },
+      {
+        "name": "Samyuktha Viswanathan",
+        "character": "Venu",
+        "photo": "https://image.tmdb.org/t/p/w185/poEXJ3oa8w41GDPahOX39gJR92U.jpg"
+      },
+      {
+        "name": "Balasaravanan",
+        "character": "Saravanan",
+        "photo": "https://image.tmdb.org/t/p/w185/1Hyg5Src1SQnVw9E3g0QHMUydVx.jpg"
+      },
+      {
+        "name": "Nidhi Pradeep",
+        "character": "Sandhiya",
+        "photo": "https://image.tmdb.org/t/p/w185/utOtK4WdI67rUCuLPkWXtXnI55G.jpg"
+      },
+      {
+        "name": "Sundarrajan",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/huopz8ux5zc04ND5FxE0Ph6rHB0.jpg"
+      },
+      {
+        "name": "Adithya Kathir",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/yLg6XTpKRra164XLYypPlnn0owR.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/dtCv7ukIeiein6GKpIVjSzn6qA5.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "692.91MB": "https://filetolink.omgxserver2.workers.dev/watch/41369"
+    },
+    "shortLinks": {
+      "692.91MB": "https://vplink.in/glZJU"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 547,
+        "size": "692.91MB",
+        "cleanName": "Mr Bhaarath (2026) Tamil Theatre Print - x264 - HQ Clean -",
+        "shortUrl": "https://vplink.in/glZJU"
+      }
+    ],
+    "channelPostId": 9,
+    "mainPostId": 132,
+    "catChannel": "-1005880250265",
+    "updatedAt": 1798356758468
+  },
+  {
     "id": "967373",
     "title": "Love Bite",
     "year": "2026",

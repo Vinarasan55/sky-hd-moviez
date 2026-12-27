@@ -46,15 +46,23 @@
     "links": {
       "269.4MB": "https://filetolink.omgxserver2.workers.dev/watch/41269",
       "417.57MB": "https://filetolink.omgxserver3.workers.dev/watch/41268",
-      "715.77MB": "https://filetolink.omgxserver4.workers.dev/watch/41270"
+      "715.77MB": "https://filetolink.omgxserver4.workers.dev/watch/41270",
+      "1.18GB": "https://filetolink.omgxserver3.workers.dev/watch/41271"
     },
     "shortLinks": {
       "269.4MB": "https://vplink.in/ZVC6Ub",
       "417.57MB": "https://vplink.in/1kAX5",
-      "715.77MB": "https://vplink.in/wIXp"
+      "715.77MB": "https://vplink.in/wIXp",
+      "1.18GB": "https://vplink.in/8b1w"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 532,
+        "size": "1.18GB",
+        "cleanName": "- Aazhi (2026) Tamil HQ HDRip - 720p - x264 - AAC - 1 2GB - ESub",
+        "shortUrl": "https://vplink.in/8b1w"
+      },
       {
         "msgId": 529,
         "size": "269.4MB",
@@ -77,7 +85,7 @@
     "channelPostId": 294,
     "mainPostId": 124,
     "catChannel": "-1002251293782",
-    "updatedAt": 1798351920456
+    "updatedAt": 1798351926999
   },
   {
     "id": "887243",

@@ -1,46 +1,46 @@
 [
   {
     "id": "244386",
-    "title": "Tulsa King",
+    "title": "King",
     "year": "2026",
     "audio": "Tamil",
     "quality": "HQ HD",
-    "category": "Web Series",
-    "rating": "8.3",
-    "overview": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+    "category": "Other Language",
+    "rating": "5.6",
+    "overview": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
     "cast": [
       {
-        "name": "Sylvester Stallone",
-        "character": "Dwight 'The General' Manfredi",
-        "photo": "https://image.tmdb.org/t/p/w185/Aprx4oBGwdTPHqlfcYbjWlCK3aI.jpg"
+        "name": "Shah Rukh Khan",
+        "character": "King / Vijay",
+        "photo": "https://image.tmdb.org/t/p/w185/tKeQhSyXyzlzxNtxFq24iIvzXrC.jpg"
       },
       {
-        "name": "Martin Starr",
-        "character": "Lawrence 'Bodhi' Geigerman",
-        "photo": "https://image.tmdb.org/t/p/w185/cxGxr0S1jnvOpOHyZDYXrg2GHju.jpg"
+        "name": "Suhana Khan",
+        "character": "Mahek",
+        "photo": "https://image.tmdb.org/t/p/w185/iOwA7DenXjNqF9CpUnPoKeAZrRm.jpg"
       },
       {
-        "name": "Jay Will",
-        "character": "Tyson Mitchell",
-        "photo": "https://image.tmdb.org/t/p/w185/6ABA1136deiDOBMOHAtJIMsOnSM.jpg"
+        "name": "Deepika Padukone",
+        "character": "Ginny",
+        "photo": "https://image.tmdb.org/t/p/w185/rzvvBQ0r6oiqDdzcsdTRB7jN4Rx.jpg"
       },
       {
-        "name": "Vincent Piazza",
-        "character": "Vince Antonacci",
-        "photo": "https://image.tmdb.org/t/p/w185/cybUCnpnrvtfmJcF2vC2nBWzmKU.jpg"
+        "name": "Anil Kapoor",
+        "character": "Vikram Raizada",
+        "photo": "https://image.tmdb.org/t/p/w185/dwvnpiwg9m2zj0VHzlgzEotFl0G.jpg"
       },
       {
-        "name": "Annabella Sciorra",
-        "character": "Joanne",
-        "photo": "https://image.tmdb.org/t/p/w185/p2dnBSjLzKxldrHCQZYmVq0LcFw.jpg"
+        "name": "Jackie Shroff",
+        "character": "Papa Don",
+        "photo": "https://image.tmdb.org/t/p/w185/1UNJypgEyuihUW2avLLVYj76jie.jpg"
       },
       {
-        "name": "Chris Caldovino",
-        "character": "Goodie Carangi",
-        "photo": "https://image.tmdb.org/t/p/w185/m1c4zItCH0LQccJZ3oTjCww4xJ.jpg"
+        "name": "Kareena Kapoor Khan",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/kp9xnwDALUt6nuPBGuJHlvnxGnM.jpg"
       }
     ],
-    "poster": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -82,10 +82,11 @@
         "shortUrl": "https://vplink.in/VhIlq"
       }
     ],
-    "channelPostId": 327,
+    "channelPostId": 209,
     "mainPostId": 126,
-    "catChannel": "-1001669515847",
-    "updatedAt": 1798354264827
+    "catChannel": "-1001705797115",
+    "updatedAt": 1798354344781,
+    "imdbId": "tt28228084"
   },
   {
     "id": "967373",

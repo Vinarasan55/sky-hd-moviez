@@ -1,5 +1,69 @@
 [
   {
+    "id": "244386",
+    "title": "Tulsa King",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "8.3",
+    "overview": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+    "cast": [
+      {
+        "name": "Sylvester Stallone",
+        "character": "Dwight 'The General' Manfredi",
+        "photo": "https://image.tmdb.org/t/p/w185/Aprx4oBGwdTPHqlfcYbjWlCK3aI.jpg"
+      },
+      {
+        "name": "Martin Starr",
+        "character": "Lawrence 'Bodhi' Geigerman",
+        "photo": "https://image.tmdb.org/t/p/w185/cxGxr0S1jnvOpOHyZDYXrg2GHju.jpg"
+      },
+      {
+        "name": "Jay Will",
+        "character": "Tyson Mitchell",
+        "photo": "https://image.tmdb.org/t/p/w185/6ABA1136deiDOBMOHAtJIMsOnSM.jpg"
+      },
+      {
+        "name": "Vincent Piazza",
+        "character": "Vince Antonacci",
+        "photo": "https://image.tmdb.org/t/p/w185/cybUCnpnrvtfmJcF2vC2nBWzmKU.jpg"
+      },
+      {
+        "name": "Annabella Sciorra",
+        "character": "Joanne",
+        "photo": "https://image.tmdb.org/t/p/w185/p2dnBSjLzKxldrHCQZYmVq0LcFw.jpg"
+      },
+      {
+        "name": "Chris Caldovino",
+        "character": "Goodie Carangi",
+        "photo": "https://image.tmdb.org/t/p/w185/m1c4zItCH0LQccJZ3oTjCww4xJ.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "1.89GB": "https://filetolink.omgxserver4.workers.dev/watch/41344"
+    },
+    "shortLinks": {
+      "1.89GB": "https://vplink.in/JtbrLR"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 540,
+        "size": "1.89GB",
+        "cleanName": "- King (2026) Tamil HQ PreDVD - 720p - x264 - HQ Clean - AAC - 1 7GB",
+        "shortUrl": "https://vplink.in/JtbrLR"
+      }
+    ],
+    "channelPostId": 327,
+    "mainPostId": 126,
+    "catChannel": "-1001669515847",
+    "updatedAt": 1798354244386
+  },
+  {
     "id": "967373",
     "title": "Love Bite",
     "year": "2026",

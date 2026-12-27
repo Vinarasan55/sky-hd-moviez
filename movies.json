@@ -4,7 +4,7 @@
     "title": "Love Bite",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "",
     "overview": "An ancient virus sparks a zombie outbreak in the village of Kadiyur, pushing everyday locals including Kathir and Amirtha into chaotic survival.",
@@ -47,16 +47,24 @@
       "277.26MB": "https://filetolink.omgxserver4.workers.dev/watch/41323",
       "427.29MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/41327",
       "736.83MB": "https://filetolink.omgxserver3.workers.dev/watch/41324",
-      "984.27MB": "https://filetolink.omgxserver1.workers.dev/watch/41322"
+      "984.27MB": "https://filetolink.omgxserver1.workers.dev/watch/41322",
+      "2.86GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/41328"
     },
     "shortLinks": {
       "277.26MB": "https://vplink.in/9HiF",
       "427.29MB": "https://vplink.in/1lfzZL",
       "736.83MB": "https://vplink.in/wPRdC",
-      "984.27MB": "https://vplink.in/nG3g4Q"
+      "984.27MB": "https://vplink.in/nG3g4Q",
+      "2.86GB": "https://vplink.in/wrAA"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 538,
+        "size": "2.86GB",
+        "cleanName": "- Love Bite (2026) Tamil HQ PreDVD - 1080p - x264 - HQ Clean - AAC - 2 8GB",
+        "shortUrl": "https://vplink.in/wrAA"
+      },
       {
         "msgId": 536,
         "size": "277.26MB",
@@ -85,7 +93,7 @@
     "channelPostId": 295,
     "mainPostId": 125,
     "catChannel": "-1002251293782",
-    "updatedAt": 1798354084001
+    "updatedAt": 1798354090420
   },
   {
     "id": "905972",

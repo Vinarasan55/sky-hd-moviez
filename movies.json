@@ -1,5 +1,64 @@
 [
   {
+    "id": "788821",
+    "title": "Wagon Train",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "Theatre Print",
+    "category": "Theatre",
+    "rating": "6.6",
+    "overview": "The series initially starred veteran movie supporting actor Ward Bond as the wagon master, later replaced upon his death by John McIntire, and Robert Horton as the scout, subsequently replaced by lookalike Robert Fuller a year after Horton had decided to leave the series.\n\nThe series was inspired by the 1950 film Wagon Master directed by John Ford and starring Ben Johnson, Harry Carey Jr. and Ward Bond, and harkens back to the early widescreen wagon train epic The Big Trail starring John Wayne and featuring Bond in his first major screen appearance playing a supporting role. Horton's buckskin outfit as the scout in the first season of the television series resembles Wayne's, who also played the wagon train's scout in the earlier film.",
+    "cast": [
+      {
+        "name": "John McIntire",
+        "character": "Christopher Hale",
+        "photo": "https://image.tmdb.org/t/p/w185/6t1VIejDVkfyspgrwlvgyrbDwWk.jpg"
+      },
+      {
+        "name": "Robert Fuller",
+        "character": "Cooper Smith",
+        "photo": "https://image.tmdb.org/t/p/w185/fmqLOoR07z1dj4iFIFKhmCWunNj.jpg"
+      },
+      {
+        "name": "Michael Burns",
+        "character": "Barnaby West",
+        "photo": "https://image.tmdb.org/t/p/w185/x4Vkz6mtzCr0jHMYwuOnknrfZBL.jpg"
+      },
+      {
+        "name": "Frank McGrath",
+        "character": "Charlie Wooster",
+        "photo": "https://image.tmdb.org/t/p/w185/oNrSoWUju49BNrpCYQGJQI6BQ0V.jpg"
+      },
+      {
+        "name": "Terry Wilson",
+        "character": "Bill Hawks",
+        "photo": "https://image.tmdb.org/t/p/w185/3g04qJqTjgvPUIx2v2zIabebjsj.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/csC6kMTKWmOcy9nKZEgdwd7Frb9.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "261.35MB": "https://filetolink.omgxserver3.workers.dev/watch/41555"
+    },
+    "shortLinks": {
+      "261.35MB": "https://vplink.in/WtBYN"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 552,
+        "size": "261.35MB",
+        "cleanName": "Train (2026) Tamil HQ PreDVD - x264 - HQ Clean - 250MB",
+        "shortUrl": "https://vplink.in/WtBYN"
+      }
+    ],
+    "channelPostId": 10,
+    "mainPostId": 135,
+    "catChannel": "-1005880250265",
+    "updatedAt": 1798428788821
+  },
+  {
     "id": "758468",
     "title": "Mr. Bhaarath",
     "year": "2026",

@@ -555,7 +555,6 @@
       font-size: 0.82rem; color: var(--muted); line-height: 1.45;
       margin-bottom: 16px;
     }
-        /* Verify Popup 3-step guide */
     .vp-steps {
       text-align: left;
       background: #070b10;
@@ -622,7 +621,6 @@
       background: rgba(37, 211, 102, 0.16); color: #4ade80;
       border: 1px solid rgba(74, 222, 128, 0.45);
     }
-
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -739,7 +737,6 @@
 </nav>
 
 <!-- Daily Verify Popup -->
-<!-- Daily Verify Popup -->
 <div class="modal-bg" id="verifyPopupBg">
   <div class="modal verify-popup-sheet">
     <div class="vp-icon">
@@ -784,6 +781,7 @@
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
 
 <!-- Install App Popup -->
 <div class="install-popup" id="installPopup">
@@ -1147,6 +1145,7 @@
 
     buildJoinPopup();
     render();
+    scheduleDailyCommPop();
 
     // Load Live DB Stats Badge
     const apiBase = getDbApiBase();
@@ -1215,9 +1214,9 @@
       wrap.appendChild(b);
     }
   }
-    scheduleDailyCommPop();
 
   function openJoinPopup() {
+    document.getElementById("commPop")?.classList.remove("show");
     document.getElementById("joinBg").classList.add("open");
     if (!history.state || history.state.modal !== "join") {
       history.pushState({ modal: "join" }, "", "#join");
@@ -1444,8 +1443,7 @@
     // Normal Browse Mode: Horizontal Swipeable Category Pages
     renderCategoryPager(main);
   }
-    scheduleDailyCommPop();
-  
+
   function renderDbFallbackBox(container, query, noteHtml) {
     const target = getDbFallbackTarget();
     container.innerHTML = "";
@@ -1501,6 +1499,7 @@
       </div>
     `;
     row.onclick = () => {
+      hideSuggestions();
       if (!isVerified()) {
         openVerifyPopup();
         return;
@@ -1560,12 +1559,12 @@
     dbDebounceTimer = setTimeout(async () => {
       const ctrl = new AbortController();
       dbAbortCtrl = ctrl;
-      const timeoutId = setTimeout(() => ctrl.abort(), 12000);
+      const timeoutId = setTimeout(() => ctrl.abort(), 25000);
 
       try {
+        // cache: "no-store" removed to avoid unnecessary CORS preflight blocks
         const res = await fetch(`${apiBase}/api/search?q=${encodeURIComponent(query)}`, {
-          signal: ctrl.signal,
-          cache: "no-store"
+          signal: ctrl.signal
         });
         clearTimeout(timeoutId);
         if (reqId !== dbReqSeq) return;
@@ -1614,14 +1613,17 @@
           };
           wrap.appendChild(moreBtn);
         }
-      } catch {
+      } catch (err) {
         clearTimeout(timeoutId);
         if (reqId !== dbReqSeq) return;
-        if (countTag) countTag.textContent = "Offline";
+        const reason = err?.name === "AbortError"
+          ? "Timeout (25s)"
+          : (err?.message && err.message.startsWith("HTTP ") ? err.message : "CORS / Network Error");
+        if (countTag) countTag.textContent = reason;
         renderDbFallbackBox(
           wrap,
           query,
-          `Database server is waking up or unreachable right now. Tap below to get <strong>"${escapeHtml(query)}"</strong> on Telegram.`
+          `Database search failed (<strong>${escapeHtml(reason)}</strong>). Tap below to get <strong>"${escapeHtml(query)}"</strong> on Telegram.`
         );
       }
     }, immediate ? 0 : 420);
@@ -1745,6 +1747,8 @@
   }
 
   function openModal(m) {
+    hideSuggestions();
+    document.getElementById("commPop")?.classList.remove("show");
     currentMovie = m;
     // Save to Recently Viewed (max 10)
     try {
@@ -2151,6 +2155,7 @@
     e.preventDefault();
     deferredPrompt = e;
     if (sessionStorage.getItem("sky_install_closed") !== "1") {
+      document.getElementById("commPop")?.classList.remove("show");
       installPopup.classList.add("show");
     }
   });
@@ -2174,12 +2179,12 @@
     deferredPrompt = null;
   });
 
-    function openVerifyPopup() {
+  function openVerifyPopup() {
     const hb = document.getElementById("vpHowtoBtn");
     if (hb) {
       if (settings.howto) {
         hb.style.display = "flex";
-        hb.onclick = () => openExternal(settings.howto); // New tab-la open aagum, popup keezhaye irukkum
+        hb.onclick = () => openExternal(settings.howto);
       } else {
         hb.style.display = "none";
       }
@@ -2187,6 +2192,32 @@
     document.getElementById("commPop")?.classList.remove("show");
     document.getElementById("verifyPopupBg").classList.add("open");
   }
+  document.getElementById("vpVerifyBtn").onclick = () => {
+    sendStat("verify_start");
+    if (settings.verifyUrl) {
+      location.href = settings.verifyUrl;
+    } else {
+      const today = todayIST();
+      const wasVerified = localStorage.getItem("sky_verified_day") === today;
+      localStorage.setItem("sky_verified_day", today);
+      if (!wasVerified) sendStat("verify_complete");
+      document.getElementById("verifyPopupBg").classList.remove("open");
+      showToast("Verified for today!");
+      if (currentMovie && document.getElementById("modalBg").classList.contains("open")) {
+        openModal(currentMovie);
+      }
+    }
+  };
+  document.getElementById("vpCloseBtn").onclick = () => {
+    document.getElementById("verifyPopupBg").classList.remove("open");
+  };
+  document.getElementById("verifyPopupBg").onclick = (e) => {
+    if (e.target.id === "verifyPopupBg") {
+      document.getElementById("verifyPopupBg").classList.remove("open");
+    }
+  };
+
+  // Non-blocking Daily Telegram + WhatsApp Mini Card
   const COMM_POP_DAY_KEY = "sky_comm_pop_day";
 
   function hideCommPopForToday() {
@@ -2210,7 +2241,6 @@
     tgBtn.style.display = tgUrl ? "flex" : "none";
     waBtn.style.display = waUrl ? "flex" : "none";
 
-    // 12 seconds wait — first-time browse/search disturb aagaadhu
     setTimeout(() => {
       const anyModal = document.querySelector(".modal-bg.open");
       const installOpen = document.getElementById("installPopup")?.classList.contains("show");
@@ -2219,7 +2249,6 @@
       if (localStorage.getItem(COMM_POP_DAY_KEY) === todayIST()) return;
 
       document.getElementById("commPop")?.classList.add("show");
-      // Oru thadava kaattiyachu na andha naal thirumba varaadhu
       localStorage.setItem(COMM_POP_DAY_KEY, todayIST());
       sessionStorage.setItem(COMM_POP_DAY_KEY, "1");
     }, 12000);

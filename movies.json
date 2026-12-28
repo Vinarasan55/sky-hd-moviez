@@ -41,12 +41,14 @@
     "links": {
       "261.35MB": "https://filetolink.omgxserver3.workers.dev/watch/41555",
       "409.89MB": "https://filetolink.omgxserver3.workers.dev/watch/41560",
-      "707.05MB": "https://filetolink.omgxserver4.workers.dev/watch/41553"
+      "707.05MB": "https://filetolink.omgxserver4.workers.dev/watch/41553",
+      "1.48GB": "https://filetolink.omgxserver3.workers.dev/watch/41554"
     },
     "shortLinks": {
       "261.35MB": "https://vplink.in/WtBYN",
       "409.89MB": "https://vplink.in/EhXcP0",
-      "707.05MB": "https://vplink.in/iTBApK"
+      "707.05MB": "https://vplink.in/iTBApK",
+      "1.48GB": "https://vplink.in/xf0mW"
     },
     "seasons": {},
     "fileMsgs": [
@@ -67,12 +69,18 @@
         "size": "707.05MB",
         "cleanName": "Train (2026) Tamil HQ PreDVD - x264 - HQ Clean - 700MB",
         "shortUrl": "https://vplink.in/iTBApK"
+      },
+      {
+        "msgId": 555,
+        "size": "1.48GB",
+        "cleanName": "Train (2026) Tamil HQ PreDVD - 720p - x264 - HQ Clean - 1.4GB",
+        "shortUrl": "https://vplink.in/xf0mW"
       }
     ],
     "channelPostId": 10,
     "mainPostId": 135,
     "catChannel": "-1005880250265",
-    "updatedAt": 1798428806454
+    "updatedAt": 1798428809619
   },
   {
     "id": "758468",

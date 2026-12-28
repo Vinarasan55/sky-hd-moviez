@@ -1,5 +1,71 @@
 [
   {
+    "id": "683628",
+    "title": "Emily in Paris",
+    "year": "2020",
+    "audio": "Tamil + Hindi + English",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "7.5",
+    "overview": "New passions. New fashions. New Emily? A plucky American marketing whiz spreads her wings in life and love after landing her dream job in Paris.",
+    "cast": [
+      {
+        "name": "Lily Collins",
+        "character": "Emily Cooper",
+        "photo": "https://image.tmdb.org/t/p/w185/5bhcp0CyTdHgfW8x45ZKewDnjMc.jpg"
+      },
+      {
+        "name": "Philippine Leroy-Beaulieu",
+        "character": "Sylvie Grateau",
+        "photo": "https://image.tmdb.org/t/p/w185/1wt9AWB8HQz23VDmcZA0tVQn0vx.jpg"
+      },
+      {
+        "name": "Ashley Park",
+        "character": "Mindy Chen",
+        "photo": "https://image.tmdb.org/t/p/w185/4svlSinyW4IAapax4uk9oEdvPZR.jpg"
+      },
+      {
+        "name": "Lucas Bravo",
+        "character": "Gabriel",
+        "photo": "https://image.tmdb.org/t/p/w185/uO6vMlJBMASyOQMisvnPehjsfJB.jpg"
+      },
+      {
+        "name": "Samuel Arnold",
+        "character": "Julien",
+        "photo": "https://image.tmdb.org/t/p/w185/r5cHeGdcOXHfNjeGamlJG1WQLRS.jpg"
+      },
+      {
+        "name": "Bruno Gouery",
+        "character": "Luc",
+        "photo": "https://image.tmdb.org/t/p/w185/w0JGP6mtph0PAaRmXagD9PcpQ5M.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/wPfMtuCyACsDMMSw4YACpmVWhC0.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {},
+    "shortLinks": {},
+    "seasons": {
+      "S01": {
+        "EP01-10": {
+          "2.75GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/41617"
+        }
+      }
+    },
+    "fileMsgs": [
+      {
+        "msgId": 559,
+        "size": "S01EP01-10 2.75GB",
+        "cleanName": "- Emily in Paris (2020) - S01 EP(01-10) - 720p NF WEB-DL - (AAC 2.0 - 128kbps) - [Tamil + Hindi + Eng] - H.264 - 2.8GB - Esub",
+        "shortUrl": "https://vplink.in/qealQ"
+      }
+    ],
+    "channelPostId": 328,
+    "mainPostId": 136,
+    "catChannel": "-1001669515847",
+    "updatedAt": 1798446683628
+  },
+  {
     "id": "788821",
     "title": "Train",
     "year": "2026",

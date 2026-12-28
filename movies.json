@@ -1,41 +1,46 @@
 [
   {
     "id": "788821",
-    "title": "Wagon Train",
+    "title": "Train",
     "year": "2026",
     "audio": "Tamil",
     "quality": "Theatre Print",
-    "category": "Theatre",
-    "rating": "6.6",
-    "overview": "The series initially starred veteran movie supporting actor Ward Bond as the wagon master, later replaced upon his death by John McIntire, and Robert Horton as the scout, subsequently replaced by lookalike Robert Fuller a year after Horton had decided to leave the series.\n\nThe series was inspired by the 1950 film Wagon Master directed by John Ford and starring Ben Johnson, Harry Carey Jr. and Ward Bond, and harkens back to the early widescreen wagon train epic The Big Trail starring John Wayne and featuring Bond in his first major screen appearance playing a supporting role. Horton's buckskin outfit as the scout in the first season of the television series resembles Wayne's, who also played the wagon train's scout in the earlier film.",
+    "category": "Tamil",
+    "rating": "8.0",
+    "overview": "A grieving man is pulled into a deadly murder investigation aboard a speeding express train.",
     "cast": [
       {
-        "name": "John McIntire",
-        "character": "Christopher Hale",
-        "photo": "https://image.tmdb.org/t/p/w185/6t1VIejDVkfyspgrwlvgyrbDwWk.jpg"
+        "name": "Vijay Sethupathi",
+        "character": "Chandrababu",
+        "photo": "https://image.tmdb.org/t/p/w185/a3HWdfCAbplrvoMNEJCjnkbqqOo.jpg"
       },
       {
-        "name": "Robert Fuller",
-        "character": "Cooper Smith",
-        "photo": "https://image.tmdb.org/t/p/w185/fmqLOoR07z1dj4iFIFKhmCWunNj.jpg"
+        "name": "Nassar",
+        "character": "Rohit",
+        "photo": "https://image.tmdb.org/t/p/w185/p3I0tSQY3C5qZW3NzFfbpjKPNL6.jpg"
       },
       {
-        "name": "Michael Burns",
-        "character": "Barnaby West",
-        "photo": "https://image.tmdb.org/t/p/w185/x4Vkz6mtzCr0jHMYwuOnknrfZBL.jpg"
+        "name": "Shruti Haasan",
+        "character": "Savitri",
+        "photo": "https://image.tmdb.org/t/p/w185/1zYJuSccSA45VVBdgozpRcL99Rd.jpg"
       },
       {
-        "name": "Frank McGrath",
-        "character": "Charlie Wooster",
-        "photo": "https://image.tmdb.org/t/p/w185/oNrSoWUju49BNrpCYQGJQI6BQ0V.jpg"
+        "name": "Yugi Sethu",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/5iFRZjKuwbr8vFVKeZlFqERvtFk.jpg"
       },
       {
-        "name": "Terry Wilson",
-        "character": "Bill Hawks",
-        "photo": "https://image.tmdb.org/t/p/w185/3g04qJqTjgvPUIx2v2zIabebjsj.jpg"
+        "name": "Narain",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/d0ApUGeFuGXpBkODIc6eLbBkb7B.jpg"
+      },
+      {
+        "name": "K. S. Ravikumar",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/8dUdM3sFvL4aXnDtLJJCkDMNEbo.jpg"
       }
     ],
-    "poster": "https://image.tmdb.org/t/p/w500/csC6kMTKWmOcy9nKZEgdwd7Frb9.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/kdR0jx7i8AmRn3UijWLb9j7osi2.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -85,10 +90,11 @@
         "shortUrl": "https://vplink.in/Xc1OHR"
       }
     ],
-    "channelPostId": 10,
+    "channelPostId": 296,
     "mainPostId": 135,
-    "catChannel": "-1005880250265",
-    "updatedAt": 1798428814105
+    "catChannel": "-1002251293782",
+    "updatedAt": 1798428878872,
+    "imdbId": "tt27192640"
   },
   {
     "id": "758468",

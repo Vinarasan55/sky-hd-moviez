@@ -46,11 +46,13 @@
     "links": {
       "286.75MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/41723",
       "441.98MB": "https://filetolink.omgxserver1.workers.dev/watch/41724",
+      "750.02MB": "https://filetolink.omgxserver1.workers.dev/watch/41729",
       "1.01GB": "https://filetolink.omgxserver4.workers.dev/watch/41725"
     },
     "shortLinks": {
       "286.75MB": "https://vplink.in/22Dj8",
       "441.98MB": "https://vplink.in/ya10o",
+      "750.02MB": "https://vplink.in/ngb8yG",
       "1.01GB": "https://vplink.in/0PIYM"
     },
     "seasons": {},
@@ -68,6 +70,12 @@
         "shortUrl": "https://vplink.in/ya10o"
       },
       {
+        "msgId": 568,
+        "size": "750.02MB",
+        "cleanName": "- Irandu Vaanam (2026) Tamil HQ HDTS - x264 - HQ Clean - 700MB",
+        "shortUrl": "https://vplink.in/ngb8yG"
+      },
+      {
         "msgId": 567,
         "size": "1.01GB",
         "cleanName": "- Irandu Vaanam (2026) Tamil HQ HDTS - 720p - x264 - HQ Clean - 1GB",
@@ -77,7 +85,7 @@
     "channelPostId": 13,
     "mainPostId": 140,
     "catChannel": "-1005880250265",
-    "updatedAt": 1798458737505
+    "updatedAt": 1798458743148
   },
   {
     "id": "788821",

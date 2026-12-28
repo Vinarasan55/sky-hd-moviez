@@ -742,24 +742,27 @@
     frame.classList.add(GUIDE_CONFIG.videoAspect === "landscape" ? "landscape" : "portrait");
     frame.innerHTML = "";
 
-    if (type === "drive") {
-      const preview = toDrivePreviewUrl(src);
-      if (!preview) return false;
-      const iframe = document.createElement("iframe");
-      iframe.src = preview;
-      iframe.allow = "autoplay; fullscreen";
-      iframe.allowFullscreen = true;
-      iframe.loading = "lazy";
-      iframe.title = "Verify Video Guide";
-      frame.appendChild(iframe);
-
-      if (isSafeUrl(src)) {
-        ext.href = src;
-        ext.classList.remove("hidden");
-      }
+        if (type === "drive") {
+      if (!isSafeUrl(src)) return false;
+      frame.classList.remove("portrait", "landscape");
+      const a = document.createElement("a");
+      a.href = src;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 16px;text-decoration:none;color:#f8fafc;background:radial-gradient(circle at center,rgba(56,189,248,0.16),#05080c 72%);border-radius:12px;text-align:center;";
+      a.innerHTML = `
+        <div style="width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#00e08a);display:flex;align-items:center;justify-content:center;color:#041016;box-shadow:0 8px 24px rgba(56,189,248,0.35);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div style="font-size:0.96rem;font-weight:900;">Watch Video Guide (Full Screen)</div>
+        <div style="font-size:0.76rem;color:#94a3b8;">Google Drive-ல் clear-ஆ play ஆகும் • ~5 min</div>
+      `;
+      frame.appendChild(a);
+      ext.classList.add("hidden");
       card.classList.remove("hidden");
       return true;
     }
+
 
     if (type === "mp4") {
       const video = document.createElement("video");

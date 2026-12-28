@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>How to Verify — SKY HD LinkZ</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#070b10">
+
+  <style>
+    :root {
+      --bg: #070b10;
+      --surface: #0f1620;
+      --surface-2: #16202e;
+      --border: #223044;
+      --accent: #00e08a;
+      --sky: #38bdf8;
+      --grad: linear-gradient(135deg, #38bdf8, #00e08a);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --tg: #229ed9;
+      --wa: #25d366;
+      --gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Tamil", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 11, 16, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      padding: 10px 12px;
+    }
+    .header-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 10px;
+      background: var(--grad);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-text { min-width: 0; }
+    .brand-name {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+    .brand-name span {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .hdr-back {
+      flex-shrink: 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .hdr-back:active { border-color: var(--sky); }
+
+    /* Main Layout */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Hero Intro */
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(0, 224, 138, 0.1), transparent 55%),
+        var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 224, 138, 0.12);
+      border: 1px solid rgba(0, 224, 138, 0.35);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .hero p strong { color: var(--sky); }
+
+    /* Card Shell */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Video / Screenshot Slot */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #05080c;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .video-frame.landscape { aspect-ratio: 16 / 9; }
+    .video-frame.portrait {
+      aspect-ratio: 9 / 16;
+      max-width: 280px;
+      max-height: 68vh;
+      margin: 0 auto;
+    }
+    .video-frame iframe,
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      background: #000;
+      object-fit: contain;
+    }
+    .media-ext-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--sky);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Screenshots Carousel */
+    .shot-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .shot-list::-webkit-scrollbar { display: none; }
+    .shot-card {
+      flex: 0 0 76%;
+      max-width: 250px;
+      scroll-snap-align: start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .shot-list.single .shot-card {
+      flex: 1 1 100%;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      background: var(--surface-2);
+    }
+    .shot-cap {
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .shot-num {
+      background: var(--grad);
+      color: #041016;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Fallback Quick Visual Flow (shown when no video/screenshots added yet) */
+    .mini-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .flow-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .flow-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--sky);
+    }
+    .flow-item:last-child .flow-icon {
+      background: rgba(0, 224, 138, 0.14);
+      border-color: rgba(0, 224, 138, 0.35);
+      color: var(--accent);
+    }
+    .flow-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      line-height: 1.25;
+    }
+
+    /* Tamil Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #041016;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .step-body h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .step-body p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+    .step-body strong { color: var(--accent); }
+
+    /* Troubleshooting Tips */
+    .tips {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tip {
+      background: rgba(250, 204, 21, 0.06);
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .tip strong { color: var(--gold); }
+
+    /* Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-full {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    .btn-accent {
+      background: var(--grad);
+      color: #041016;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.28);
+    }
+    .btn-tg {
+      background: rgba(34, 158, 217, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-size: 0.8rem;
+      padding: 11px 10px;
+    }
+    .btn-wa {
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      font-size: 0.8rem;
+      padding: 11px 10px;
+    }
+    .btn-full:active { transform: scale(0.98); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      padding-top: 4px;
+    }
+
+    /* Sticky Bottom CTA */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(11, 17, 26, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(56, 189, 248, 0.16);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    }
+    .bottom-bar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Image Zoom Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand-link" href="./" id="hdrBrandLink">
+      <div class="logo-mark">
+        <img src="logo.png" alt="SKY HD" onerror="this.style.display='none'">
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">SKY HD <span>LINKZ</span></div>
+        <div class="brand-sub">Verify Guide</div>
+      </div>
+    </a>
+    <a class="hdr-back" href="./" id="hdrBackBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Movies
+    </a>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Intro -->
+  <section class="hero">
+    <div class="pill-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      தினசரி Verification • 1 முறை மட்டும்
+    </div>
+    <h1>எப்படி Verify பண்ணுவது?</h1>
+    <p>
+      இன்று <strong>1 முறை</strong> Verify செய்தால் போதும் — இரவு <strong>12:00 AM IST</strong> வரை எல்லா movies &amp; Telegram links-ம் auto-ஆக unlock ஆகிவிடும்.
+    </p>
+  </section>
+
+  <!-- Video Slot (auto-shown when GUIDE_CONFIG.videoSrc is set) -->
+  <section class="card hidden" id="videoCard">
+    <div class="card-head">
+      <div class="card-title">Video Guide</div>
+      <div class="card-hint">Play அழுத்திப் பாருங்கள்</div>
+    </div>
+    <div class="video-frame portrait" id="videoFrame"></div>
+    <a class="media-ext-link hidden" id="videoExtLink" href="#" target="_blank" rel="noopener noreferrer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Video Open ஆகலன்னா இங்கே click பண்ணுங்க
+    </a>
+  </section>
+
+  <!-- Screenshots Slot (auto-shown when images load) -->
+  <section class="card hidden" id="shotsCard">
+    <div class="card-head">
+      <div class="card-title">Step Screenshots</div>
+      <div class="card-hint">Tap பண்ணி zoom பண்ணலாம்</div>
+    </div>
+    <div class="shot-list" id="shotList"></div>
+  </section>
+
+  <!-- Default 3-Step Visual Preview (auto-hidden once video or screenshots are added) -->
+  <section class="card" id="flowCard">
+    <div class="card-head">
+      <div class="card-title">Quick Flow</div>
+      <div class="card-hint">3 சின்ன படிகள்</div>
+    </div>
+    <div class="mini-flow">
+      <div class="flow-item">
+        <div class="flow-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="flow-label">1. Tap Verify</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </div>
+        <div class="flow-label">2. Ad வந்தா Back</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="flow-label">3. Auto Unlock</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tamil Step-by-Step Instructions -->
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">எளிய வழிமுறைகள் (Tamil)</div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Verify Button-ஐ அழுத்தவும்</h3>
+          <p>Website-ல் எந்த link-ஐ click செய்தாலும் popup வரும். அதில் உள்ள <strong>Verify பண்ணி Unlock செய்யவும்</strong> button-ஐ tap செய்யவும்.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Pop-up Ads வந்தால் Back செய்யவும்</h3>
+          <p>புதிய tab அல்லது ad page open ஆனால், உடனே phone-ன் <strong>Back</strong> button அழுத்தி பழைய verify page-க்கு திரும்பவும்.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Timer முடிந்ததும் Continue அழுத்தவும்</h3>
+          <p>Countdown timer முடியும் வரை சில வினாடிகள் wait செய்து, சரியான <strong>Continue / Get Link</strong> button-ஐ மட்டும் click செய்யவும்.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Auto-ஆக Unlock ஆகும்!</h3>
+          <p>Verification முடிந்தவுடன் auto-ஆக <strong>SKY HD LinkZ</strong> website-க்கு திரும்பி எல்லா links-ம் open ஆகும் (இரவு 12:00 AM IST வரை).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Troubleshooting Tips -->
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">Stuck ஆனா இதை Check பண்ணுங்க</div>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <strong>AdBlocker / Private DNS:</strong> Brave Browser அல்லது Private DNS ON-ஆ இருந்தால் timer ஓடாமல் stuck ஆகலாம். Verify செய்யும் போது மட்டும் 1 நிமிடம் OFF செய்து try செய்யவும்.
+      </div>
+      <div class="tip">
+        <strong>Chrome Browser-ல் Open செய்யவும்:</strong> WhatsApp அல்லது Telegram உள்ளே stuck ஆனால், மேலே உள்ள <b>⋮</b> menu-ல் <b>Open in Chrome</b> அழுத்தவும்.
+      </div>
+      <div class="tip">
+        <strong>Fake Buttons கவனம்:</strong> Popup-ல் வரும் unknown "Download / Allow" ads-ஐ click செய்யாமல் உடனே close அல்லது Back செய்யவும்.
+      </div>
+    </div>
+  </section>
+
+  <!-- Help Buttons (auto-populated from settings.json) -->
+  <section class="card" id="helpCard">
+    <div class="card-head">
+      <div class="card-title">இன்னும் Doubt இருக்கா?</div>
+      <div class="card-hint">உதவிக்கு join பண்ணுங்க</div>
+    </div>
+    <div class="btn-row" id="helpBtnRow">
+      <a class="btn-full btn-tg" id="tgHelpBtn" href="https://telegram.me/sky_hd_linkz" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Telegram
+      </a>
+      <a class="btn-full btn-wa hidden" id="waHelpBtn" href="#" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <div class="footer">@SKY_HD_LINKZ • Daily Verify Help Page</div>
+</main>
+
+<!-- Sticky Bottom Back to Movies Button -->
+<div class="bottom-bar">
+  <div class="bottom-bar-inner">
+    <a class="btn-full btn-accent" href="./" id="bottomBackBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Movies
+    </a>
+  </div>
+</div>
+
+<!-- Screenshot Zoom Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="Screenshot preview">
+</div>
+
+<script>
+  
+    === EASY CONFIG ===
+    1) Google Drive Video Poduradhu:
+       videoType: "drive"
+       videoSrc: "https://drive.google.com/file/d/1k4-W1vTo4fVIfXPqB0qQI1qEIk___KZE/view?usp=drivesdk"
+       videoAspect: "portrait" (phone screen record) OR "landscape" (wide video)
+/*
+    2) Direct MP4 Video Poduradhu:
+       videoType: "mp4"
+       videoSrc: "howto.mp4"
+
+    3) Screenshots Poduradhu (repo-la upload pannina filenames or URLs):
+       screenshots: [
+         { src: "verify-1.jpg", caption: "Verify button click செய்யவும்" },
+         { src: "verify-2.jpg", caption: "Pop-up ad வந்தால் Back செய்யவும்" },
+         { src: "verify-3.jpg", caption: "Timer முடிந்ததும் Continue அழுத்தவும்" }
+       ]
+  */
+  const GUIDE_CONFIG = {
+    videoType: "drive",       // "none" | "drive" | "mp4"
+    videoSrc: "Google Drive share link",            // Google Drive share link or direct .mp4 URL/path
+    videoAspect: "portrait", // "portrait" (9:16) | "landscape" (16:9)
+    screenshots: [
+      // { src: "verify-1.jpg", caption: "Verify button click செய்யவும்" },
+      // { src: "verify-2.jpg", caption: "Pop-up ad வந்தால் Back செய்யவும்" },
+      // { src: "verify-3.jpg", caption: "Timer முடிந்ததும் Continue அழுத்தவும்" }
+    ]
+  };
+
+  function toTelegramMe(url) {
+    return String(url || "").replace(/^https?:\/\/(?:www\.)?t\.me\//i, "https://telegram.me/");
+  }
+
+  function isSafeUrl(url) {
+    return /^https?:\/\//i.test(String(url || "").trim());
+  }
+
+  function toDrivePreviewUrl(url) {
+    const s = String(url || "").trim();
+    const m = s.match(/\/d\/([A-Za-z0-9_-]{15,})/) || s.match(/[?&]id=([A-Za-z0-9_-]{15,})/);
+    return m ? `https://drive.google.com/file/d/${m[1]}/preview` : "";
+  }
+
+  function setupBackLinks() {
+    const params = new URLSearchParams(location.search);
+    const mid = (params.get("movie") || "").trim();
+    const backHref = /^[A-Za-z0-9_-]+$/.test(mid) ? `./?movie=${encodeURIComponent(mid)}` : "./";
+    ["hdrBrandLink", "hdrBackBtn", "bottomBackBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = backHref;
+    });
+  }
+
+  function renderVideo() {
+    const type = String(GUIDE_CONFIG.videoType || "none").toLowerCase();
+    const src = String(GUIDE_CONFIG.videoSrc || "").trim();
+    if (type === "none" || !src) return false;
+
+    const card = document.getElementById("videoCard");
+    const frame = document.getElementById("videoFrame");
+    const ext = document.getElementById("videoExtLink");
+
+    frame.classList.remove("portrait", "landscape");
+    frame.classList.add(GUIDE_CONFIG.videoAspect === "landscape" ? "landscape" : "portrait");
+    frame.innerHTML = "";
+
+    if (type === "drive") {
+      const preview = toDrivePreviewUrl(src);
+      if (!preview) return false;
+      const iframe = document.createElement("iframe");
+      iframe.src = preview;
+      iframe.allow = "autoplay; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      iframe.title = "Verify Video Guide";
+      frame.appendChild(iframe);
+
+      if (isSafeUrl(src)) {
+        ext.href = src;
+        ext.classList.remove("hidden");
+      }
+      card.classList.remove("hidden");
+      return true;
+    }
+
+    if (type === "mp4") {
+      const video = document.createElement("video");
+      video.src = src;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      frame.appendChild(video);
+      card.classList.remove("hidden");
+      return true;
+    }
+
+    return false;
+  }
+
+  function renderScreenshots(hasVideo) {
+    const items = Array.isArray(GUIDE_CONFIG.screenshots) ? GUIDE_CONFIG.screenshots.filter(s => s && s.src) : [];
+    if (!items.length) return;
+
+    const card = document.getElementById("shotsCard");
+    const list = document.getElementById("shotList");
+    const flowCard = document.getElementById("flowCard");
+    let loadedCount = 0;
+
+    items.forEach((item, idx) => {
+      const fig = document.createElement("div");
+      fig.className = "shot-card";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.caption || `Step ${idx + 1}`;
+      img.loading = "lazy";
+
+      const cap = document.createElement("div");
+      cap.className = "shot-cap";
+
+      const num = document.createElement("span");
+      num.className = "shot-num";
+      num.textContent = `Step ${idx + 1}`;
+
+      const txt = document.createElement("span");
+      txt.textContent = item.caption || "";
+
+      cap.appendChild(num);
+      cap.appendChild(txt);
+      fig.appendChild(img);
+      fig.appendChild(cap);
+
+      img.onload = () => {
+        loadedCount++;
+        card.classList.remove("hidden");
+        flowCard.classList.add("hidden");
+        list.classList.toggle("single", list.children.length === 1);
+      };
+      img.onerror = () => {
+        fig.remove();
+        if (!list.children.length) {
+          card.classList.add("hidden");
+          if (!hasVideo) flowCard.classList.remove("hidden");
+        } else {
+          list.classList.toggle("single", list.children.length === 1);
+        }
+      };
+      fig.onclick = () => openLightbox(img.src);
+      list.appendChild(fig);
+    });
+  }
+
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+
+  function openLightbox(src) {
+    lbImg.src = src;
+    lightbox.classList.add("open");
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lbImg.src = "";
+  }
+  document.getElementById("lbClose").onclick = closeLightbox;
+  lightbox.onclick = (e) => { if (e.target === lightbox) closeLightbox(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+  async function loadHelpLinks() {
+    try {
+      const res = await fetch("settings.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const s = await res.json();
+
+      const tgUrl = toTelegramMe(s.telegramGroup || s.telegram || "");
+      const waUrl = String(s.whatsappRequestGroup || s.whatsapp || "").trim();
+
+      const tgBtn = document.getElementById("tgHelpBtn");
+      const waBtn = document.getElementById("waHelpBtn");
+      const row = document.getElementById("helpBtnRow");
+
+      if (isSafeUrl(tgUrl)) tgBtn.href = tgUrl;
+      if (isSafeUrl(waUrl)) {
+        waBtn.href = waUrl;
+        waBtn.classList.remove("hidden");
+        row.style.gridTemplateColumns = "1fr 1fr";
+      } else {
+        row.style.gridTemplateColumns = "1fr";
+      }
+    } catch {
+      document.getElementById("helpBtnRow").style.gridTemplateColumns = "1fr";
+    }
+  }
+
+  setupBackLinks();
+  const hasVideo = renderVideo();
+  if (hasVideo) {
+    document.getElementById("flowCard").classList.add("hidden");
+  }
+  renderScreenshots(hasVideo);
+  loadHelpLinks();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
     "year": "2026",
     "audio": "Tamil",
     "quality": "Theatre Print",
-    "category": "Tamil",
+    "category": "Theatre",
     "rating": "8.0",
     "overview": "A grieving man is pulled into a deadly murder investigation aboard a speeding express train.",
     "cast": [
@@ -90,10 +90,10 @@
         "shortUrl": "https://vplink.in/Xc1OHR"
       }
     ],
-    "channelPostId": 296,
+    "channelPostId": 12,
     "mainPostId": 135,
-    "catChannel": "-1002251293782",
-    "updatedAt": 1798428878872,
+    "catChannel": "-1005880250265",
+    "updatedAt": 1798431561098,
     "imdbId": "tt27192640"
   },
   {

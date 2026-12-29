@@ -1,5 +1,69 @@
 [
   {
+    "id": "531295",
+    "title": "Thagappan",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "Theatre Print",
+    "category": "Theatre",
+    "rating": "",
+    "overview": "",
+    "cast": [
+      {
+        "name": "Jiiva",
+        "character": "Mookkan",
+        "photo": "https://image.tmdb.org/t/p/w185/2WWVp0eQZs1BqGl4NdhElifrcc9.jpg"
+      },
+      {
+        "name": "Rajisha Vijayan",
+        "character": "Kanmani",
+        "photo": "https://image.tmdb.org/t/p/w185/u5Oq0XHQeHeZLg0NbPZCyCo3Uc6.jpg"
+      },
+      {
+        "name": "Lakshmy Ramakrishnan",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/uoVZg9ERltH9WI7Qe9xSnL8PJPW.jpg"
+      },
+      {
+        "name": "Master Keshav",
+        "character": "Prem",
+        "photo": ""
+      },
+      {
+        "name": "Gajaraj",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/gCne3VndSODoFuqAfmW4xxizSty.jpg"
+      },
+      {
+        "name": "Singampuli",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/aB5dVUeJU64IAatguQgbHHbUZsj.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/rzQUNZKKO7HM1mwsnK1QOv2jAqL.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "417.28MB": "https://filetolink.omgxserver3.workers.dev/watch/42075"
+    },
+    "shortLinks": {
+      "417.28MB": "https://vplink.in/vDgw2"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 571,
+        "size": "417.28MB",
+        "cleanName": "- Thagappan (2026) Tamil HQ PreDVD - x264 - HQ Clean - 400MB",
+        "shortUrl": "https://vplink.in/vDgw2"
+      }
+    ],
+    "channelPostId": 14,
+    "mainPostId": 141,
+    "catChannel": "-1005880250265",
+    "updatedAt": 1798537531295
+  },
+  {
     "id": "728814",
     "title": "Irandu Vaanam",
     "year": "2026",

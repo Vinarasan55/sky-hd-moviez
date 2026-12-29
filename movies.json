@@ -47,6 +47,7 @@
       "267.28MB": "https://filetolink.omgxserver4.workers.dev/watch/42080",
       "417.28MB": "https://filetolink.omgxserver3.workers.dev/watch/42075",
       "717.28MB": "https://filetolink.omgxserver4.workers.dev/watch/42076",
+      "967.32MB": "https://filetolink.omgxserver2.workers.dev/watch/42081",
       "1.43GB": "https://filetolink.omgxserver4.workers.dev/watch/42082",
       "2.8GB": "https://filetolink.omgxserver4.workers.dev/watch/42074"
     },
@@ -54,6 +55,7 @@
       "267.28MB": "https://vplink.in/oWJ1",
       "417.28MB": "https://vplink.in/vDgw2",
       "717.28MB": "https://vplink.in/gBV1D",
+      "967.32MB": "https://vplink.in/yHIn",
       "1.43GB": "https://vplink.in/0f3OO",
       "2.8GB": "https://vplink.in/rmhrY"
     },
@@ -78,6 +80,12 @@
         "shortUrl": "https://vplink.in/gBV1D"
       },
       {
+        "msgId": 576,
+        "size": "967.32MB",
+        "cleanName": "- Thagappan (2026) Tamil HQ PreDVD - 720p - x264 - HQ Clean - 950MB",
+        "shortUrl": "https://vplink.in/yHIn"
+      },
+      {
         "msgId": 575,
         "size": "1.43GB",
         "cleanName": "- Thagappan (2026) Tamil HQ PreDVD - 720p - x264 - HQ Clean - 1.4GB",
@@ -93,7 +101,7 @@
     "channelPostId": 14,
     "mainPostId": 141,
     "catChannel": "-1005880250265",
-    "updatedAt": 1798537552057
+    "updatedAt": 1798537557374
   },
   {
     "id": "728814",

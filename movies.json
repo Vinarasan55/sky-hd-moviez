@@ -46,12 +46,14 @@
     "links": {
       "418.32MB": "https://filetolink.omgxserver3.workers.dev/watch/42730",
       "1.26GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42733",
+      "1.37GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42739",
       "1.55GB": "https://filetolink.omgxserver4.workers.dev/watch/42732",
       "2.92GB": "https://filetolink.omgxserver2.workers.dev/watch/42728"
     },
     "shortLinks": {
       "418.32MB": "https://vplink.in/AiPgIh",
       "1.26GB": "https://vplink.in/4KjWSv",
+      "1.37GB": "https://vplink.in/OrQQ",
       "1.55GB": "https://vplink.in/k13Dqk",
       "2.92GB": "https://vplink.in/hIVtA"
     },
@@ -70,6 +72,12 @@
         "shortUrl": "https://vplink.in/4KjWSv"
       },
       {
+        "msgId": 601,
+        "size": "1.37GB",
+        "cleanName": "Pinnale (2026) Malayalam HQ HDRip - 720p - x264 - (DD+5.1 - 192Kbps & AAC 2.0) - 1.3GB - ESub",
+        "shortUrl": "https://vplink.in/OrQQ"
+      },
+      {
         "msgId": 598,
         "size": "1.55GB",
         "cleanName": "Pinnale.2026.Malayalam.1080p SNXT WEB-DL DD+5.1.H.265-WarX",
@@ -85,7 +93,7 @@
     "channelPostId": 211,
     "mainPostId": 146,
     "catChannel": "-1001705797115",
-    "updatedAt": 1798714314118
+    "updatedAt": 1798714319091
   },
   {
     "id": "269032",

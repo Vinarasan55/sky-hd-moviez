@@ -4,7 +4,7 @@
     "title": "Pinnale",
     "year": "2026",
     "audio": "Malayalam",
-    "quality": "Proper HD",
+    "quality": "HQ HD",
     "category": "Other Language",
     "rating": "",
     "overview": "",
@@ -44,13 +44,21 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "418.32MB": "https://filetolink.omgxserver3.workers.dev/watch/42730",
       "2.92GB": "https://filetolink.omgxserver2.workers.dev/watch/42728"
     },
     "shortLinks": {
+      "418.32MB": "https://vplink.in/AiPgIh",
       "2.92GB": "https://vplink.in/hIVtA"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 597,
+        "size": "418.32MB",
+        "cleanName": "Pinnale (2026) Malayalam HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/AiPgIh"
+      },
       {
         "msgId": 596,
         "size": "2.92GB",
@@ -61,7 +69,7 @@
     "channelPostId": 211,
     "mainPostId": 146,
     "catChannel": "-1001705797115",
-    "updatedAt": 1798714290896
+    "updatedAt": 1798714302917
   },
   {
     "id": "269032",

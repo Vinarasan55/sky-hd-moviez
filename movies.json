@@ -3,8 +3,8 @@
     "id": "453321",
     "title": "Hello Kadhal",
     "year": "2026",
-    "audio": "Tamil",
-    "quality": "HQ HD",
+    "audio": "Tamil + Telugu + Hindi + Malayalam + Kannada",
+    "quality": "Proper HD",
     "category": "Tamil",
     "rating": "10.0",
     "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "264.98MB": "https://filetolink.omgxserver4.workers.dev/watch/42602"
+      "264.98MB": "https://filetolink.omgxserver4.workers.dev/watch/42602",
+      "2.75GB": "https://filetolink.omgxserver1.workers.dev/watch/42604"
     },
     "shortLinks": {
-      "264.98MB": "https://vplink.in/nz5GZA"
+      "264.98MB": "https://vplink.in/nz5GZA",
+      "2.75GB": "https://vplink.in/jXKbMS"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,12 +58,18 @@
         "size": "264.98MB",
         "cleanName": "Hello Kadhal (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
         "shortUrl": "https://vplink.in/nz5GZA"
+      },
+      {
+        "msgId": 578,
+        "size": "2.75GB",
+        "cleanName": "Hello Kadhal (2026) TRUE WEB-DL - 1080p - AVC - UNTOUCHED - [Tamil + Telugu + Hindi + Malayalam + Kannada]",
+        "shortUrl": "https://vplink.in/jXKbMS"
       }
     ],
     "channelPostId": 297,
     "mainPostId": 142,
     "catChannel": "-1002251293782",
-    "updatedAt": 1798684453321
+    "updatedAt": 1798684460807
   },
   {
     "id": "531295",

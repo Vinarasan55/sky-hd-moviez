@@ -3,7 +3,7 @@
     "id": "601014",
     "title": "Jumanji: Open World",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi",
+    "audio": "Tamil + Telugu + Hindi + English",
     "quality": "Theatre Print",
     "category": "Theatre",
     "rating": "6.9",
@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "505.79MB": "https://filetolink.omgxserver3.workers.dev/watch/42817"
+      "505.79MB": "https://filetolink.omgxserver3.workers.dev/watch/42817",
+      "1.6GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42818"
     },
     "shortLinks": {
-      "505.79MB": "https://vplink.in/DoM2"
+      "505.79MB": "https://vplink.in/DoM2",
+      "1.6GB": "https://vplink.in/n4fEMz"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,12 +58,18 @@
         "size": "505.79MB",
         "cleanName": "- Jumanji Open World (2026) HQ PreDVD - x264 - [Tam + Tel + Hin] - HQ Clean - 500MB",
         "shortUrl": "https://vplink.in/DoM2"
+      },
+      {
+        "msgId": 604,
+        "size": "1.6GB",
+        "cleanName": "- Jumanji Open World (2026) HQ PreDVD - 720p - x264 - [Tam + Tel + Hin + Eng] - HQ Clean - 1.5GB",
+        "shortUrl": "https://vplink.in/n4fEMz"
       }
     ],
     "channelPostId": 16,
     "mainPostId": 148,
     "catChannel": "-1005880250265",
-    "updatedAt": 1798749601014
+    "updatedAt": 1798749606663
   },
   {
     "id": "290896",

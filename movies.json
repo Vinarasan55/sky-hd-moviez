@@ -1,5 +1,69 @@
 [
   {
+    "id": "290896",
+    "title": "Pinnale",
+    "year": "2026",
+    "audio": "Malayalam",
+    "quality": "Proper HD",
+    "category": "Other Language",
+    "rating": "",
+    "overview": "",
+    "cast": [
+      {
+        "name": "Shine Tom Chacko",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/lIfhgkTK8bgM5jS2R91ZvCxKIwj.jpg"
+      },
+      {
+        "name": "Rajesh Paravoor",
+        "character": "Fr. John Manjaly",
+        "photo": "https://image.tmdb.org/t/p/w185/oSSB2RzxoDzpLIDpmyhIPTaInmI.jpg"
+      },
+      {
+        "name": "Rahul Madhav",
+        "character": "Fr. John Kurisinkal",
+        "photo": "https://image.tmdb.org/t/p/w185/6jW9kQ5LwptZuOUPc2muC5hwgwf.jpg"
+      },
+      {
+        "name": "Devika Krishnan",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/rD4lfUT5itvm3a5l88HhxYpRRRo.jpg"
+      },
+      {
+        "name": "Gabri Jose",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/l5cJjdej3w4ChbD3p0dkN0WPbr.jpg"
+      },
+      {
+        "name": "Spadikam George",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/wbvGPkIAPoqQXHATtYEGIVq0kZZ.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/a0onlvLJdVrxbvEmKMHqj5FFBxj.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "2.92GB": "https://filetolink.omgxserver2.workers.dev/watch/42728"
+    },
+    "shortLinks": {
+      "2.92GB": "https://vplink.in/hIVtA"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 596,
+        "size": "2.92GB",
+        "cleanName": "Pinnale.2026.Malayalam.1080p SNXT WEB-DL DD+5.1.H.264-WarX",
+        "shortUrl": "https://vplink.in/hIVtA"
+      }
+    ],
+    "channelPostId": 211,
+    "mainPostId": 146,
+    "catChannel": "-1001705797115",
+    "updatedAt": 1798714290896
+  },
+  {
     "id": "269032",
     "title": "One Last Shot",
     "year": "2026",

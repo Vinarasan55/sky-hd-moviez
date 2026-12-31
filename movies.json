@@ -1,5 +1,69 @@
 [
   {
+    "id": "269032",
+    "title": "One Last Shot",
+    "year": "2026",
+    "audio": "Tamil + Telugu + Hindi + English",
+    "quality": "HQ HD",
+    "category": "Hollywood",
+    "rating": "7.2",
+    "overview": "Navy Seal Jake Harris must stop a team of mercenaries, led by his disillusioned former comrade, from disabling the US missile defense network.",
+    "cast": [
+      {
+        "name": "Scott Adkins",
+        "character": "Jake Harris",
+        "photo": "https://image.tmdb.org/t/p/w185/9NRr2a1riIn5CWn5McZLJlk4vxR.jpg"
+      },
+      {
+        "name": "Steven Cree",
+        "character": "Elliot Carter",
+        "photo": "https://image.tmdb.org/t/p/w185/4c8QYcPqKQpWj2q72Z3yZd2GAcX.jpg"
+      },
+      {
+        "name": "Hannah Ware",
+        "character": "Elena Torres",
+        "photo": "https://image.tmdb.org/t/p/w185/vQqZkQsGZnikCk0QfJFW7OBuQ07.jpg"
+      },
+      {
+        "name": "Dolph Lundgren",
+        "character": "Admiral Mulholland",
+        "photo": "https://image.tmdb.org/t/p/w185/fB1tOws6Gav0xE8LYlELEb82hJt.jpg"
+      },
+      {
+        "name": "Kane Kosugi",
+        "character": "Lee",
+        "photo": "https://image.tmdb.org/t/p/w185/wqMaPmNgrtqwZDktG0WFeKcqzJx.jpg"
+      },
+      {
+        "name": "Neil Linpow",
+        "character": "Long",
+        "photo": "https://image.tmdb.org/t/p/w185/1be5xAB1L4gCdo6cd01pYfSZMc0.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/wL1RU5mdM3P0wwXLPdVAqwhdJpm.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "1.27GB": "https://filetolink.omgxserver1.workers.dev/watch/42719"
+    },
+    "shortLinks": {
+      "1.27GB": "https://vplink.in/tbSF6k"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 592,
+        "size": "1.27GB",
+        "cleanName": "One Last Shot (2026) HQ HDRip - 720p - x264 - [Tamil + Telugu + Hindi + Eng] - (DD+5.1 - 192Kbps) - 1.2GB - ESub",
+        "shortUrl": "https://vplink.in/tbSF6k"
+      }
+    ],
+    "channelPostId": 1579,
+    "mainPostId": 145,
+    "catChannel": "-1001758778423",
+    "updatedAt": 1798714269032
+  },
+  {
     "id": "261340",
     "title": "Arn: The Knight Templar",
     "year": "2007",

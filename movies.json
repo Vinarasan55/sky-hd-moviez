@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "275.75MB": "https://filetolink.omgxserver2.workers.dev/watch/42641"
+      "275.75MB": "https://filetolink.omgxserver2.workers.dev/watch/42641",
+      "716.18MB": "https://filetolink.omgxserver2.workers.dev/watch/42640"
     },
     "shortLinks": {
-      "275.75MB": "https://vplink.in/tgoz6"
+      "275.75MB": "https://vplink.in/tgoz6",
+      "716.18MB": "https://vplink.in/YDpXsl"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,12 +58,18 @@
         "size": "275.75MB",
         "cleanName": "- Alias Rukmini (2026) Tamil HQ HDRip - x264 - AAC - 250MB - ESub",
         "shortUrl": "https://vplink.in/tgoz6"
+      },
+      {
+        "msgId": 586,
+        "size": "716.18MB",
+        "cleanName": "- Alias Rukmini (2026) Tamil HQ HDRip - x264 - AAC - 700MB - ESub",
+        "shortUrl": "https://vplink.in/YDpXsl"
       }
     ],
     "channelPostId": 210,
     "mainPostId": 143,
     "catChannel": "-1001705797115",
-    "updatedAt": 1798688123301
+    "updatedAt": 1798688126766
   },
   {
     "id": "453321",

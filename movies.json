@@ -3,8 +3,8 @@
     "id": "269032",
     "title": "One Last Shot",
     "year": "2026",
-    "audio": "Tamil + Telugu + Hindi + English",
-    "quality": "Proper HD",
+    "audio": "Tamil + Telugu + Hindi",
+    "quality": "HQ HD",
     "category": "Hollywood",
     "rating": "7.2",
     "overview": "Navy Seal Jake Harris must stop a team of mercenaries, led by his disillusioned former comrade, from disabling the US missile defense network.",
@@ -44,15 +44,23 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
+      "449.64MB": "https://filetolink.omgxserver1.workers.dev/watch/42725",
       "1.27GB": "https://filetolink.omgxserver1.workers.dev/watch/42719",
       "2.85GB": "https://filetolink.omgxserver3.workers.dev/watch/42724"
     },
     "shortLinks": {
+      "449.64MB": "https://vplink.in/rKzs",
       "1.27GB": "https://vplink.in/tbSF6k",
       "2.85GB": "https://vplink.in/tUoB6"
     },
     "seasons": {},
     "fileMsgs": [
+      {
+        "msgId": 595,
+        "size": "449.64MB",
+        "cleanName": "One Last Shot (2026) HQ HDRip - x264 - [Tamil + Telugu + Hindi] - (AAC 2.0) - 400MB - ESub",
+        "shortUrl": "https://vplink.in/rKzs"
+      },
       {
         "msgId": 592,
         "size": "1.27GB",
@@ -69,7 +77,7 @@
     "channelPostId": 1579,
     "mainPostId": 145,
     "catChannel": "-1001758778423",
-    "updatedAt": 1798714277490
+    "updatedAt": 1798714281392
   },
   {
     "id": "261340",

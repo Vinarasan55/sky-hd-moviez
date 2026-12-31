@@ -29,10 +29,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "1.28GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42717"
+      "1.28GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42717",
+      "2.34GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42716"
     },
     "shortLinks": {
-      "1.28GB": "https://vplink.in/Qa3uE"
+      "1.28GB": "https://vplink.in/Qa3uE",
+      "2.34GB": "https://vplink.in/vPz3"
     },
     "seasons": {},
     "fileMsgs": [
@@ -41,12 +43,18 @@
         "size": "1.28GB",
         "cleanName": "Arn The Knight Templar (2007) BluRay - 720p - x264 - [Tamil + Eng] - (AAC 2.0) - 1.3GB",
         "shortUrl": "https://vplink.in/Qa3uE"
+      },
+      {
+        "msgId": 591,
+        "size": "2.34GB",
+        "cleanName": "Arn The Knight Templar (2007) BluRay - 1080p - x264 - [Tamil + Eng] - (AAC 2.0) - 2.3GB",
+        "shortUrl": "https://vplink.in/vPz3"
       }
     ],
     "channelPostId": 331,
     "mainPostId": 144,
     "catChannel": "-1001669515847",
-    "updatedAt": 1798714261340
+    "updatedAt": 1798714264937
   },
   {
     "id": "123301",

@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "505.79MB": "https://filetolink.omgxserver3.workers.dev/watch/42817",
-      "1.6GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42818"
+      "1.6GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42818",
+      "2.45GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42819"
     },
     "shortLinks": {
       "505.79MB": "https://vplink.in/DoM2",
-      "1.6GB": "https://vplink.in/n4fEMz"
+      "1.6GB": "https://vplink.in/n4fEMz",
+      "2.45GB": "https://vplink.in/PcDeG3"
     },
     "seasons": {},
     "fileMsgs": [
@@ -64,12 +66,18 @@
         "size": "1.6GB",
         "cleanName": "- Jumanji Open World (2026) HQ PreDVD - 720p - x264 - [Tam + Tel + Hin + Eng] - HQ Clean - 1.5GB",
         "shortUrl": "https://vplink.in/n4fEMz"
+      },
+      {
+        "msgId": 605,
+        "size": "2.45GB",
+        "cleanName": "- Jumanji Open World (2026) HQ PreDVD - 1080p - x264 - [Tam + Tel + Hin + Eng] - HQ Clean - 2.4GB",
+        "shortUrl": "https://vplink.in/PcDeG3"
       }
     ],
     "channelPostId": 16,
     "mainPostId": 148,
     "catChannel": "-1005880250265",
-    "updatedAt": 1798749606663
+    "updatedAt": 1798749615585
   },
   {
     "id": "290896",

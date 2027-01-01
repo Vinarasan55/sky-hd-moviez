@@ -4,7 +4,7 @@
     "title": "Kemeko Deluxe!",
     "year": "2026",
     "audio": "Tamil",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Web Series",
     "rating": "6.0",
     "overview": "M.M. pilots the mech known as Kemeko to protect her fiancé from the efforts of the elusive Mishima Corporation who is deeply interested in a mysterious power that is hidden within his body.",
@@ -44,10 +44,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "350.99MB": "https://filetolink.omgxserver4.workers.dev/watch/42991"
+      "350.99MB": "https://filetolink.omgxserver4.workers.dev/watch/42991",
+      "1.44GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42992"
     },
     "shortLinks": {
-      "350.99MB": "https://vplink.in/VWgyzs"
+      "350.99MB": "https://vplink.in/VWgyzs",
+      "1.44GB": "https://vplink.in/I7TfC"
     },
     "seasons": {},
     "fileMsgs": [
@@ -56,12 +58,18 @@
         "size": "350.99MB",
         "cleanName": "- Deluxe (2026) Tamil HQ HDRip - x264 - AAC - 350MB - ESub",
         "shortUrl": "https://vplink.in/VWgyzs"
+      },
+      {
+        "msgId": 619,
+        "size": "1.44GB",
+        "cleanName": "- Deluxe (2026) Tamil TRUE WEB-DL - 1080p - AVC - UNTOUCHED - (DD+5.1 - 192Kbps & AAC 2.0) - 1.4GB - ESub",
+        "shortUrl": "https://vplink.in/I7TfC"
       }
     ],
     "channelPostId": 332,
     "mainPostId": 151,
     "catChannel": "-1001669515847",
-    "updatedAt": 1798802856183
+    "updatedAt": 1798802867751
   },
   {
     "id": "462834",

@@ -13,10 +13,12 @@
     "posterPath": null,
     "posterFileId": null,
     "links": {
-      "469.51MB": "https://filetolink.omgxserver1.workers.dev/watch/43108"
+      "469.51MB": "https://filetolink.omgxserver1.workers.dev/watch/43108",
+      "1.22GB": "https://filetolink.omgxserver2.workers.dev/watch/43110"
     },
     "shortLinks": {
-      "469.51MB": "https://vplink.in/eXzW"
+      "469.51MB": "https://vplink.in/eXzW",
+      "1.22GB": "https://vplink.in/ccSL"
     },
     "seasons": {},
     "fileMsgs": [
@@ -25,12 +27,18 @@
         "size": "469.51MB",
         "cleanName": "Red Flower (2025) HQ HDRip - x264 - [Tamil + Telugu] - AAC - 450MB - ESub",
         "shortUrl": "https://vplink.in/eXzW"
+      },
+      {
+        "msgId": 621,
+        "size": "1.22GB",
+        "cleanName": "Red Flower (2025) HQ HDRip - 720p - x264 - [Tamil + Telu",
+        "shortUrl": "https://vplink.in/ccSL"
       }
     ],
     "channelPostId": 1581,
     "mainPostId": 152,
     "catChannel": "-1001758778423",
-    "updatedAt": 1798803263568
+    "updatedAt": 1798803338381
   },
   {
     "id": "856183",

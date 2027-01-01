@@ -45,11 +45,13 @@
     "posterFileId": null,
     "links": {
       "1.06GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42845",
-      "1.56GB": "https://filetolink.omgxserver4.workers.dev/watch/42848"
+      "1.56GB": "https://filetolink.omgxserver4.workers.dev/watch/42848",
+      "3.15GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42847"
     },
     "shortLinks": {
       "1.06GB": "https://vplink.in/xrche",
-      "1.56GB": "https://vplink.in/Gfnx"
+      "1.56GB": "https://vplink.in/Gfnx",
+      "3.15GB": "https://vplink.in/1giU"
     },
     "seasons": {},
     "fileMsgs": [
@@ -64,12 +66,18 @@
         "size": "1.56GB",
         "cleanName": "- Pulavar (2026) Tamil HQ HDRip - 1080p - HEVC - x265 - (DD+5.1 - 192Kbps & AAC) - 1.5GB - ESub",
         "shortUrl": "https://vplink.in/Gfnx"
+      },
+      {
+        "msgId": 608,
+        "size": "3.15GB",
+        "cleanName": "- Pulavar (2026) Tamil TRUE WEB-DL - 1080p - AVC - (DD+5.1 - 640Kbps & AAC) - 2.9GB - ESub",
+        "shortUrl": "https://vplink.in/1giU"
       }
     ],
     "channelPostId": 299,
     "mainPostId": 149,
     "catChannel": "-1002251293782",
-    "updatedAt": 1798776098299
+    "updatedAt": 1798776101240
   },
   {
     "id": "601014",

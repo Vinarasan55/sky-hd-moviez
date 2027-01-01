@@ -1,5 +1,69 @@
 [
   {
+    "id": "856183",
+    "title": "Kemeko Deluxe!",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Web Series",
+    "rating": "6.0",
+    "overview": "M.M. pilots the mech known as Kemeko to protect her fiancé from the efforts of the elusive Mishima Corporation who is deeply interested in a mysterious power that is hidden within his body.",
+    "cast": [
+      {
+        "name": "Eri Kitamura",
+        "character": "Sanpeita Kobayashi",
+        "photo": "https://image.tmdb.org/t/p/w185/6aclsUgkBYm0868ZDyqegGHKTZt.jpg"
+      },
+      {
+        "name": "Aya Hirano",
+        "character": "Nakamura-chan",
+        "photo": "https://image.tmdb.org/t/p/w185/AvbCkdSXoKgrQAyG08b4WdGKoX5.jpg"
+      },
+      {
+        "name": "Mamiko Noto",
+        "character": "Miura Hayakawa",
+        "photo": "https://image.tmdb.org/t/p/w185/wCSD7Umgzc66p8VGXrrMZtSLSuS.jpg"
+      },
+      {
+        "name": "Ayako Kawasumi",
+        "character": "Fumiko Kobayashi",
+        "photo": "https://image.tmdb.org/t/p/w185/vb4cgQUlZdaZT3P4RI27x2PGwpH.jpg"
+      },
+      {
+        "name": "Mai Gotou",
+        "character": "Tamako Kobayashi (voice)",
+        "photo": "https://image.tmdb.org/t/p/w185/b2jS4McUsMLd3SUDX1dtD25stGm.jpg"
+      },
+      {
+        "name": "Umeka Shoji",
+        "character": "Kyte Brian Sounds",
+        "photo": "https://image.tmdb.org/t/p/w185/PZWLxxNycIa2h7Ul973gECdP6s.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/lUMWsoHaX27hHYpD4EzQLoZuIb5.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "350.99MB": "https://filetolink.omgxserver4.workers.dev/watch/42991"
+    },
+    "shortLinks": {
+      "350.99MB": "https://vplink.in/VWgyzs"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 618,
+        "size": "350.99MB",
+        "cleanName": "- Deluxe (2026) Tamil HQ HDRip - x264 - AAC - 350MB - ESub",
+        "shortUrl": "https://vplink.in/VWgyzs"
+      }
+    ],
+    "channelPostId": 332,
+    "mainPostId": 151,
+    "catChannel": "-1001669515847",
+    "updatedAt": 1798802856183
+  },
+  {
     "id": "462834",
     "title": "Mayan: Chapter 1",
     "year": "2026",

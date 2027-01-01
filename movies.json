@@ -1,5 +1,69 @@
 [
   {
+    "id": "314580",
+    "title": "Pulavar",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Tamil",
+    "rating": "",
+    "overview": "A unique retired police officer uses storytelling and his understanding of the human mind to uncover the truth behind crimes committed by criminals who refuse to confess, even after facing beatings and threats.",
+    "cast": [
+      {
+        "name": "Bharathiraja",
+        "character": "Pulavar",
+        "photo": "https://image.tmdb.org/t/p/w185/wc7mKLI2b9mIAbh7OclVokARO9w.jpg"
+      },
+      {
+        "name": "Raichal Rabecca Philip",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/gLnsgnEMLcTwk4JJoVg9a2fDhd5.jpg"
+      },
+      {
+        "name": "Hello Kandasamy",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/1JeffEERsUezQZK8zh13VhVqzQF.jpg"
+      },
+      {
+        "name": "Ravichandran",
+        "character": "",
+        "photo": ""
+      },
+      {
+        "name": "Vetrivel Raja",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/3L3KtD080vHIe55KRqrHSAfX2Mu.jpg"
+      },
+      {
+        "name": "Poobalam Senthil",
+        "character": "",
+        "photo": ""
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/edJ2kfUOLjzR7XscgyLtIRoUSpP.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "1.06GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/42845"
+    },
+    "shortLinks": {
+      "1.06GB": "https://vplink.in/xrche"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 606,
+        "size": "1.06GB",
+        "cleanName": "- Pulavar (2026) Tamil HQ HDRip - 720p - x264 - (DD+5.1 - 192Kbps & AAC) - 1GB - ESub",
+        "shortUrl": "https://vplink.in/xrche"
+      }
+    ],
+    "channelPostId": 299,
+    "mainPostId": 149,
+    "catChannel": "-1002251293782",
+    "updatedAt": 1798775314580
+  },
+  {
     "id": "601014",
     "title": "Jumanji: Open World",
     "year": "2026",

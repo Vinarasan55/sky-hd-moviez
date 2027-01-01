@@ -69,11 +69,42 @@
     "year": "2025",
     "audio": "Tamil + Telugu",
     "quality": "HQ HD",
-    "category": "Hollywood",
+    "category": "Tamil",
     "rating": "",
-    "overview": "\"Red Flower\" is an animated adaptation of Vsevolod Garshin’s haunting short story. This film follows a mentally ill patient consumed by an all-encompassing obsession. Convinced that three bright red flowers in the hospital garden embody the world’s evil, he believes that destroying them will free humanity. As his fixation deepens, he sacrifices his own health and sanity in a desperate battle against an invisible foe. Through evocative animation and psychological depth, the film explores themes of madness, sacrifice, and the fragile boundary between delusion and reality.",
-    "cast": [],
-    "poster": "https://image.tmdb.org/t/p/w500/zuomyIN5CXDx8R777BKDo0QP0hX.jpg",
+    "overview": "Military legacy drives twin brothers in 2047 India. Their paths divide when one receives a classified assignment, while rejection leads his brother to join opposing forces",
+    "cast": [
+      {
+        "name": "Vignesh",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/iUzJa93xCC6lk8Vhy4kGiGMNf1F.jpg"
+      },
+      {
+        "name": "Manisha Jashnani",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/6xQL6DZJjxXCzRFxh2MxMczXb7e.jpg"
+      },
+      {
+        "name": "Thalaivasal Vijay",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/2mlbBSwHF2nzlPpVnjXpTKLaoxQ.jpg"
+      },
+      {
+        "name": "Nassar",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/p3I0tSQY3C5qZW3NzFfbpjKPNL6.jpg"
+      },
+      {
+        "name": "John Vijay",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/1H4uUEI32DmZWfTGmWnXyu0BrU7.jpg"
+      },
+      {
+        "name": "Leela Samson",
+        "character": "",
+        "photo": "https://image.tmdb.org/t/p/w185/6eLTE9m1mILV2ALZooKGbBoPZ9c.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/qzzYeTPZLQqVsszo5dCBFll2QXR.jpg",
     "posterPath": null,
     "posterFileId": null,
     "links": {
@@ -99,10 +130,11 @@
         "shortUrl": "https://vplink.in/ccSL"
       }
     ],
-    "channelPostId": 1581,
+    "channelPostId": 302,
     "mainPostId": 152,
-    "catChannel": "-1001758778423",
-    "updatedAt": 1798803338381
+    "catChannel": "-1002251293782",
+    "updatedAt": 1798803585366,
+    "imdbId": "tt35742406"
   },
   {
     "id": "856183",

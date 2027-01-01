@@ -1,5 +1,69 @@
 [
   {
+    "id": "462834",
+    "title": "Mayan: Chapter 1",
+    "year": "2026",
+    "audio": "Tamil",
+    "quality": "HQ HD",
+    "category": "Other Language",
+    "rating": "6.7",
+    "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
+    "cast": [
+      {
+        "name": "Jayasurya",
+        "character": "Jeson Varghese",
+        "photo": "https://image.tmdb.org/t/p/w185/m3M0skefVc1wMJBKW5CMjKt4orJ.jpg"
+      },
+      {
+        "name": "Nyla Usha",
+        "character": "Simi / Shosha",
+        "photo": "https://image.tmdb.org/t/p/w185/8k5OhuVdhp8kTXSxCQ9KZDtHSCn.jpg"
+      },
+      {
+        "name": "Vijay Babu",
+        "character": "Sanju / Thommankunj",
+        "photo": "https://image.tmdb.org/t/p/w185/8ThAZXd4Sjfopth5QhDpuJg7Z3q.jpg"
+      },
+      {
+        "name": "Gibin Gopinath",
+        "character": "Ramesh",
+        "photo": "https://image.tmdb.org/t/p/w185/je8EsU7Y41kserdqGKKS4daDN8C.jpg"
+      },
+      {
+        "name": "Aiswarya Raj",
+        "character": "Priya Rajendran",
+        "photo": "https://image.tmdb.org/t/p/w185/6Rbr0AIKPkbd03mltSqT64xfSvS.jpg"
+      },
+      {
+        "name": "Arsha Baiju",
+        "character": "Teena",
+        "photo": "https://image.tmdb.org/t/p/w185/aWAg939Hs1dDxDxSaq67gnqhvE6.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/rpDMyzBdN2MjJmpFdosPCVqtxI3.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "418.7MB": "https://filetolink.omgxserver4.workers.dev/watch/42906"
+    },
+    "shortLinks": {
+      "418.7MB": "https://vplink.in/QS6ei"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 612,
+        "size": "418.7MB",
+        "cleanName": "- Mayan (2026) Tamil HQ HDRip - x264 - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/QS6ei"
+      }
+    ],
+    "channelPostId": 212,
+    "mainPostId": 150,
+    "catChannel": "-1001705797115",
+    "updatedAt": 1798780462834
+  },
+  {
     "id": "314580",
     "title": "Pulavar",
     "year": "2026",

@@ -1986,11 +1986,120 @@
     });
   }
 
-  function createBrandedPoster(blob, movie) {
-    return new Promise(async (resolve) => {
-      const logoImg = await loadLocalImage("logo.png");
+    function createBrandedPoster(blob, movie) {
+    return new Promise((resolve) => {
       const img = new Image();
       const objectUrl = URL.createObjectURL(blob);
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawCoverImage(ctx, image, x, y, w, h, alignY = 0.2) {
+        const srcRatio = image.width / (image.height || 1), dstRatio = w / h;
+        let sx = 0, sy = 0, sw = image.width, sh = image.height;
+        if (srcRatio > dstRatio) { sw = image.height * dstRatio; sx = (image.width - sw) / 2; }
+        else { sh = image.width / dstRatio; sy = (image.height - sh) * alignY; }
+        ctx.drawImage(image, sx, sy, sw, sh, x, y, w, h);
+      }
+
+      img.onload = () => {
+        try {
+          const W = 720, H = 1080;
+          const borderX = 24, borderY = 24, borderW = W - 48, borderH = H - 48, borderR = 26;
+          const bottomBorderY = borderY + borderH;
+          const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+          const SKY = "#38bdf8", GREEN = "#00e08a";
+
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          const brandGrad = ctx.createLinearGradient(0, 0, W, 0);
+          brandGrad.addColorStop(0, SKY);
+          brandGrad.addColorStop(1, GREEN);
+
+          // Outer pure black frame
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(0, 0, W, H);
+
+          // Poster image clipped inside border
+          ctx.save();
+          roundRectPath(ctx, borderX + 2, borderY + 2, borderW - 4, borderH - 4, borderR - 2);
+          ctx.clip();
+
+          const srcRatio = img.width / (img.height || 1);
+          if (srcRatio > 0.92) {
+            ctx.save();
+            if ("filter" in ctx) ctx.filter = "blur(18px) brightness(0.4)";
+            drawCoverImage(ctx, img, borderX - 20, borderY - 20, borderW + 40, borderH + 40, 0.5);
+            if ("filter" in ctx) ctx.filter = "none";
+            ctx.restore();
+            ctx.fillStyle = "rgba(0,0,0,0.35)";
+            ctx.fillRect(borderX, borderY, borderW, borderH);
+
+            const scale = Math.min((borderW - 36) / img.width, (borderH - 96) / img.height);
+            const dw = Math.round(img.width * scale), dh = Math.round(img.height * scale);
+            const dx = Math.round(borderX + (borderW - dw) / 2);
+            const dy = Math.round(borderY + (borderH - dh) / 2);
+            ctx.save();
+            roundRectPath(ctx, dx, dy, dw, dh, 14);
+            ctx.clip();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+          } else {
+            drawCoverImage(ctx, img, borderX, borderY, borderW, borderH, 0.16);
+          }
+
+          ctx.restore();
+
+          // Outline gradient border
+          roundRectPath(ctx, borderX, borderY, borderW, borderH, borderR);
+          ctx.strokeStyle = brandGrad;
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          // Centered channel name cutting bottom border
+          const brandLeft = "SKY HD ", brandRight = "LINKZ";
+          ctx.font = `900 31px ${FONT}`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          const leftW = ctx.measureText(brandLeft).width;
+          const rightW = ctx.measureText(brandRight).width;
+          const totalBrandW = leftW + rightW;
+          const startX = (W - totalBrandW) / 2;
+
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(startX - 18, bottomBorderY - 22, totalBrandW + 36, 44);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(brandLeft, startX, bottomBorderY + 1);
+          ctx.fillStyle = GREEN;
+          ctx.fillText(brandRight, startX + leftW, bottomBorderY + 1);
+
+          URL.revokeObjectURL(objectUrl);
+          canvas.toBlob((out) => resolve(out || blob), "image/jpeg", 0.92);
+        } catch {
+          URL.revokeObjectURL(objectUrl);
+          resolve(blob);
+        }
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(blob);
+      };
+
+      img.src = objectUrl;
+    });
+  }
 
       function roundRectPath(ctx, x, y, w, h, r) {
         const rr = Math.min(r, w / 2, h / 2);

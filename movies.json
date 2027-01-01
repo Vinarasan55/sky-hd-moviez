@@ -47,12 +47,14 @@
       "271.68MB": "https://filetolink.omgxserver4.workers.dev/watch/42907",
       "418.7MB": "https://filetolink.omgxserver4.workers.dev/watch/42906",
       "715.33MB": "https://filetolink.omgxserver4.workers.dev/watch/42930",
+      "1.52GB": "https://filetolink.omgxserver4.workers.dev/watch/42932",
       "2.69GB": "https://filetolink.omgxserver3.workers.dev/watch/42928"
     },
     "shortLinks": {
       "271.68MB": "https://vplink.in/FArFW",
       "418.7MB": "https://vplink.in/QS6ei",
       "715.33MB": "https://vplink.in/F4KTc",
+      "1.52GB": "https://vplink.in/e0Yf",
       "2.69GB": "https://vplink.in/mfAUDV"
     },
     "seasons": {},
@@ -76,6 +78,12 @@
         "shortUrl": "https://vplink.in/F4KTc"
       },
       {
+        "msgId": 617,
+        "size": "1.52GB",
+        "cleanName": "- Mayan (2026) Tamil HQ HDRip - 720p - x264 - (DD+5.1 - 192Kbps & AAC) - 1.4GB - ESub",
+        "shortUrl": "https://vplink.in/e0Yf"
+      },
+      {
         "msgId": 614,
         "size": "2.69GB",
         "cleanName": "Mayan (2026) Tamil HQ HDRip - 1080p - x264 - (DD+5.1 - 192Kbps & AAC) - 2.6GB - ESub",
@@ -85,7 +93,7 @@
     "channelPostId": 212,
     "mainPostId": 150,
     "catChannel": "-1001705797115",
-    "updatedAt": 1798780478001
+    "updatedAt": 1798780488469
   },
   {
     "id": "314580",

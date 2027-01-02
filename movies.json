@@ -47,13 +47,17 @@
       "403.35MB": "https://filetolink.omgxserver5-14f.workers.dev/watch/43587",
       "694.61MB": "https://filetolink.omgxserver1.workers.dev/watch/43585",
       "1.15GB": "https://filetolink.omgxserver4.workers.dev/watch/43591",
-      "2.12GB": "https://filetolink.omgxserver4.workers.dev/watch/43590"
+      "1.74GB": "https://filetolink.omgxserver3.workers.dev/watch/43598",
+      "2.12GB": "https://filetolink.omgxserver4.workers.dev/watch/43590",
+      "3.39GB": "https://filetolink.omgxserver3.workers.dev/watch/43600"
     },
     "shortLinks": {
       "403.35MB": "https://vplink.in/ZlIDKW",
       "694.61MB": "https://vplink.in/sKjn",
       "1.15GB": "https://vplink.in/TPRe",
-      "2.12GB": "https://vplink.in/idBFP"
+      "1.74GB": "https://vplink.in/lRnOU",
+      "2.12GB": "https://vplink.in/idBFP",
+      "3.39GB": "https://vplink.in/ZKwkHL"
     },
     "seasons": {},
     "fileMsgs": [
@@ -76,24 +80,36 @@
         "shortUrl": "https://vplink.in/TPRe"
       },
       {
+        "msgId": 664,
+        "size": "1.74GB",
+        "cleanName": "LLB Life Line of Bachelors.2024.720p MT WEB-DL AAC2.0.H.264-DVDWO",
+        "shortUrl": "https://vplink.in/lRnOU"
+      },
+      {
         "msgId": 663,
         "size": "2.12GB",
         "cleanName": "LLB Life Line of Bachelors (2024) Malayalam HQ HDRip - 1080p - x264 - (AAC 2.0) - 2.1GB",
         "shortUrl": "https://vplink.in/idBFP"
+      },
+      {
+        "msgId": 665,
+        "size": "3.39GB",
+        "cleanName": "LLB Life Line of Bachelors.2024.1080p MT WEB-DL AAC2.0.H.264-DVDWO",
+        "shortUrl": "https://vplink.in/ZKwkHL"
       }
     ],
     "channelPostId": 213,
     "mainPostId": 165,
     "catChannel": "-1001705797115",
     "addedAt": "2027-01-02",
-    "updatedAt": 1798909043402
+    "updatedAt": 1798909102459
   },
   {
     "id": "042299",
     "title": "By Ana Milán",
     "year": "2026",
     "audio": "Malayalam",
-    "quality": "HQ HD",
+    "quality": "Proper HD",
     "category": "Web Series",
     "rating": "7.3",
     "overview": "",
@@ -130,12 +146,14 @@
     "links": {
       "648.74MB": "https://filetolink.omgxserver4.workers.dev/watch/43584",
       "1.27GB": "https://filetolink.omgxserver2.workers.dev/watch/43594",
-      "1.68GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/43578"
+      "1.68GB": "https://filetolink.omgxserver5-14f.workers.dev/watch/43578",
+      "3.62GB": "https://filetolink.omgxserver3.workers.dev/watch/43596"
     },
     "shortLinks": {
       "648.74MB": "https://vplink.in/x9eo",
       "1.27GB": "https://vplink.in/T0aN",
-      "1.68GB": "https://vplink.in/EbT2l"
+      "1.68GB": "https://vplink.in/EbT2l",
+      "3.62GB": "https://vplink.in/FShj"
     },
     "seasons": {},
     "fileMsgs": [
@@ -156,13 +174,19 @@
         "size": "1.68GB",
         "cleanName": "Milan (2026) Malayalam (DS4K 1080p MMAX WEB-Rip E-AC3 5.1 10bit HEVC - SP1EG3L)",
         "shortUrl": "https://vplink.in/EbT2l"
+      },
+      {
+        "msgId": 658,
+        "size": "3.62GB",
+        "cleanName": "Milan.2026.1080p MMAX WEB-DL DDP5.1.H.265-PMi-XDMovies",
+        "shortUrl": "https://vplink.in/FShj"
       }
     ],
     "channelPostId": 333,
     "mainPostId": 164,
     "catChannel": "-1001669515847",
     "addedAt": "2027-01-02",
-    "updatedAt": 1798909042867
+    "updatedAt": 1798909102283
   },
   {
     "id": "484066",

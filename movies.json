@@ -1,5 +1,81 @@
 [
   {
+    "id": "743215",
+    "title": "Holy Father",
+    "year": "2026",
+    "audio": "Tamil + Hindi + English",
+    "quality": "Proper HD",
+    "category": "Hollywood",
+    "rating": "",
+    "overview": "Father Isaac Wales, a seasoned exorcist, battles an ancient demon possessing Father Michael while investigating ritualistic murders. With a skeptical detective, he races to stop evil before it unleashes unstoppable terror.",
+    "cast": [
+      {
+        "name": "Eric Roberts",
+        "character": "Holy Father",
+        "photo": "https://image.tmdb.org/t/p/w185/NiWg1TaUcal7xn1ZQeyA2dLd5F.jpg"
+      },
+      {
+        "name": "Mario Lirette",
+        "character": "Luna",
+        "photo": ""
+      },
+      {
+        "name": "Robert Gunton",
+        "character": "Cole Barrett",
+        "photo": ""
+      },
+      {
+        "name": "Austin Lampe",
+        "character": "Angello",
+        "photo": "https://image.tmdb.org/t/p/w185/mjMaZxwtA3mcYCtrKrkQmwoCFCz.jpg"
+      },
+      {
+        "name": "Bryan Easley",
+        "character": "Sam Harper",
+        "photo": ""
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/y8vwsMGUm7Bcur2wnAwXmZ5UV1I.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "423.95MB": "https://filetolink.omgxserver4.workers.dev/watch/43353",
+      "1.12GB": "https://filetolink.omgxserver1.workers.dev/watch/43355",
+      "2.69GB": "https://filetolink.omgxserver4.workers.dev/watch/43356"
+    },
+    "shortLinks": {
+      "423.95MB": "https://vplink.in/xjuJg",
+      "1.12GB": "https://vplink.in/xvmsfh",
+      "2.69GB": "https://vplink.in/8nGJS"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 632,
+        "size": "423.95MB",
+        "cleanName": "Holy Father (2026) HQ HDRip - x264 - [Tam + Hin] - AAC - 400MB - ESub",
+        "shortUrl": "https://vplink.in/xjuJg"
+      },
+      {
+        "msgId": 633,
+        "size": "1.12GB",
+        "cleanName": "Holy Father (2026) HQ HDRip - 720p - x264 - [Tam + Hin + Eng] - (DD+5.1 - 192Kbps) - 1GB - ESub",
+        "shortUrl": "https://vplink.in/xvmsfh"
+      },
+      {
+        "msgId": 634,
+        "size": "2.69GB",
+        "cleanName": "Holy Father (2026) HQ HDRip - 1080p - x264 - [Tam + Hin + Eng] - (DD+5.1 - 640Kbps) - 2.6GB - ESub",
+        "shortUrl": "https://vplink.in/8nGJS"
+      }
+    ],
+    "channelPostId": 1584,
+    "mainPostId": 155,
+    "catChannel": "-1001758778423",
+    "addedAt": "2027-01-02",
+    "updatedAt": 1798887744542
+  },
+  {
     "id": "856183",
     "title": "Deluxe",
     "year": "2026",

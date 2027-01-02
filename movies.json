@@ -140,9 +140,9 @@
         "photo": "https://image.tmdb.org/t/p/w185/a9CCo1PydvpAAWL5JNGKH5yDPMb.jpg"
       }
     ],
-    "poster": "tt54036182",
-    "posterPath": null,
-    "posterFileId": null,
+    "poster": "https://sky-hd-linkz.skyhd.workers.dev/posters/by-ana-mil-n-2026.jpg?v=1798909644667",
+    "posterPath": "posters/by-ana-mil-n-2026.jpg",
+    "posterFileId": "AgACAgUAAxkBAAICy2s5LrqrX3-9IEOQotaHhOUVHTyJAAIGKmsbccfIVSldd4jbDdpIAQADAgADdwADPQQ",
     "links": {
       "648.74MB": "https://filetolink.omgxserver4.workers.dev/watch/43584",
       "1.27GB": "https://filetolink.omgxserver2.workers.dev/watch/43594",

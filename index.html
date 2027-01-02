@@ -79,7 +79,7 @@
     .search-pill {
       width: 100%; display: flex; align-items: center; gap: 6px;
       background: var(--surface-2); border-radius: 999px;
-      padding: 4px 10px 4px 11px; border: 1px solid var(--border);
+      padding: 4px 12px 4px 12px; border: 1px solid var(--border);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .search-pill svg { color: var(--sky); flex-shrink: 0; }
@@ -102,13 +102,6 @@
       padding: 4px 0 4px 2px; text-transform: uppercase; letter-spacing: 0.3px;
       flex-shrink: 0;
     }
-    .hdr-req-btn {
-      flex-shrink: 0; height: 34px; padding: 0 11px; border-radius: 999px;
-      background: rgba(0, 224, 138, 0.14); border: 1px solid rgba(0, 224, 138, 0.4);
-      color: var(--accent); font-size: 0.71rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer; white-space: nowrap;
-    }
-    .hdr-req-btn:active { background: rgba(0, 224, 138, 0.25); }
 
     /* IMDb Live Suggestion Dropdown */
     .suggest-box {
@@ -137,22 +130,25 @@
     }
     .suggest-year { font-size: 0.72rem; color: var(--sky); font-weight: 700; }
 
-    /* Horizontal Text Tabs */
+    /* Rounded Pill Category Tabs */
     .tabs {
-      max-width: 1100px; margin: 8px auto 0; display: flex; gap: 18px;
-      overflow-x: auto; scrollbar-width: none; padding: 4px 4px 6px;
+      max-width: 1100px; margin: 8px auto 0; display: flex; gap: 8px;
+      overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px;
       touch-action: pan-x pan-y;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      background: none; border: none; color: var(--muted); font-size: 0.9rem;
-      font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-      cursor: pointer; white-space: nowrap; position: relative; padding-bottom: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      color: #cbd5e1; font-size: 0.76rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+      cursor: pointer; white-space: nowrap; padding: 7px 14px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .tab.active { color: #fff; }
-    .tab.active::after {
-      content: ""; position: absolute; left: 15%; right: 15%; bottom: 0;
-      height: 3px; border-radius: 99px; background: var(--grad);
+    .tab.active {
+      background: var(--grad); color: #041016; border-color: transparent;
+      box-shadow: 0 4px 14px rgba(0, 224, 138, 0.24);
     }
 
     /* ===== NEW YEAR 2027 START (DELETE TO REMOVE) ===== */
@@ -216,34 +212,158 @@
       min-height: 60vh;
     }
 
-    /* Hero Spotlight Carousel */
-    .hero-wrap {
-      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
-      scrollbar-width: none; margin-bottom: 18px; padding-bottom: 2px;
+    /* Spotlight Auto-Scroll Hero Stage (Center Portrait + Side Peeks + Glow) */
+    .hero-stage {
+      position: relative; overflow: hidden; border-radius: 22px;
+      margin: 0 -2px 16px; padding: 14px 0 14px;
+      background: #0b111a;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .hero-ambient {
+      position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px);
+      object-fit: cover; filter: blur(34px) saturate(1.35) brightness(0.42);
+      transition: opacity 0.35s ease; z-index: 0; pointer-events: none;
+    }
+    .hero-stage::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(7,11,16,0.18) 0%, rgba(7,11,16,0.34) 55%, rgba(7,11,16,0.94) 100%);
+    }
+    .hero-track {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 10px;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
+      padding: 6px calc(50% - 92px) 6px;
     }
-    .hero-wrap::-webkit-scrollbar { display: none; }
-    .hero-slide {
-      flex: 0 0 92%; max-width: 520px; height: 170px; position: relative;
-      border-radius: 16px; overflow: hidden; scroll-snap-align: start;
-      border: 1px solid rgba(56, 189, 248, 0.3); cursor: pointer; background: var(--surface-2);
+    .hero-track::-webkit-scrollbar { display: none; }
+    .hero-track.single { justify-content: center; padding: 6px 16px; }
+    .hero-poster-card {
+      flex: 0 0 184px; height: 266px; border-radius: 16px; overflow: hidden;
+      position: relative; scroll-snap-align: center; cursor: pointer;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transform: scale(0.86); opacity: 0.5;
+      transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(7,11,16,0.92) 0%, rgba(7,11,16,0.5) 58%, rgba(7,11,16,0.14) 100%);
-      padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    .hero-poster-card.is-active {
+      transform: scale(1); opacity: 1;
+      border-color: rgba(56, 189, 248, 0.58);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.62), 0 0 20px rgba(0, 224, 138, 0.18);
     }
-    .hero-badge {
-      align-self: flex-start; background: var(--grad); color: #041016;
-      font-size: 0.58rem; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    .hero-poster-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-card-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: var(--grad); color: #041016;
+      font-size: 0.58rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
       text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .hero-title {
-      font-size: 1.02rem; font-weight: 900; text-transform: uppercase; color: #fff;
-      line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    .hero-card-badge.is-new { background: #ef4444; color: #fff; }
+    .hero-card-rate {
+      position: absolute; bottom: 8px; left: 8px;
+      background: rgba(7, 11, 16, 0.85); color: #facc15;
+      font-size: 0.66rem; font-weight: 800; padding: 3px 7px; border-radius: 6px;
     }
-    .hero-meta { font-size: 0.72rem; color: #cbd5e1; font-weight: 700; }
+    .hero-info {
+      position: relative; z-index: 2;
+      text-align: center; padding: 8px 16px 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .hero-info-title {
+      font-size: 1.12rem; font-weight: 900; color: #fff;
+      text-transform: uppercase; letter-spacing: 0.35px; line-height: 1.18;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .hero-info-meta {
+      font-size: 0.74rem; font-weight: 700; color: #cbd5e1;
+      max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hero-btns {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-top: 4px; width: 100%;
+    }
+    .hero-btn-main, .hero-btn-sub {
+      border-radius: 999px; padding: 9px 20px; font-size: 0.78rem;
+      font-weight: 900; text-transform: uppercase; letter-spacing: 0.35px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
+    }
+    .hero-btn-main {
+      background: var(--grad); color: #041016; border: none;
+      box-shadow: 0 6px 18px rgba(0, 224, 138, 0.28);
+    }
+    .hero-btn-sub {
+      background: rgba(255, 255, 255, 0.08); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+    }
+    .hero-btn-main:active, .hero-btn-sub:active { transform: scale(0.96); }
+    .hero-dots {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; margin-top: 6px;
+    }
+    .hero-dot {
+      width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(255, 255, 255, 0.3); cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .hero-dot.active {
+      width: 18px; background: var(--grad);
+    }
+    @media (min-width: 640px) {
+      .hero-track { padding: 6px calc(50% - 105px) 6px; gap: 14px; }
+      .hero-poster-card { flex: 0 0 210px; height: 304px; }
+    }
+
+    /* Prominent Home Request CTA Card */
+    .home-req-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background:
+        radial-gradient(circle at top right, rgba(0, 224, 138, 0.16), transparent 60%),
+        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin: 0 0 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .home-req-card:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+    }
+    .home-req-left {
+      display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1;
+    }
+    .home-req-icon {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(0, 224, 138, 0.14);
+      border: 1px solid rgba(0, 224, 138, 0.38);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .home-req-text { min-width: 0; }
+    .home-req-title {
+      font-size: 0.9rem; font-weight: 900; letter-spacing: 0.25px;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .home-req-sub {
+      font-size: 0.72rem; color: #cbd5e1; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .home-req-pill {
+      flex-shrink: 0; padding: 8px 14px; border-radius: 999px;
+      background: var(--grad); color: #041016;
+      font-size: 0.74rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.35px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 224, 138, 0.24);
+    }
 
     .section { margin-bottom: 22px; }
     .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
@@ -572,6 +692,59 @@
       color: var(--text); padding: 9px 11px; font-size: 0.82rem; font-weight: 600; outline: none;
     }
     .req-input:focus, .req-select:focus { border-color: var(--sky); }
+
+    /* Live Availability Preview List inside Request Modal */
+    .req-match-box {
+      display: none; flex-direction: column; gap: 6px;
+      background: #070b10;
+      border: 1px solid rgba(0, 224, 138, 0.38);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .req-match-box.show { display: flex; }
+    .req-match-head {
+      font-size: 0.68rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.35px; color: var(--accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .req-match-head.warn { color: var(--gold); }
+    .req-match-item {
+      display: flex; align-items: center; gap: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 9px; cursor: pointer;
+    }
+    .req-match-item:active { background: var(--surface-2); border-color: var(--sky); }
+    .req-match-item img {
+      width: 30px; height: 42px; border-radius: 5px; object-fit: cover;
+      background: var(--surface-2); flex-shrink: 0;
+    }
+    .req-match-meta { min-width: 0; flex: 1; }
+    .req-match-title {
+      font-size: 0.78rem; font-weight: 800; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .req-match-sub {
+      font-size: 0.66rem; color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .req-match-badge {
+      flex-shrink: 0; font-size: 0.58rem; font-weight: 900; text-transform: uppercase;
+      padding: 3px 7px; border-radius: 999px; letter-spacing: 0.3px;
+      background: rgba(0, 224, 138, 0.14); color: var(--accent);
+      border: 1px solid rgba(0, 224, 138, 0.4);
+    }
+    .req-match-badge.db {
+      background: rgba(56, 189, 248, 0.14); color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .req-match-badge.req {
+      background: rgba(250, 204, 21, 0.14); color: var(--gold);
+      border-color: rgba(250, 204, 21, 0.4);
+    }
+    .req-match-note {
+      font-size: 0.67rem; color: var(--muted); line-height: 1.3; padding: 0 2px;
+    }
+
     .req-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 10px 12px; margin-bottom: 8px;
@@ -754,7 +927,6 @@
       </div>
       <div class="suggest-box" id="suggestBox"></div>
     </div>
-    <button type="button" class="hdr-req-btn" id="hdrReqBtn">Req</button>
   </div>
 
   <div class="tabs" id="catTabs">
@@ -858,7 +1030,8 @@
     </div>
     <p class="join-sub">Request any movie or series &amp; track live status.</p>
     <form class="req-form" id="reqForm">
-      <input class="req-input" id="reqTitle" placeholder="Movie / Series Name *" required maxlength="80" />
+      <input class="req-input" id="reqTitle" placeholder="Movie / Series Name *" required maxlength="80" autocomplete="off" />
+      <div id="reqMatchBox" class="req-match-box"></div>
       <div class="req-row">
         <input class="req-input" id="reqYear" placeholder="Year (e.g. 2026)" inputmode="numeric" maxlength="4" />
         <select class="req-select" id="reqLang">
@@ -994,16 +1167,16 @@
 
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("copy", e => {
-    if (e.target && /^(INPUT|TEXTAREA)$/i.test(e.target.tagName)) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
     e.preventDefault();
   });
   document.addEventListener("cut", e => {
-    if (e.target && /^(INPUT|TEXTAREA)$/i.test(e.target.tagName)) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
     e.preventDefault();
   });
   document.addEventListener("dragstart", e => e.preventDefault());
   document.addEventListener("keydown", e => {
-    if (e.target && /^(INPUT|TEXTAREA)$/i.test(e.target.tagName)) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
     if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p", "C", "U", "S", "P"].includes(e.key)) {
       e.preventDefault();
     }
@@ -1050,6 +1223,11 @@
 
   const catSortMap = {};
   let activeReqFilter = "all";
+  let allRequestsCache = [];
+  let reqMatchTimer = null;
+  let reqMatchAbort = null;
+  let reqMatchSeq = 0;
+  let reqHasAvailMatch = false;
 
   let suggestTimer = null;
   let suggestAbort = null;
@@ -1057,6 +1235,10 @@
   let pagerSyncTimer = null;
   let isProgrammaticTabScroll = false;
   let progScrollTimer = null;
+
+  let heroAutoTimer = null;
+  let heroResumeTimer = null;
+  let heroActiveIdx = 0;
 
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({
@@ -1497,6 +1679,18 @@
   function buildJoinPopup() {
     const wrap = document.getElementById("joinLinks");
     wrap.innerHTML = "";
+
+    const reqBtn = document.createElement("button");
+    reqBtn.type = "button";
+    reqBtn.className = "btn-full btn-accent";
+    reqBtn.textContent = "📝 Request a Movie / Live Board";
+    reqBtn.onclick = () => {
+      document.getElementById("joinBg").classList.remove("open");
+      if (history.state?.modal === "join") history.replaceState({}, "", location.pathname);
+      openRequestModal("");
+    };
+    wrap.appendChild(reqBtn);
+
     if (settings.telegram) {
       const b = document.createElement("button");
       b.type = "button";
@@ -1532,7 +1726,7 @@
     if (settings.howto) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "btn-full btn-accent";
+      b.className = "btn-full btn-dark";
       b.textContent = "🤔 How to Verify ⛓️‍💥";
       b.onclick = () => openExternal(settings.howto);
       wrap.appendChild(b);
@@ -1752,6 +1946,7 @@
   function openDbSearchPage(prefillQuery = null, preserveFilters = false) {
     showSaved = false;
     showDbSearch = true;
+    stopHeroTimers();
     if (!preserveFilters) {
       dbQualFilter = "all";
       dbLangFilter = "all";
@@ -1809,26 +2004,187 @@
     progScrollTimer = setTimeout(() => { isProgrammaticTabScroll = false; }, instant ? 80 : 500);
   }
 
+  /* Auto-Scroll Spotlight Hero (Center Portrait + Side Peeks + Glow) */
+  function stopHeroTimers() {
+    if (heroAutoTimer) { clearInterval(heroAutoTimer); heroAutoTimer = null; }
+    if (heroResumeTimer) { clearTimeout(heroResumeTimer); heroResumeTimer = null; }
+  }
+
   function renderHeroSpotlight(parent) {
-    const featured = movies.slice(0, 4);
+    stopHeroTimers();
+    const featured = movies.slice(0, 6);
     if (!featured.length) return;
-    const wrap = document.createElement("div");
-    wrap.className = "hero-wrap";
-    featured.forEach(m => {
-      const slide = document.createElement("div");
-      slide.className = "hero-slide";
-      slide.innerHTML = `
-        <img loading="lazy" src="${escapeHtml(m.poster || "logo.png")}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='logo.png';}" alt="" />
-        <div class="hero-overlay">
-          <div class="hero-badge">${isNewMovie(m) ? "NEW" : "FEATURED"} • ${escapeHtml(m.quality || "HD")}</div>
-          <div class="hero-title">${escapeHtml(m.title || "")}</div>
-          <div class="hero-meta">${escapeHtml(m.year || "")} • ${escapeHtml(m.audio || "Tamil")}${m.rating ? ` • ⭐ ${escapeHtml(m.rating)}` : ""}</div>
-        </div>
+
+    const stage = document.createElement("div");
+    stage.className = "hero-stage";
+
+    const ambient = document.createElement("img");
+    ambient.className = "hero-ambient";
+    ambient.alt = "";
+    ambient.onerror = () => { ambient.style.opacity = "0"; };
+    stage.appendChild(ambient);
+
+    const track = document.createElement("div");
+    track.className = "hero-track" + (featured.length === 1 ? " single" : "");
+
+    const slideEls = featured.map((m, idx) => {
+      const card = document.createElement("div");
+      card.className = "hero-poster-card" + (idx === 0 ? " is-active" : "");
+      const isNew = isNewMovie(m);
+      const badgeText = isNew ? "NEW" : (idx === 0 ? "LATEST" : (m.quality || "HD"));
+      card.innerHTML = `
+        <img src="${escapeHtml(m.poster || "logo.png")}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='logo.png';}" alt="${escapeHtml(m.title || "")}" />
+        <div class="hero-card-badge${isNew ? " is-new" : ""}">${escapeHtml(badgeText)}</div>
+        ${m.rating ? `<div class="hero-card-rate">⭐ ${escapeHtml(m.rating)}</div>` : ""}
       `;
-      slide.onclick = () => openModal(m);
-      wrap.appendChild(slide);
+      card.onclick = () => {
+        if (heroActiveIdx === idx) openModal(m);
+        else { goToSlide(idx, true); restartAutoLater(); }
+      };
+      track.appendChild(card);
+      return card;
     });
-    parent.appendChild(wrap);
+    stage.appendChild(track);
+
+    const info = document.createElement("div");
+    info.className = "hero-info";
+    const titleEl = document.createElement("div");
+    titleEl.className = "hero-info-title";
+    const metaEl = document.createElement("div");
+    metaEl.className = "hero-info-meta";
+
+    const btns = document.createElement("div");
+    btns.className = "hero-btns";
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "hero-btn-main";
+    openBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Download`;
+    const trailerBtn = document.createElement("button");
+    trailerBtn.type = "button";
+    trailerBtn.className = "hero-btn-sub";
+    trailerBtn.textContent = "Trailer";
+    btns.append(openBtn, trailerBtn);
+
+    const dotsWrap = document.createElement("div");
+    dotsWrap.className = "hero-dots";
+    const dotEls = featured.length > 1
+      ? featured.map((_, idx) => {
+          const d = document.createElement("button");
+          d.type = "button";
+          d.className = "hero-dot" + (idx === 0 ? " active" : "");
+          d.setAttribute("aria-label", `Slide ${idx + 1}`);
+          d.onclick = () => { goToSlide(idx, true); restartAutoLater(); };
+          dotsWrap.appendChild(d);
+          return d;
+        })
+      : [];
+
+    info.append(titleEl, metaEl, btns);
+    if (dotEls.length) info.appendChild(dotsWrap);
+    stage.appendChild(info);
+    parent.appendChild(stage);
+
+    function applyActiveUI(idx) {
+      heroActiveIdx = idx;
+      const m = featured[idx];
+      if (!m) return;
+
+      slideEls.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+      dotEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+
+      if (m.poster) {
+        ambient.style.opacity = "";
+        ambient.src = m.poster;
+      }
+      titleEl.textContent = m.title || "";
+      metaEl.textContent = [m.year, m.audio || "Tamil", m.quality].filter(Boolean).join(" • ");
+
+      openBtn.onclick = () => openModal(m);
+      trailerBtn.onclick = () => {
+        const trUrl = m.trailer || `https://www.youtube.com/results?search_query=${encodeURIComponent(`${m.title || ""} ${m.year || ""} official trailer`)}`;
+        openExternal(trUrl);
+      };
+    }
+
+    let isAutoScrolling = false;
+    function goToSlide(idx, smooth = true) {
+      const target = slideEls[idx];
+      if (!target) return;
+      applyActiveUI(idx);
+      const left = Math.max(0, target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2);
+      isAutoScrolling = true;
+      track.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
+      setTimeout(() => { isAutoScrolling = false; }, smooth ? 550 : 80);
+    }
+
+    let scrollTick = null;
+    track.addEventListener("scroll", () => {
+      if (isAutoScrolling) return;
+      clearTimeout(scrollTick);
+      scrollTick = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+        slideEls.forEach((el, i) => {
+          const dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - center);
+          if (dist < minDist) { minDist = dist; closest = i; }
+        });
+        if (closest !== heroActiveIdx) applyActiveUI(closest);
+      }, 70);
+    }, { passive: true });
+
+    function startAuto() {
+      stopHeroTimers();
+      if (featured.length < 2) return;
+      heroAutoTimer = setInterval(() => {
+        if (!document.body.contains(track)) { stopHeroTimers(); return; }
+        if (document.hidden || showSaved || showDbSearch || activeCat !== "All") return;
+        if (document.querySelector(".modal-bg.open")) return;
+        const next = (heroActiveIdx + 1) % featured.length;
+        goToSlide(next, true);
+      }, 3600);
+    }
+
+    function restartAutoLater() {
+      stopHeroTimers();
+      heroResumeTimer = setTimeout(startAuto, 4500);
+    }
+
+    track.addEventListener("touchstart", stopHeroTimers, { passive: true });
+    track.addEventListener("pointerdown", stopHeroTimers, { passive: true });
+    track.addEventListener("touchend", restartAutoLater, { passive: true });
+    track.addEventListener("pointerup", restartAutoLater, { passive: true });
+
+    applyActiveUI(0);
+    requestAnimationFrame(() => {
+      goToSlide(0, false);
+      startAuto();
+    });
+  }
+
+  /* Prominent Full-Width Home Request CTA Card */
+  function renderHomeRequestBar(parent) {
+    const card = document.createElement("div");
+    card.className = "home-req-card";
+    card.setAttribute("role", "button");
+    card.innerHTML = `
+      <div class="home-req-left">
+        <div class="home-req-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="12" y1="7" x2="12" y2="13"/>
+            <line x1="9" y1="10" x2="15" y2="10"/>
+          </svg>
+        </div>
+        <div class="home-req-text">
+          <div class="home-req-title">Request a Movie / Series</div>
+          <div class="home-req-sub">Check live status • Pending, Accepted &amp; Updated</div>
+        </div>
+      </div>
+      <span class="home-req-pill">Request +</span>
+    `;
+    card.onclick = () => openRequestModal("");
+    parent.appendChild(card);
   }
 
   function renderWeeklyReleaseList(parent, list, title = "Weekly Releases") {
@@ -1858,6 +2214,7 @@
 
   function buildAllPageContent(container) {
     renderHeroSpotlight(container);
+    renderHomeRequestBar(container);
 
     try {
       const rIds = JSON.parse(localStorage.getItem("sky_recent") || "[]");
@@ -1963,6 +2320,7 @@
     updateHeaderMode();
 
     if (showSaved) {
+      stopHeroTimers();
       main.classList.remove("pager-mode");
       main.innerHTML = "";
       const saved = getMyList();
@@ -1972,6 +2330,7 @@
     }
 
     if (showDbSearch) {
+      stopHeroTimers();
       main.classList.remove("pager-mode");
       let dbResWrap = document.getElementById("dbResultsWrap");
       if (!dbResWrap) {
@@ -2009,6 +2368,7 @@
     }
 
     if (qLower) {
+      stopHeroTimers();
       main.classList.remove("pager-mode");
       main.innerHTML = "";
       const list = movies.filter(m => `${m.title} ${m.year} ${m.audio} ${m.quality}`.toLowerCase().includes(qLower));
@@ -2603,7 +2963,200 @@
   document.getElementById("navSaved").onclick = () => { showSaved = true; showDbSearch = false; setNav("navSaved"); render(); };
   document.getElementById("navGroups").onclick = openJoinPopup;
 
-  /* Website Request Board */
+  /* Website Request Board + Live Availability Preview */
+  function normReqText(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function updateReqSubmitLabel() {
+    const btn = document.getElementById("reqSubmitBtn");
+    if (!btn || btn.disabled) return;
+    btn.textContent = reqHasAvailMatch ? "Different Quality? Submit Anyway" : "Submit Request";
+  }
+
+  function clearReqMatches() {
+    reqHasAvailMatch = false;
+    const box = document.getElementById("reqMatchBox");
+    if (box) { box.classList.remove("show"); box.innerHTML = ""; }
+    updateReqSubmitLabel();
+  }
+
+  function findSiteMovieMatches(rawQ) {
+    const nq = normReqText(rawQ);
+    if (nq.length < 2) return [];
+    const tokens = nq.split(" ").filter(t => t.length >= 2);
+    if (!tokens.length) return [];
+
+    return movies
+      .map(m => {
+        const nt = normReqText(m.title);
+        const hay = `${nt} ${m.year || ""}`;
+        let score = 0;
+        if (nt === nq) score = 100;
+        else if (nt.startsWith(nq)) score = 75;
+        else if (nt.includes(nq)) score = 55;
+        else if (tokens.every(t => hay.includes(t))) score = 35;
+        return { m, score };
+      })
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map(x => x.m);
+  }
+
+  function findOpenReqMatches(rawQ) {
+    const nq = normReqText(rawQ);
+    if (nq.length < 3) return [];
+    return allRequestsCache
+      .filter(r => ["pending", "accepted", "updated"].includes(r.status))
+      .filter(r => {
+        const rt = normReqText(r.title);
+        return rt === nq || rt.includes(nq) || (rt.length >= 3 && nq.includes(rt));
+      })
+      .slice(0, 2);
+  }
+
+  function renderReqMatchBox(query, siteHits, dbHits, reqHits, checkingDb) {
+    const box = document.getElementById("reqMatchBox");
+    if (!box) return;
+    box.innerHTML = "";
+
+    const hasHits = siteHits.length || dbHits.length || reqHits.length;
+    reqHasAvailMatch = Boolean(siteHits.length || dbHits.length);
+    updateReqSubmitLabel();
+
+    if (!hasHits && !checkingDb) {
+      box.classList.remove("show");
+      return;
+    }
+
+    box.classList.add("show");
+
+    if (siteHits.length || dbHits.length) {
+      const head = document.createElement("div");
+      head.className = "req-match-head";
+      head.innerHTML = `<span>Already Available — Tap to Open</span><span>${siteHits.length + dbHits.length} found</span>`;
+      box.appendChild(head);
+
+      siteHits.forEach(m => {
+        const row = document.createElement("div");
+        row.className = "req-match-item";
+        row.innerHTML = `
+          <img src="${escapeHtml(m.poster || "logo.png")}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='logo.png';}" alt="" />
+          <div class="req-match-meta">
+            <div class="req-match-title">${escapeHtml(m.title || "")}${m.year ? ` (${escapeHtml(m.year)})` : ""}</div>
+            <div class="req-match-sub">${escapeHtml(m.audio || "Tamil")} • ${escapeHtml(m.quality || "HD")}</div>
+          </div>
+          <span class="req-match-badge">Open ›</span>
+        `;
+        row.onclick = () => {
+          document.getElementById("reqBg").classList.remove("open");
+          openModal(m);
+        };
+        box.appendChild(row);
+      });
+
+      dbHits.forEach(item => {
+        const rawName = item.file_name || item.name || item.title || "Movie File";
+        const cleanName = cleanDbFilename(rawName) || rawName;
+        const tags = parseDbTags(rawName);
+        const sizeLabel = item.file_size_text || item.size || formatBytes(item.file_size);
+        const meta = [tags.quality, tags.audio, sizeLabel].filter(Boolean).join(" • ") || "Live DB File";
+
+        const row = document.createElement("div");
+        row.className = "req-match-item";
+        row.innerHTML = `
+          <div class="req-match-meta">
+            <div class="req-match-title">${escapeHtml(cleanName)}</div>
+            <div class="req-match-sub">${escapeHtml(meta)}</div>
+          </div>
+          <span class="req-match-badge db">In DB ›</span>
+        `;
+        row.onclick = () => {
+          document.getElementById("reqBg").classList.remove("open");
+          if (history.state?.modal === "req") history.replaceState({}, "", location.pathname);
+          openDbSearchPage(query, false);
+        };
+        box.appendChild(row);
+      });
+    }
+
+    if (reqHits.length) {
+      const rHead = document.createElement("div");
+      rHead.className = "req-match-head warn";
+      rHead.style.marginTop = (siteHits.length || dbHits.length) ? "4px" : "0";
+      rHead.textContent = "Already in Request List";
+      box.appendChild(rHead);
+
+      reqHits.forEach(r => {
+        const row = document.createElement("div");
+        row.className = "req-match-item";
+        row.style.cursor = "default";
+        row.innerHTML = `
+          <div class="req-match-meta">
+            <div class="req-match-title">#${escapeHtml(String(r.id))} ${escapeHtml(r.title)}${r.year ? ` (${escapeHtml(r.year)})` : ""}</div>
+            <div class="req-match-sub">${escapeHtml(r.language || "Tamil")} • by ${escapeHtml(r.requester_name || "Guest")}</div>
+          </div>
+          <span class="req-match-badge req">${escapeHtml(r.status)}</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    if (checkingDb) {
+      const note = document.createElement("div");
+      note.className = "req-match-note";
+      note.textContent = "Checking Live DB for more files...";
+      box.appendChild(note);
+    } else if (siteHits.length || dbHits.length) {
+      const note = document.createElement("div");
+      note.className = "req-match-note";
+      note.textContent = "Need another quality or language? You can still submit your request below.";
+      box.appendChild(note);
+    }
+  }
+
+  function checkRequestMatches(rawQ) {
+    const q = String(rawQ || "").trim();
+    if (reqMatchTimer) clearTimeout(reqMatchTimer);
+    if (reqMatchAbort) { reqMatchAbort.abort(); reqMatchAbort = null; }
+    const seq = ++reqMatchSeq;
+
+    if (q.length < 2) {
+      clearReqMatches();
+      return;
+    }
+
+    const siteHits = findSiteMovieMatches(q);
+    const reqHits = findOpenReqMatches(q);
+    const apiBase = getDbApiBase();
+    const shouldCheckDb = Boolean(apiBase && q.length >= 3);
+
+    renderReqMatchBox(q, siteHits, [], reqHits, shouldCheckDb);
+
+    if (!shouldCheckDb) return;
+
+    reqMatchTimer = setTimeout(async () => {
+      const ctrl = new AbortController();
+      reqMatchAbort = ctrl;
+      try {
+        const res = await fetch(`${apiBase}/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        if (seq !== reqMatchSeq) return;
+        if (!res.ok) { renderReqMatchBox(q, siteHits, [], reqHits, false); return; }
+        const payload = await res.json();
+        const rawList = Array.isArray(payload) ? payload : (payload.results || payload.files || []);
+        const dbHits = rawList.slice(0, 4);
+        renderReqMatchBox(q, siteHits, dbHits, reqHits, false);
+      } catch {
+        if (seq === reqMatchSeq) renderReqMatchBox(q, siteHits, [], reqHits, false);
+      }
+    }, 450);
+  }
+
+  document.getElementById("reqTitle").addEventListener("input", (e) => {
+    checkRequestMatches(e.target.value);
+  });
+
   function openRequestModal(prefillTitle = "") {
     document.getElementById("commPop")?.classList.remove("show");
     if (prefillTitle) document.getElementById("reqTitle").value = prefillTitle;
@@ -2612,6 +3165,21 @@
       history.pushState({ modal: "req" }, "", "#requests");
     }
     loadRequestsList(activeReqFilter);
+    if (activeReqFilter !== "all" && !allRequestsCache.length) {
+      fetch(`${getRequestsApiUrl()}?status=all`)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && Array.isArray(d.requests)) {
+            allRequestsCache = d.requests;
+            const cur = document.getElementById("reqTitle").value;
+            if (cur.trim().length >= 3) checkRequestMatches(cur);
+          }
+        })
+        .catch(() => {});
+    }
+    const currentVal = document.getElementById("reqTitle").value;
+    if (currentVal.trim().length >= 2) checkRequestMatches(currentVal);
+    else clearReqMatches();
   }
 
   async function loadRequestsList(filter = "all") {
@@ -2622,6 +3190,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const list = Array.isArray(data.requests) ? data.requests : [];
+      if (filter === "all") allRequestsCache = list;
       if (!list.length) {
         wrap.innerHTML = `<div class="db-note">No requests in this tab yet.</div>`;
         return;
@@ -2661,7 +3230,6 @@
     }
   }
 
-  document.getElementById("hdrReqBtn").onclick = () => openRequestModal("");
   document.getElementById("closeReq").onclick = closeModalSafe;
   document.getElementById("reqBg").onclick = e => { if (e.target.id === "reqBg") closeModalSafe(); };
   document.querySelectorAll("#reqFilterTabs .db-fchip").forEach(b => {
@@ -2693,13 +3261,16 @@
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || `HTTP ${res.status}`);
       showToast(out.duplicate ? out.message : "Request submitted!");
-      if (!out.duplicate) document.getElementById("reqForm").reset();
+      if (!out.duplicate) {
+        document.getElementById("reqForm").reset();
+        clearReqMatches();
+      }
       loadRequestsList(activeReqFilter);
     } catch (err) {
       showToast(err.message || "Request failed");
     } finally {
       btn.disabled = false;
-      btn.textContent = "Submit Request";
+      updateReqSubmitLabel();
     }
   };
 
@@ -2738,7 +3309,7 @@
         const res = await fetch(proxyUrl);
         if (res.ok) {
           const rawBlob = await res.blob();
-          const brandedBlob = await createBrandedPoster(rawBlob, movie);
+          const brandedBlob = await createBrandedPoster(rawBlob);
           const file = new File([brandedBlob], "skyhd-poster.jpg", { type: "image/jpeg" });
           if (navigator.canShare({ files: [file] })) files = [file];
         }
@@ -2988,9 +3559,11 @@
       if (!wasVerified) sendStat("verify_complete");
       closeVerifyPopupSafe();
       showToast("Verified for today!");
-      if (currentMovie && document.getElementById("modalBg").classList.contains("open")) {
-        openModal(currentMovie, currentSeasonKey || null);
-      }
+      setTimeout(() => {
+        if (currentMovie && document.getElementById("modalBg").classList.contains("open")) {
+          openModal(currentMovie, currentSeasonKey || null);
+        }
+      }, 80);
     }
   };
   document.getElementById("vpCloseBtn").onclick = closeVerifyPopupSafe;

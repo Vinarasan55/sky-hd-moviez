@@ -1,5 +1,78 @@
 [
   {
+    "id": "484066",
+    "title": "Spider-Man: Brand New Day",
+    "year": "2026",
+    "audio": "Tamil + English",
+    "quality": "Proper HD",
+    "category": "Hollywood",
+    "rating": "8.4",
+    "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
+    "cast": [
+      {
+        "name": "Tom Holland",
+        "character": "Peter Parker / Spider-Man",
+        "photo": "https://image.tmdb.org/t/p/w185/5OK84Wn1bIEIThFKcVoaN087mLj.jpg"
+      },
+      {
+        "name": "Sadie Sink",
+        "character": "Jean Grey",
+        "photo": "https://image.tmdb.org/t/p/w185/92FddzBfK50XOUbtwjqHPraoGHy.jpg"
+      },
+      {
+        "name": "Tramell Tillman",
+        "character": "William 'Bill' Metzger",
+        "photo": "https://image.tmdb.org/t/p/w185/bEA15zMnkcXlRroYjKrFUWiiK7y.jpg"
+      },
+      {
+        "name": "Zendaya",
+        "character": "MJ",
+        "photo": "https://image.tmdb.org/t/p/w185/3WdOloHpjtjL96uVOhFRRCcYSwq.jpg"
+      },
+      {
+        "name": "Jacob Batalon",
+        "character": "Ned Leeds",
+        "photo": "https://image.tmdb.org/t/p/w185/53YhaL4xw4Sb1ssoHkeSSBaO29c.jpg"
+      },
+      {
+        "name": "Jon Bernthal",
+        "character": "Frank Castle / Punisher",
+        "photo": "https://image.tmdb.org/t/p/w185/zvFCCVhUYPXZm3od5scDjcNXNGV.jpg"
+      }
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+    "posterPath": null,
+    "posterFileId": null,
+    "links": {
+      "1.47GB": "https://filetolink.omgxserver2.workers.dev/watch/43436",
+      "3.34GB": "https://filetolink.omgxserver4.workers.dev/watch/43438"
+    },
+    "shortLinks": {
+      "1.47GB": "https://vplink.in/WG8YKI",
+      "3.34GB": "https://vplink.in/LoQY2D"
+    },
+    "seasons": {},
+    "fileMsgs": [
+      {
+        "msgId": 654,
+        "size": "1.47GB",
+        "cleanName": "Spider-Man Brand New Day (2026) EXTENDED - 720p 10bit - WEBRip [Tamil + Eng] ~ (DDP5.1) - x265 Esub",
+        "shortUrl": "https://vplink.in/WG8YKI"
+      },
+      {
+        "msgId": 655,
+        "size": "3.34GB",
+        "cleanName": "Spider-Man Brand New Day (2026) EXTENDED - 1080p 10bit - WEBRip [Tamil + Eng] ~ (DDP5.1) - x265 Esub",
+        "shortUrl": "https://vplink.in/LoQY2D"
+      }
+    ],
+    "channelPostId": 1590,
+    "mainPostId": 162,
+    "catChannel": "-1001758778423",
+    "addedAt": "2027-01-02",
+    "updatedAt": 1798889484264
+  },
+  {
     "id": "743215",
     "title": "Holy Father",
     "year": "2026",
